@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-11-28T12:53:25.322216+00:00",
+  "updatedAt": "2026-11-28T20:51:53.659280+00:00",
   "count": 96,
   "sources": [
     {
@@ -48,6 +48,15 @@
   ],
   "failedSources": [],
   "translations": {
+    "Scientists may have discovered the hidden root cause of allergies": "科学家们可能已经发现了过敏的深层根源",
+    "Yale scientists may have found a shortcut to the anti-aging benefits of eating less": "耶鲁大学的科学家们可能已经找到了少食抗衰老的捷径",
+    "MIT scientists discover a hidden switch that helps colon cancer spread": "麻省理工学院科学家发现一个有助于结肠癌扩散的隐性开关",
+    "New cancer drug tears down tumors’ walls and unleashes the immune system": "新型抗癌药物可破坏肿瘤壁并激活免疫系统",
+    "Sleeping 9 hours a night after 50 may be a surprising warning sign": "50岁后每晚睡9个小时可能是一个令人惊讶的警示信号",
+    "New once-daily pill slashes “bad” cholesterol by up to 65%": "新型每日一片的药物可将“坏”胆固醇降低多达65%",
+    "Two overlooked “forever chemicals” linked to up to 2.5 times the odds of liver cancer": "两种被忽视的“永久性化学物质”与肝癌风险增加高达2.5倍有关",
+    "A single psychedelic dose may relieve depression in just 48 hours": "单次迷幻剂用药可能在短短48小时内缓解抑郁症",
+    "Your daily coffee may be changing your gut in surprising ways": "您的日常咖啡可能会以意想不到的方式改变您的肠道",
     "STAT+: FDA extends assessment of experimental Vertex kidney drug": "STAT+：FDA延长对Vertex实验性肾脏药物的评估时间",
     "The stories we’re grateful for this year": "今年让我们心怀感激的故事",
     "STAT+: Here are some health AI conversation starters for the holidays": "STAT+：以下是一些有关健康的人工智能话题，适合在假期时聊聊",
@@ -64,9 +73,7 @@
     "Common supplements rival antibiotics in treating severe gum disease": "常见补充剂在治疗重度牙龈疾病方面与抗生素不相上下",
     "Loneliness is making us sick, but we may be treating it all wrong": "孤独正在让我们生病，但我们可能一直在用错误的方式应对它",
     "The surprising reason women seem better at multitasking than men": "女性似乎比男性更擅长多任务处理的惊人原因",
-    "Too much of this common nutrient could be accelerating blood vessel aging": "过量摄入这种常见营养素可能会加速血管老化",
     "World’s largest trial of robotic knee replacement reveals surprising results": "全球最大规模的机器人膝关节置换术试验显示出令人惊喜的结果",
-    "Scientists discover a surprising twist in how the body burns calories": "科学家们发现了人体燃烧卡路里方式的一个令人惊讶的转变",
     "Why Medicare’s 2027 physician pay changes worry some specialists": "为什么Medicare的2027年医生薪酬变动让一些专科医生感到担忧",
     "STAT+: FDA approves Cogent’s drug for rare stomach cancer": "STAT+：FDA批准Cogent的罕见胃癌药物",
     "Engineered Medical Gloves Cut Bacterial Transmission by Up to 99%": "经过特殊设计的医用手套可将细菌传播减少多达99%",
@@ -83,14 +90,9 @@
     "RFK Jr. weighs in on plan to detonate toxic material in Iowa": "小罗伯特·肯尼迪就爱荷华州引爆有毒物质的计划发表看法",
     "Pharming pauses Ruconest production, warns of supply interruption": "Pharming暂停Ruconest生产，并警告供应中断",
     "The 38-year history behind Insmed, now Sanofi's strongest wager since 2004": "Insmed背后的38年历史，如今是赛诺菲自2004年以来的最大赌注",
-    "Common sleep and anxiety drugs could be harming aging brains": "常见的安眠药和抗焦虑药物可能对衰老的大脑有害",
-    "Peppermint oil significantly lowers blood pressure in just 20 days": "薄荷油仅需20天即可显著降低血压",
     "A tiny injectable sensor could change how millions of people monitor blood sugar": "一种微型注射式传感器有望改变数百万人的血糖监测方式",
-    "What is a thought made of? Why human consciousness may be beyond AI’s reach": "思想是由什么构成的？为什么人类意识可能超出了人工智能的范畴",
     "Opinion: Washington and Beijing are building walls around biotechnology. That’s the wrong approach": "观点：华盛顿和北京正在围绕生物技术筑起壁垒。这是错误的做法",
     "Despite stalling in court, Trump restrictions on foreign students have had a chilling effect on enrollment": "尽管在法庭上受阻，但特朗普对外国学生的限制仍对入学率产生了抑制作用",
-    "Stanford scientists discover 3 hidden brain types behind ADHD and anxiety": "斯坦福大学科学家发现多动症和焦虑症背后隐藏的3种大脑类型",
-    "Scientists discover a hidden gut defense that could prevent colon cancer": "科学家发现一种隐藏的肠道防御机制，可能预防结肠癌",
     "Cogent prepares for first commercial launch with GI tumor treatment": "Cogent 准备首次商业上市 GI 肿瘤治疗药物",
     "Why Genomics Won’t Converge on One Technology": "为什么基因组学不会在一种技术上趋同",
     "Alzheimer’s Study Shows Gal3 Shapes Aβ Remodeling and Microglial Responses": "阿尔茨海默病研究表明，Gal3塑造Aβ重塑和小胶质细胞反应",
@@ -105,11 +107,117 @@
     "Kymera's historic $1.75B offering; DiaMedica's fetal growth restriction data": "Kymera 创纪录的 17.5 亿美元募股；DiaMedica 的胎儿生长受限数据",
     "#SABCS26: Novartis, J&J unveil breast cancer data from biotech buyouts": "#SABCS26：诺华和强生公布生物技术收购的乳腺癌数据",
     "FDA clears Roche’s oral SERD as treatment in early-stage breast cancer": "FDA批准罗氏的口服SERD用于早期乳腺癌的治疗",
-    "STAT+: Pharmalittle: We’re reading about Sanofi buying Insmed, Roche touting its breast cancer pill, and more": "STAT+：Pharmalittle：我们正在阅读有关赛诺菲收购Insmed、罗氏推销其乳腺癌药物等内容",
-    "STAT+: Roche’s potential breast cancer blockbuster drug wins second FDA nod": "STAT+：罗氏的潜在乳腺癌重磅药物获得FDA的第二次批准",
-    "STAT+: Alaskan hospitals use AI to improve stroke care, peptides go mainstream, and RSNA 2026": "STAT+：阿拉斯加州医院使用人工智能改善中风护理，肽类药物成为主流，以及2026年北美放射学会年会"
+    "STAT+: Pharmalittle: We’re reading about Sanofi buying Insmed, Roche touting its breast cancer pill, and more": "STAT+：Pharmalittle：我们正在阅读有关赛诺菲收购Insmed、罗氏推销其乳腺癌药物等内容"
   },
   "items": [
+    {
+      "id": "science-daily-health-1",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "Scientists may have discovered the hidden root cause of allergies",
+      "titleZh": "科学家们可能已经发现了过敏的深层根源",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261128014255.htm",
+      "summary": "Scientists are challenging decades of medical thinking with a surprising hypothesis that allergies may begin with an energy failure inside the body's protective barrier cells rather than an overactive immune system. When these cells cannot cope with environmental stresses, they may trigger the immun",
+      "publishedAt": "2026-11-28T13:58:25+00:00"
+    },
+    {
+      "id": "science-daily-health-2",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "Yale scientists may have found a shortcut to the anti-aging benefits of eating less",
+      "titleZh": "耶鲁大学的科学家们可能已经找到了少食抗衰老的捷径",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261128010416.htm",
+      "summary": "Yale researchers have discovered that moderate calorie restriction reduces an immune protein linked to aging and chronic inflammation, apparently independently of weight loss. Blocking this protein could potentially mimic some of the benefits of eating less and help people stay healthier for longer.",
+      "publishedAt": "2026-11-28T13:44:12+00:00"
+    },
+    {
+      "id": "science-daily-health-5",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "MIT scientists discover a hidden switch that helps colon cancer spread",
+      "titleZh": "麻省理工学院科学家发现一个有助于结肠癌扩散的隐性开关",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261126063326.htm",
+      "summary": "Scientists have discovered a hidden biological pathway that allows colon cancer to spread and found that a high-fat diet can amplify its activity in mice. Blocking this pathway could offer a powerful new strategy for preventing potentially deadly metastasis.",
+      "publishedAt": "2026-11-28T13:20:15+00:00"
+    },
+    {
+      "id": "science-daily-health-8",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "New cancer drug tears down tumors’ walls and unleashes the immune system",
+      "titleZh": "新型抗癌药物可破坏肿瘤壁并激活免疫系统",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261126063318.htm",
+      "summary": "A promising experimental drug breaks down the protective barriers that many deadly cancers use to hide from the immune system. In mice, it eliminated aggressive pancreatic tumors, prevented breast cancer from spreading, and made otherwise resistant tumors vulnerable to immunotherapy. The treatment a",
+      "publishedAt": "2026-11-28T12:54:23+00:00"
+    },
+    {
+      "id": "science-daily-health-4",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "Sleeping 9 hours a night after 50 may be a surprising warning sign",
+      "titleZh": "50岁后每晚睡9个小时可能是一个令人惊讶的警示信号",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261127203617.htm",
+      "summary": "A large Finnish study suggests that how well and how long you sleep after age 50 may influence the length of your working career. Both severely disrupted sleep and sleeping nine or more hours a night were associated with spending less time in the workforce.",
+      "publishedAt": "2026-11-28T12:04:21+00:00"
+    },
+    {
+      "id": "science-daily-health-0",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "审批",
+      "title": "New once-daily pill slashes “bad” cholesterol by up to 65%",
+      "titleZh": "新型每日一片的药物可将“坏”胆固醇降低多达65%",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261128014259.htm",
+      "summary": "A newly approved once-daily pill can slash \"bad\" cholesterol by up to 65%, delivering the benefits of powerful injectable cholesterol-lowering drugs without the needles. With relatively few side effects, enlicitide could open up new treatment possibilities for people struggling to control their chol",
+      "publishedAt": "2026-11-28T09:37:58+00:00"
+    },
+    {
+      "id": "science-daily-health-3",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "技术",
+      "title": "Two overlooked “forever chemicals” linked to up to 2.5 times the odds of liver cancer",
+      "titleZh": "两种被忽视的“永久性化学物质”与肝癌风险增加高达2.5倍有关",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261127203625.htm",
+      "summary": "Scientists have linked two lesser-known “forever chemicals” to up to 2.5 times the odds of developing liver cancer. The findings reveal a potentially dangerous interaction between chemical exposure and a genetic susceptibility to fatty liver disease.",
+      "publishedAt": "2026-11-28T05:32:52+00:00"
+    },
+    {
+      "id": "science-daily-health-6",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "A single psychedelic dose may relieve depression in just 48 hours",
+      "titleZh": "单次迷幻剂用药可能在短短48小时内缓解抑郁症",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261126063324.htm",
+      "summary": "A single dose of psilocybin, the psychedelic compound in magic mushrooms, significantly reduced depressive symptoms within days, with patients reporting benefits lasting more than three months. The findings suggest a promising fast-acting alternative to traditional antidepressants, although question",
+      "publishedAt": "2026-11-28T02:12:41+00:00"
+    },
+    {
+      "id": "science-daily-health-7",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "Your daily coffee may be changing your gut in surprising ways",
+      "titleZh": "您的日常咖啡可能会以意想不到的方式改变您的肠道",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261126063321.htm",
+      "summary": "New research suggests that drinking coffee regularly may change how the digestive system works in surprising ways. Frequent coffee drinkers had more diverse gut bacteria, higher acidity in the small intestine, and more contractions in the colon. These contractions could promote healthy digestion and",
+      "publishedAt": "2026-11-28T00:28:25+00:00"
+    },
     {
       "id": "stat-news-0",
       "source": "STAT News",
@@ -147,7 +255,7 @@
       "publishedAt": "2026-11-27T14:54:22+00:00"
     },
     {
-      "id": "science-daily-health-5",
+      "id": "science-daily-health-14",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -183,7 +291,7 @@
       "publishedAt": "2026-11-27T09:30:00+00:00"
     },
     {
-      "id": "science-daily-health-8",
+      "id": "science-daily-health-17",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -195,7 +303,7 @@
       "publishedAt": "2026-11-27T08:45:06+00:00"
     },
     {
-      "id": "science-daily-health-0",
+      "id": "science-daily-health-9",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -207,7 +315,7 @@
       "publishedAt": "2026-11-27T04:42:17+00:00"
     },
     {
-      "id": "science-daily-health-1",
+      "id": "science-daily-health-10",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -219,7 +327,7 @@
       "publishedAt": "2026-11-27T03:56:06+00:00"
     },
     {
-      "id": "science-daily-health-3",
+      "id": "science-daily-health-12",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -231,7 +339,7 @@
       "publishedAt": "2026-11-26T23:34:32+00:00"
     },
     {
-      "id": "science-daily-health-6",
+      "id": "science-daily-health-15",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -267,7 +375,7 @@
       "publishedAt": "2026-11-26T12:00:00+00:00"
     },
     {
-      "id": "science-daily-health-2",
+      "id": "science-daily-health-11",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -279,7 +387,7 @@
       "publishedAt": "2026-11-26T11:43:30+00:00"
     },
     {
-      "id": "science-daily-health-9",
+      "id": "science-daily-health-18",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -291,7 +399,7 @@
       "publishedAt": "2026-11-26T11:32:30+00:00"
     },
     {
-      "id": "science-daily-health-4",
+      "id": "science-daily-health-13",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -303,19 +411,7 @@
       "publishedAt": "2026-11-26T11:21:47+00:00"
     },
     {
-      "id": "science-daily-health-13",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "Too much of this common nutrient could be accelerating blood vessel aging",
-      "titleZh": "过量摄入这种常见营养素可能会加速血管老化",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261124055847.htm",
-      "summary": "Researchers have uncovered a kidney protein that may hold an important key to vascular aging and longevity. The protein helps prevent excess phosphate from accumulating in the blood and gradually turning flexible blood vessels rigid. In animal models, a deficiency accelerated blood vessel aging and ",
-      "publishedAt": "2026-11-26T03:53:48+00:00"
-    },
-    {
-      "id": "science-daily-health-10",
+      "id": "science-daily-health-19",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -325,18 +421,6 @@
       "link": "https://www.sciencedaily.com/releases/2026/11/261124055904.htm",
       "summary": "Robot-assisted knee replacement surgery offers greater surgical precision, but a landmark clinical trial has revealed a surprising limitation. Despite the advanced technology, patients experienced no meaningful improvements in pain, mobility, or recovery compared with conventional surgery after one ",
       "publishedAt": "2026-11-26T01:04:22+00:00"
-    },
-    {
-      "id": "science-daily-health-11",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "Scientists discover a surprising twist in how the body burns calories",
-      "titleZh": "科学家们发现了人体燃烧卡路里方式的一个令人惊讶的转变",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261124055856.htm",
-      "summary": "Researchers have discovered that a drug can significantly increase the body's energy expenditure without clearly activating calorie-burning brown fat. The unexpected finding reveals a new challenge in developing obesity treatments that harness the body's natural fat-burning machinery.",
-      "publishedAt": "2026-11-25T23:37:49+00:00"
     },
     {
       "id": "stat-news-7",
@@ -531,31 +615,7 @@
       "publishedAt": "2026-11-25T12:02:17+00:00"
     },
     {
-      "id": "science-daily-health-12",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "审批",
-      "title": "Common sleep and anxiety drugs could be harming aging brains",
-      "titleZh": "常见的安眠药和抗焦虑药物可能对衰老的大脑有害",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261124055854.htm",
-      "summary": "Nearly one in three older adults with dementia or other cognitive disorders takes potentially harmful medications that can worsen brain function and increase the risk of hospitalization and premature death. Despite encouraging progress over the past decade, researchers warn that medication-related h",
-      "publishedAt": "2026-11-25T11:13:47+00:00"
-    },
-    {
       "id": "science-daily-health-16",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "Peppermint oil significantly lowers blood pressure in just 20 days",
-      "titleZh": "薄荷油仅需20天即可显著降低血压",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261123231553.htm",
-      "summary": "Peppermint oil may have a surprisingly powerful effect on blood pressure. In a randomized study of 40 adults, researchers found that taking small doses twice daily for 20 days lowered systolic blood pressure by an average of 8.5 mmHg. Those receiving a placebo experienced no significant improvement.",
-      "publishedAt": "2026-11-25T10:53:00+00:00"
-    },
-    {
-      "id": "science-daily-health-7",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -565,18 +625,6 @@
       "link": "https://www.sciencedaily.com/releases/2026/11/261125045256.htm",
       "summary": "Texas A&M researchers have discovered a way to dramatically reduce the cost of a key component in an experimental injectable glucose sensor without sacrificing performance. The technology uses fluorescent light to measure glucose levels from beneath the skin.",
       "publishedAt": "2026-11-25T09:52:56+00:00"
-    },
-    {
-      "id": "science-daily-health-15",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "What is a thought made of? Why human consciousness may be beyond AI’s reach",
-      "titleZh": "思想是由什么构成的？为什么人类意识可能超出了人工智能的范畴",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261124055712.htm",
-      "summary": "A new theory suggests that the brain may chemically encode and retrieve memories rather than relying solely on electrical signals. Researchers propose that interactions between brain cells and their molecular surroundings could help explain the intimate connection between memory, emotion, and though",
-      "publishedAt": "2026-11-25T09:30:54+00:00"
     },
     {
       "id": "stat-news-11",
@@ -601,30 +649,6 @@
       "link": "https://www.statnews.com/2026/11/25/foreign-students-us-biomedical-science-enrollment-drop-trump/?utm_campaign=rss",
       "summary": "New data show a clear drop in the enrollment of international graduate students, a key piece of the U.S. biomedical workforce.",
       "publishedAt": "2026-11-25T09:30:00+00:00"
-    },
-    {
-      "id": "science-daily-health-14",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "Stanford scientists discover 3 hidden brain types behind ADHD and anxiety",
-      "titleZh": "斯坦福大学科学家发现多动症和焦虑症背后隐藏的3种大脑类型",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261124055713.htm",
-      "summary": "An AI-powered analysis of thousands of children's brain scans has revealed three distinct brain types underlying ADHD and anxiety that do not neatly fit traditional diagnoses. These hidden biological patterns can appear before a diagnosis is made, potentially enabling earlier detection and more effe",
-      "publishedAt": "2026-11-25T04:11:59+00:00"
-    },
-    {
-      "id": "science-daily-health-19",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "Scientists discover a hidden gut defense that could prevent colon cancer",
-      "titleZh": "科学家发现一种隐藏的肠道防御机制，可能预防结肠癌",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261123005348.htm",
-      "summary": "A common antibody in the gut may be a powerful natural defense against colon cancer, with researchers finding that mice lacking it developed more than twice as many tumors. Restoring the antibody eliminated the increased risk, revealing a promising new avenue for preventing cancer before it starts.",
-      "publishedAt": "2026-11-25T01:09:43+00:00"
     },
     {
       "id": "endpoints-7",
@@ -813,7 +837,7 @@
       "lang": "en",
       "category": "审批",
       "title": "STAT+: Roche’s potential breast cancer blockbuster drug wins second FDA nod",
-      "titleZh": "STAT+：罗氏的潜在乳腺癌重磅药物获得FDA的第二次批准",
+      "titleZh": "",
       "link": "https://www.statnews.com/2026/11/24/biotech-news-roche-potential-breast-cancer-blockbluster-drug-wins-second-fda-nod/?utm_campaign=rss",
       "summary": "Roche's breast cancer pill has picked up its second FDA clearance in a week, this time in early-stage breast cancer for use after surgery.",
       "publishedAt": "2026-11-24T14:26:07+00:00"
@@ -825,7 +849,7 @@
       "lang": "en",
       "category": "技术",
       "title": "STAT+: Alaskan hospitals use AI to improve stroke care, peptides go mainstream, and RSNA 2026",
-      "titleZh": "STAT+：阿拉斯加州医院使用人工智能改善中风护理，肽类药物成为主流，以及2026年北美放射学会年会",
+      "titleZh": "",
       "link": "https://www.statnews.com/2026/11/24/alaskan-hospitals-using-ai-rsna-2026-peptides-health-tech/?utm_campaign=rss",
       "summary": "In this edition of STAT Health Tech: Alaskan hospitals using AI to improve stroke care, a look ahead at RSNA 2026, and peptides go mainstream.",
       "publishedAt": "2026-11-24T14:19:30+00:00"
@@ -865,18 +889,6 @@
       "link": "https://www.statnews.com/pharmalot/2026/11/24/fda-cites-two-drugmakers-for-failing-to-report-clinical-trial-results/?utm_campaign=rss",
       "summary": "For the first time in more than a year, the FDA sent notices to companies for failing to report required clinical trial information.",
       "publishedAt": "2026-11-24T13:39:31+00:00"
-    },
-    {
-      "id": "science-daily-health-18",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "Scientists discover a new type of depression that common antidepressants struggle to treat",
-      "titleZh": "",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261123005352.htm",
-      "summary": "Researchers have discovered a new subtype of depression that may affect nearly one in four people with severe, recurrent, or persistent depression. Known as \"circadian depression,\" it is linked to the body's internal clock and is associated with night owl tendencies, excessive sleep, persistent exha",
-      "publishedAt": "2026-11-24T10:47:51+00:00"
     },
     {
       "id": "stat-news-19",
@@ -1021,18 +1033,6 @@
       "link": "https://www.biopharmadive.com/news/kymera-eczema-pill-phase2-data-protein-degrader-dupixent-ebglyss/875462/",
       "summary": "The protein degrader drug showed &quot;biologic-like efficacy,&quot; according to Wall Street analysts who argued it could challenge Sanofi and Regeneron&rsquo;s market leader Dupixent.",
       "publishedAt": "2026-11-23T14:53:55+00:00"
-    },
-    {
-      "id": "science-daily-health-17",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "New gum disease treatment kills bad bacteria while sparing the good",
-      "titleZh": "",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261123005356.htm",
-      "summary": "Researchers in Japan have developed an innovative gum disease treatment that uses egg yolk antibodies and near-infrared light to destroy harmful bacteria without harming beneficial microbes. Unlike conventional treatments, the approach preserves the mouth's natural bacterial balance and protects hea",
-      "publishedAt": "2026-11-23T11:55:17+00:00"
     },
     {
       "id": "biopharma-dive-7",
