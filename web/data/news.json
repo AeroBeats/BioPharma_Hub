@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-11-29T10:13:27.702872+00:00",
+  "updatedAt": "2026-11-29T19:10:26.269315+00:00",
   "count": 96,
   "sources": [
     {
@@ -48,6 +48,9 @@
   ],
   "failedSources": [],
   "translations": {
+    "A single injection could lubricate joints and fight osteoarthritis for weeks": "一次注射即可润滑关节，并对抗骨关节炎数周",
+    "Memory loss may not be the first warning sign of Alzheimer’s": "记忆力减退可能不是阿尔茨海默病的第一个警示信号",
+    "LSD and psilocybin leave surprisingly different marks on the brain": "LSD和裸盖菇素在大脑上留下的印记截然不同",
     "Why damaged nerves struggle to heal may come down to a single protein": "为什么受损的神经难以愈合可能归结为单一蛋白质",
     "Brain scans reveal that autistic brains are far more diverse than expected": "脑部扫描显示自闭症患者的大脑远比预期更加多样化",
     "Scientists may have discovered the hidden root cause of allergies": "科学家们可能已经发现了过敏的深层根源",
@@ -65,11 +68,9 @@
     "Breathing less oxygen tripled lifespan in mice with a deadly brain disorder": "呼吸较少的氧气使患有致命脑部疾病的小鼠寿命延长三倍",
     "Pregnancy is the ‘perfect storm’ for eating disorders, but doctors keep missing them": "怀孕是饮食失调的“完美风暴”，但医生却一直忽视这一点",
     "Opinion: Montana’s ‘right to try’ law makes patients responsible for bearing costs — and risks": "观点：蒙大拿州的“尝试权”法律让患者承担费用和风险",
-    "One type of physical activity is linked to a 20% higher dementia risk": "一种类型的体育活动与痴呆症风险高出20%有关",
     "A fat-burning molecule has an unexpected benefit for your muscles": "一种燃烧脂肪的分子对您的肌肉有意外的好处",
     "Scientists identify two ages when children may be most vulnerable to screen time": "科学家们确定了儿童可能最容易受到屏幕时间影响的两个年龄段",
     "This dietary supplement may have an unexpected benefit for the brain": "这种膳食补充剂可能对大脑有意外的益处",
-    "For decades, scientists may have misunderstood how brain cells work": "几十年来，科学家们可能一直误解了脑细胞的工作原理",
     "In a fertility advance, engineered molecular glue stabilizes chromosomes in aging eggs": "在生育领域的进步中，经过基因工程改造的分子胶稳定了衰老卵子的染色体",
     "STAT+: The grueling struggle to find a primary care doctor in the ‘medical capital’ of America": "STAT+：在美国“医疗之都”寻找初级保健医生的艰苦历程",
     "Common supplements rival antibiotics in treating severe gum disease": "常见补充剂在治疗重度牙龈疾病方面与抗生素不相上下",
@@ -90,7 +91,6 @@
     "RFK Jr. weighs in on plan to detonate toxic material in Iowa": "小罗伯特·肯尼迪就爱荷华州引爆有毒物质的计划发表看法",
     "Pharming pauses Ruconest production, warns of supply interruption": "Pharming暂停Ruconest生产，并警告供应中断",
     "The 38-year history behind Insmed, now Sanofi's strongest wager since 2004": "Insmed背后的38年历史，如今是赛诺菲自2004年以来的最大赌注",
-    "A tiny injectable sensor could change how millions of people monitor blood sugar": "一种微型注射式传感器有望改变数百万人的血糖监测方式",
     "Opinion: Washington and Beijing are building walls around biotechnology. That’s the wrong approach": "观点：华盛顿和北京正在围绕生物技术筑起壁垒。这是错误的做法",
     "Despite stalling in court, Trump restrictions on foreign students have had a chilling effect on enrollment": "尽管在法庭上受阻，但特朗普对外国学生的限制仍对入学率产生了抑制作用",
     "Cogent prepares for first commercial launch with GI tumor treatment": "Cogent 准备首次商业上市 GI 肿瘤治疗药物",
@@ -111,7 +111,43 @@
   },
   "items": [
     {
-      "id": "science-daily-health-3",
+      "id": "science-daily-health-4",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "A single injection could lubricate joints and fight osteoarthritis for weeks",
+      "titleZh": "一次注射即可润滑关节，并对抗骨关节炎数周",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261128010154.htm",
+      "summary": "Researchers at the University at Buffalo have developed an innovative injectable hydrogel that could transform the treatment of osteoarthritis by simultaneously lubricating damaged joints and delivering medication for weeks at a time. After a single injection, the liquid transforms into a slippery, ",
+      "publishedAt": "2026-11-29T13:26:57+00:00"
+    },
+    {
+      "id": "science-daily-health-6",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "Memory loss may not be the first warning sign of Alzheimer’s",
+      "titleZh": "记忆力减退可能不是阿尔茨海默病的第一个警示信号",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261127203635.htm",
+      "summary": "Alzheimer’s disease may begin undermining the brain’s ability to adapt long before it affects memory. Researchers discovered that animal models struggled with changing rules months before showing signs of memory impairment. Calming an overactive brain circuit restored cognitive flexibility and reduc",
+      "publishedAt": "2026-11-29T13:17:14+00:00"
+    },
+    {
+      "id": "science-daily-health-0",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "LSD and psilocybin leave surprisingly different marks on the brain",
+      "titleZh": "LSD和裸盖菇素在大脑上留下的印记截然不同",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261129014716.htm",
+      "summary": "Psychedelic drugs may have far more distinct effects on the brain than scientists previously realized. Researchers from the University of Southern Denmark compared LSD, psilocybin, and 2C-B using brain scans in rats, discovering that each drug produced a unique pattern of brain activity, with differ",
+      "publishedAt": "2026-11-29T09:13:43+00:00"
+    },
+    {
+      "id": "science-daily-health-5",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -123,7 +159,7 @@
       "publishedAt": "2026-11-29T00:58:19+00:00"
     },
     {
-      "id": "science-daily-health-5",
+      "id": "science-daily-health-8",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -135,7 +171,7 @@
       "publishedAt": "2026-11-28T23:51:04+00:00"
     },
     {
-      "id": "science-daily-health-1",
+      "id": "science-daily-health-2",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -147,7 +183,7 @@
       "publishedAt": "2026-11-28T13:58:25+00:00"
     },
     {
-      "id": "science-daily-health-2",
+      "id": "science-daily-health-3",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -159,7 +195,7 @@
       "publishedAt": "2026-11-28T13:44:12+00:00"
     },
     {
-      "id": "science-daily-health-7",
+      "id": "science-daily-health-10",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -171,7 +207,7 @@
       "publishedAt": "2026-11-28T13:20:15+00:00"
     },
     {
-      "id": "science-daily-health-10",
+      "id": "science-daily-health-13",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -183,7 +219,7 @@
       "publishedAt": "2026-11-28T12:54:23+00:00"
     },
     {
-      "id": "science-daily-health-6",
+      "id": "science-daily-health-9",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -195,7 +231,7 @@
       "publishedAt": "2026-11-28T12:04:21+00:00"
     },
     {
-      "id": "science-daily-health-0",
+      "id": "science-daily-health-1",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -207,7 +243,7 @@
       "publishedAt": "2026-11-28T09:37:58+00:00"
     },
     {
-      "id": "science-daily-health-4",
+      "id": "science-daily-health-7",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -219,7 +255,7 @@
       "publishedAt": "2026-11-28T05:32:52+00:00"
     },
     {
-      "id": "science-daily-health-8",
+      "id": "science-daily-health-11",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -231,7 +267,7 @@
       "publishedAt": "2026-11-28T02:12:41+00:00"
     },
     {
-      "id": "science-daily-health-9",
+      "id": "science-daily-health-12",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -279,7 +315,7 @@
       "publishedAt": "2026-11-27T14:54:22+00:00"
     },
     {
-      "id": "science-daily-health-16",
+      "id": "science-daily-health-19",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -315,19 +351,7 @@
       "publishedAt": "2026-11-27T09:30:00+00:00"
     },
     {
-      "id": "science-daily-health-19",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "审批",
-      "title": "One type of physical activity is linked to a 20% higher dementia risk",
-      "titleZh": "一种类型的体育活动与痴呆症风险高出20%有关",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261125045246.htm",
-      "summary": "A massive study has revealed that exercising for pleasure and performing physical labor at work may have surprisingly different implications for brain health. While recreational exercise was linked to a 24% lower dementia risk, physically demanding work was associated with a 20% higher risk, suggest",
-      "publishedAt": "2026-11-27T08:45:06+00:00"
-    },
-    {
-      "id": "science-daily-health-11",
+      "id": "science-daily-health-14",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -339,7 +363,7 @@
       "publishedAt": "2026-11-27T04:42:17+00:00"
     },
     {
-      "id": "science-daily-health-12",
+      "id": "science-daily-health-15",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -351,7 +375,7 @@
       "publishedAt": "2026-11-27T03:56:06+00:00"
     },
     {
-      "id": "science-daily-health-14",
+      "id": "science-daily-health-17",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -361,18 +385,6 @@
       "link": "https://www.sciencedaily.com/releases/2026/11/261125045311.htm",
       "summary": "A naturally derived dietary supplement called urolithin A may help the brain get more oxygen and nutrients when it needs them most. In a randomized clinical trial involving 50 middle-aged adults with obesity, researchers found that taking the supplement daily for four weeks increased blood flow to t",
       "publishedAt": "2026-11-26T23:34:32+00:00"
-    },
-    {
-      "id": "science-daily-health-17",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "For decades, scientists may have misunderstood how brain cells work",
-      "titleZh": "几十年来，科学家们可能一直误解了脑细胞的工作原理",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261125045302.htm",
-      "summary": "A major new study challenges a long-standing assumption about how the brain works, revealing that most neurons are versatile multitaskers rather than highly specialized workers. By analyzing recordings from 43 regions of the mouse brain, researchers discovered that although some neurons are dedicate",
-      "publishedAt": "2026-11-26T21:36:09+00:00"
     },
     {
       "id": "stat-news-5",
@@ -399,7 +411,7 @@
       "publishedAt": "2026-11-26T12:00:00+00:00"
     },
     {
-      "id": "science-daily-health-13",
+      "id": "science-daily-health-16",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -411,7 +423,7 @@
       "publishedAt": "2026-11-26T11:43:30+00:00"
     },
     {
-      "id": "science-daily-health-15",
+      "id": "science-daily-health-18",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -613,18 +625,6 @@
       "link": "https://endpoints.news/the-38-year-history-behind-insmed-now-sanofis-strongest-wager-since-2004/",
       "summary": "The biggest biopharma deal since 2023 — a $41 billion buyout of a respiratory drugmaker — was 38 years in the making. Sanofi's move Tuesday for Insmed marked the culmination of a complicated saga ...",
       "publishedAt": "2026-11-25T12:02:17+00:00"
-    },
-    {
-      "id": "science-daily-health-18",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "A tiny injectable sensor could change how millions of people monitor blood sugar",
-      "titleZh": "一种微型注射式传感器有望改变数百万人的血糖监测方式",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261125045256.htm",
-      "summary": "Texas A&M researchers have discovered a way to dramatically reduce the cost of a key component in an experimental injectable glucose sensor without sacrificing performance. The technology uses fluorescent light to measure glucose levels from beneath the skin.",
-      "publishedAt": "2026-11-25T09:52:56+00:00"
     },
     {
       "id": "stat-news-11",
