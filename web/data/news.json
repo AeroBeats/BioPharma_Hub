@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-11-29T01:58:34.038453+00:00",
+  "updatedAt": "2026-11-29T10:13:27.702872+00:00",
   "count": 96,
   "sources": [
     {
@@ -48,6 +48,8 @@
   ],
   "failedSources": [],
   "translations": {
+    "Why damaged nerves struggle to heal may come down to a single protein": "为什么受损的神经难以愈合可能归结为单一蛋白质",
+    "Brain scans reveal that autistic brains are far more diverse than expected": "脑部扫描显示自闭症患者的大脑远比预期更加多样化",
     "Scientists may have discovered the hidden root cause of allergies": "科学家们可能已经发现了过敏的深层根源",
     "Yale scientists may have found a shortcut to the anti-aging benefits of eating less": "耶鲁大学的科学家们可能已经找到了少食抗衰老的捷径",
     "MIT scientists discover a hidden switch that helps colon cancer spread": "麻省理工学院科学家发现一个有助于结肠癌扩散的隐性开关",
@@ -71,9 +73,7 @@
     "In a fertility advance, engineered molecular glue stabilizes chromosomes in aging eggs": "在生育领域的进步中，经过基因工程改造的分子胶稳定了衰老卵子的染色体",
     "STAT+: The grueling struggle to find a primary care doctor in the ‘medical capital’ of America": "STAT+：在美国“医疗之都”寻找初级保健医生的艰苦历程",
     "Common supplements rival antibiotics in treating severe gum disease": "常见补充剂在治疗重度牙龈疾病方面与抗生素不相上下",
-    "Loneliness is making us sick, but we may be treating it all wrong": "孤独正在让我们生病，但我们可能一直在用错误的方式应对它",
     "The surprising reason women seem better at multitasking than men": "女性似乎比男性更擅长多任务处理的惊人原因",
-    "World’s largest trial of robotic knee replacement reveals surprising results": "全球最大规模的机器人膝关节置换术试验显示出令人惊喜的结果",
     "Why Medicare’s 2027 physician pay changes worry some specialists": "为什么Medicare的2027年医生薪酬变动让一些专科医生感到担忧",
     "STAT+: FDA approves Cogent’s drug for rare stomach cancer": "STAT+：FDA批准Cogent的罕见胃癌药物",
     "Engineered Medical Gloves Cut Bacterial Transmission by Up to 99%": "经过特殊设计的医用手套可将细菌传播减少多达99%",
@@ -111,6 +111,30 @@
   },
   "items": [
     {
+      "id": "science-daily-health-3",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "技术",
+      "title": "Why damaged nerves struggle to heal may come down to a single protein",
+      "titleZh": "为什么受损的神经难以愈合可能归结为单一蛋白质",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261128005831.htm",
+      "summary": "Mount Sinai scientists have discovered a hidden molecular brake that restricts the regeneration of damaged nerve fibers. Releasing this brake improved movement and sensory recovery in injured mice, raising hopes for new treatments for spinal cord injuries and other neurological conditions.",
+      "publishedAt": "2026-11-29T00:58:19+00:00"
+    },
+    {
+      "id": "science-daily-health-5",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "技术",
+      "title": "Brain scans reveal that autistic brains are far more diverse than expected",
+      "titleZh": "脑部扫描显示自闭症患者的大脑远比预期更加多样化",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261127203622.htm",
+      "summary": "Brain scans taken during movie viewing revealed that people with and without autism process the same scenes surprisingly similarly on average, but individual responses vary much more among those with autism. The findings suggest that the key to better understanding autism may lie in individual brain",
+      "publishedAt": "2026-11-28T23:51:04+00:00"
+    },
+    {
       "id": "science-daily-health-1",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
@@ -135,7 +159,7 @@
       "publishedAt": "2026-11-28T13:44:12+00:00"
     },
     {
-      "id": "science-daily-health-5",
+      "id": "science-daily-health-7",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -147,7 +171,7 @@
       "publishedAt": "2026-11-28T13:20:15+00:00"
     },
     {
-      "id": "science-daily-health-8",
+      "id": "science-daily-health-10",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -159,7 +183,7 @@
       "publishedAt": "2026-11-28T12:54:23+00:00"
     },
     {
-      "id": "science-daily-health-4",
+      "id": "science-daily-health-6",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -183,7 +207,7 @@
       "publishedAt": "2026-11-28T09:37:58+00:00"
     },
     {
-      "id": "science-daily-health-3",
+      "id": "science-daily-health-4",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -195,7 +219,7 @@
       "publishedAt": "2026-11-28T05:32:52+00:00"
     },
     {
-      "id": "science-daily-health-6",
+      "id": "science-daily-health-8",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -207,7 +231,7 @@
       "publishedAt": "2026-11-28T02:12:41+00:00"
     },
     {
-      "id": "science-daily-health-7",
+      "id": "science-daily-health-9",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -255,7 +279,7 @@
       "publishedAt": "2026-11-27T14:54:22+00:00"
     },
     {
-      "id": "science-daily-health-14",
+      "id": "science-daily-health-16",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -291,7 +315,7 @@
       "publishedAt": "2026-11-27T09:30:00+00:00"
     },
     {
-      "id": "science-daily-health-17",
+      "id": "science-daily-health-19",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -303,7 +327,7 @@
       "publishedAt": "2026-11-27T08:45:06+00:00"
     },
     {
-      "id": "science-daily-health-9",
+      "id": "science-daily-health-11",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -315,7 +339,7 @@
       "publishedAt": "2026-11-27T04:42:17+00:00"
     },
     {
-      "id": "science-daily-health-10",
+      "id": "science-daily-health-12",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -327,7 +351,7 @@
       "publishedAt": "2026-11-27T03:56:06+00:00"
     },
     {
-      "id": "science-daily-health-12",
+      "id": "science-daily-health-14",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -339,7 +363,7 @@
       "publishedAt": "2026-11-26T23:34:32+00:00"
     },
     {
-      "id": "science-daily-health-15",
+      "id": "science-daily-health-17",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -375,7 +399,7 @@
       "publishedAt": "2026-11-26T12:00:00+00:00"
     },
     {
-      "id": "science-daily-health-11",
+      "id": "science-daily-health-13",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -387,19 +411,7 @@
       "publishedAt": "2026-11-26T11:43:30+00:00"
     },
     {
-      "id": "science-daily-health-18",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "审批",
-      "title": "Loneliness is making us sick, but we may be treating it all wrong",
-      "titleZh": "孤独正在让我们生病，但我们可能一直在用错误的方式应对它",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261124055906.htm",
-      "summary": "Loneliness can be surprisingly deadly, with previous research linking it to a roughly 30% increase in the risk of premature death. However, a new study warns that treating loneliness as a medical condition could distract from its deeper social causes. While healthcare professionals can offer support",
-      "publishedAt": "2026-11-26T11:32:30+00:00"
-    },
-    {
-      "id": "science-daily-health-13",
+      "id": "science-daily-health-15",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -409,18 +421,6 @@
       "link": "https://www.sciencedaily.com/releases/2026/11/261125045306.htm",
       "summary": "Men and women appear to be similarly capable of multitasking, but men are more than twice as likely to ignore conversation while juggling multiple activities. Researchers believe this unexpected difference may help explain why women are widely perceived as better multitaskers.",
       "publishedAt": "2026-11-26T11:21:47+00:00"
-    },
-    {
-      "id": "science-daily-health-19",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "World’s largest trial of robotic knee replacement reveals surprising results",
-      "titleZh": "全球最大规模的机器人膝关节置换术试验显示出令人惊喜的结果",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261124055904.htm",
-      "summary": "Robot-assisted knee replacement surgery offers greater surgical precision, but a landmark clinical trial has revealed a surprising limitation. Despite the advanced technology, patients experienced no meaningful improvements in pain, mobility, or recovery compared with conventional surgery after one ",
-      "publishedAt": "2026-11-26T01:04:22+00:00"
     },
     {
       "id": "stat-news-7",
@@ -615,7 +615,7 @@
       "publishedAt": "2026-11-25T12:02:17+00:00"
     },
     {
-      "id": "science-daily-health-16",
+      "id": "science-daily-health-18",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
