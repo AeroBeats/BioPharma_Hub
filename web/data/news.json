@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-11-30T01:54:00.722041+00:00",
+  "updatedAt": "2026-11-30T11:27:43.634542+00:00",
   "count": 96,
   "sources": [
     {
@@ -48,6 +48,13 @@
   ],
   "failedSources": [],
   "translations": {
+    "How Structure Therapeutics plans to break into the obesity pill market": "Structure Therapeutics计划如何打入肥胖症药物市场",
+    "STAT+: The U.S. wants faster clinical trials. But first, it needs more willing patients": "STAT+：美国希望临床试验更快。但首先，它需要更多愿意参与的患者",
+    "Opinion: In blocking deramiocel, the FDA betrayed the rare disease community": "观点：FDA在叫停deramiocel时背叛了罕见病群体",
+    "Opinion: California is banning AI doctors. Instead, it should follow Utah’s lead": "观点：加利福尼亚州正在禁止人工智能医生。相反，它应该效仿犹他州的做法",
+    "STAT+: From slashed quality scores to ‘Medicare for All,’ Medicare Advantage faces regulatory tidal wave": "STAT+：从质量评分大幅下调到“全民医保”，Medicare Advantage面临监管巨浪",
+    "Night owls face a 70% higher risk of early retirement due to poor health": "由于健康状况不佳，夜猫子因健康状况不佳而提前退休的风险高出70%",
+    "This anti-aging supplement improved blood vessel function in just 60 minutes": "这款抗衰老保健品仅需60分钟即可改善血管功能",
     "A single injection could lubricate joints and fight osteoarthritis for weeks": "一次注射即可润滑关节，并对抗骨关节炎数周",
     "Memory loss may not be the first warning sign of Alzheimer’s": "记忆力减退可能不是阿尔茨海默病的第一个警示信号",
     "LSD and psilocybin leave surprisingly different marks on the brain": "LSD和裸盖菇素在大脑上留下的印记截然不同",
@@ -65,7 +72,6 @@
     "STAT+: FDA extends assessment of experimental Vertex kidney drug": "STAT+：FDA延长对Vertex实验性肾脏药物的评估时间",
     "The stories we’re grateful for this year": "今年让我们心怀感激的故事",
     "STAT+: Here are some health AI conversation starters for the holidays": "STAT+：以下是一些有关健康的人工智能话题，适合在假期时聊聊",
-    "Breathing less oxygen tripled lifespan in mice with a deadly brain disorder": "呼吸较少的氧气使患有致命脑部疾病的小鼠寿命延长三倍",
     "Pregnancy is the ‘perfect storm’ for eating disorders, but doctors keep missing them": "怀孕是饮食失调的“完美风暴”，但医生却一直忽视这一点",
     "Opinion: Montana’s ‘right to try’ law makes patients responsible for bearing costs — and risks": "观点：蒙大拿州的“尝试权”法律让患者承担费用和风险",
     "A fat-burning molecule has an unexpected benefit for your muscles": "一种燃烧脂肪的分子对您的肌肉有意外的好处",
@@ -74,7 +80,6 @@
     "In a fertility advance, engineered molecular glue stabilizes chromosomes in aging eggs": "在生育领域的进步中，经过基因工程改造的分子胶稳定了衰老卵子的染色体",
     "STAT+: The grueling struggle to find a primary care doctor in the ‘medical capital’ of America": "STAT+：在美国“医疗之都”寻找初级保健医生的艰苦历程",
     "Common supplements rival antibiotics in treating severe gum disease": "常见补充剂在治疗重度牙龈疾病方面与抗生素不相上下",
-    "The surprising reason women seem better at multitasking than men": "女性似乎比男性更擅长多任务处理的惊人原因",
     "Why Medicare’s 2027 physician pay changes worry some specialists": "为什么Medicare的2027年医生薪酬变动让一些专科医生感到担忧",
     "STAT+: FDA approves Cogent’s drug for rare stomach cancer": "STAT+：FDA批准Cogent的罕见胃癌药物",
     "Engineered Medical Gloves Cut Bacterial Transmission by Up to 99%": "经过特殊设计的医用手套可将细菌传播减少多达99%",
@@ -102,16 +107,95 @@
     "Drug labels must flag accelerated approval to patients, FDA says": "FDA表示，药品标签必须向患者标明加速批准",
     "Sanofi makes a huge bet on life after Dupixent": "赛诺菲在度普利尤单抗之后对未来下大赌注",
     "FDA approves BridgeBio muscular dystrophy drug": "FDA批准BridgeBio的肌营养不良症药物",
-    "Pharming eyes deals, awaits leniolisib readout as it looks for new CEO": "Pharming 正在物色收购目标，等待 Leniolisib 的数据结果，同时也在寻找新任首席执行官",
-    "Consumers’ changing relationships with blood testing": "消费者与血液检测之间不断变化的关系",
-    "Kymera's historic $1.75B offering; DiaMedica's fetal growth restriction data": "Kymera 创纪录的 17.5 亿美元募股；DiaMedica 的胎儿生长受限数据",
-    "#SABCS26: Novartis, J&J unveil breast cancer data from biotech buyouts": "#SABCS26：诺华和强生公布生物技术收购的乳腺癌数据",
-    "FDA clears Roche’s oral SERD as treatment in early-stage breast cancer": "FDA批准罗氏的口服SERD用于早期乳腺癌的治疗",
-    "STAT+: Pharmalittle: We’re reading about Sanofi buying Insmed, Roche touting its breast cancer pill, and more": "STAT+：Pharmalittle：我们正在阅读有关赛诺菲收购Insmed、罗氏推销其乳腺癌药物等内容"
+    "Pharming eyes deals, awaits leniolisib readout as it looks for new CEO": "Pharming 正在物色收购目标，等待 Leniolisib 的数据结果，同时也在寻找新任首席执行官"
   },
   "items": [
     {
-      "id": "science-daily-health-4",
+      "id": "endpoints-0",
+      "source": "Endpoints News",
+      "sourceId": "endpoints",
+      "lang": "en",
+      "category": "市场",
+      "title": "How Structure Therapeutics plans to break into the obesity pill market",
+      "titleZh": "Structure Therapeutics计划如何打入肥胖症药物市场",
+      "link": "https://endpoints.news/how-structure-therapeutics-plans-to-break-into-the-obesity-pill-market/",
+      "summary": "LONDON — Structure Therapeutics is hoping to prove that obesity pills can be as powerful as injections. Its lead candidate, called aleniglipron, is in two pivotal trials in obesity patients and patients with obesity and diabetes ...",
+      "publishedAt": "2026-11-30T11:00:09+00:00"
+    },
+    {
+      "id": "stat-news-0",
+      "source": "STAT News",
+      "sourceId": "stat-news",
+      "lang": "en",
+      "category": "研发",
+      "title": "STAT+: The U.S. wants faster clinical trials. But first, it needs more willing patients",
+      "titleZh": "STAT+：美国希望临床试验更快。但首先，它需要更多愿意参与的患者",
+      "link": "https://www.statnews.com/2026/11/30/faster-clinical-trials-act-operation-trialblazer-increase-patient-trust/?utm_campaign=rss",
+      "summary": "Advocates want to improve the U.S. clinical trial infrastructure. But do Americans trust the U.S. health care system enough to take part?",
+      "publishedAt": "2026-11-30T09:30:00+00:00"
+    },
+    {
+      "id": "stat-news-1",
+      "source": "STAT News",
+      "sourceId": "stat-news",
+      "lang": "en",
+      "category": "审批",
+      "title": "Opinion: In blocking deramiocel, the FDA betrayed the rare disease community",
+      "titleZh": "观点：FDA在叫停deramiocel时背叛了罕见病群体",
+      "link": "https://www.statnews.com/2026/11/30/deramiocel-capricor-duchenne-muscular-dystrophy-fda-betrayal/?utm_campaign=rss",
+      "summary": "FDA’s recent actions appear to contradict its Rare Disease Framework Initiative, writes Duchenne advocate Catherine Jayasuriya.",
+      "publishedAt": "2026-11-30T09:30:00+00:00"
+    },
+    {
+      "id": "stat-news-2",
+      "source": "STAT News",
+      "sourceId": "stat-news",
+      "lang": "en",
+      "category": "技术",
+      "title": "Opinion: California is banning AI doctors. Instead, it should follow Utah’s lead",
+      "titleZh": "观点：加利福尼亚州正在禁止人工智能医生。相反，它应该效仿犹他州的做法",
+      "link": "https://www.statnews.com/2026/11/30/california-ai-doctor-ban-research-doctronic-utah/?utm_campaign=rss",
+      "summary": "“In many ways, California is better placed to run the clinical AI experiment than any state in the country,” writes Alon Bergman.",
+      "publishedAt": "2026-11-30T09:30:00+00:00"
+    },
+    {
+      "id": "stat-news-3",
+      "source": "STAT News",
+      "sourceId": "stat-news",
+      "lang": "en",
+      "category": "审批",
+      "title": "STAT+: From slashed quality scores to ‘Medicare for All,’ Medicare Advantage faces regulatory tidal wave",
+      "titleZh": "STAT+：从质量评分大幅下调到“全民医保”，Medicare Advantage面临监管巨浪",
+      "link": "https://www.statnews.com/2026/11/30/medicare-advantage-2027-forecast-audits-cuts-political-pressure/?utm_campaign=rss",
+      "summary": "The Medicare Advantage industry is staring down a future that could cut tens of billions of dollars annually from budgets.",
+      "publishedAt": "2026-11-30T09:30:00+00:00"
+    },
+    {
+      "id": "science-daily-health-1",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "Night owls face a 70% higher risk of early retirement due to poor health",
+      "titleZh": "由于健康状况不佳，夜猫子因健康状况不佳而提前退休的风险高出70%",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261128014308.htm",
+      "summary": "Night owls may face a significantly higher risk of being forced into early retirement due to poor health. A 12-year Finnish study found that people who naturally preferred staying up late were 70% more likely to receive a disability pension than morning people. Researchers suspect that disruptions t",
+      "publishedAt": "2026-11-30T02:54:32+00:00"
+    },
+    {
+      "id": "science-daily-health-2",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "This anti-aging supplement improved blood vessel function in just 60 minutes",
+      "titleZh": "这款抗衰老保健品仅需60分钟即可改善血管功能",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261128014303.htm",
+      "summary": "A nutritional supplement targeting multiple mechanisms of aging improved blood vessel function, reduced arterial stiffness, and lowered blood pressure in a six-month clinical trial. Some improvements appeared within just one hour of the first dose, offering promising clues about how targeting the bi",
+      "publishedAt": "2026-11-30T00:19:07+00:00"
+    },
+    {
+      "id": "science-daily-health-6",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -123,7 +207,7 @@
       "publishedAt": "2026-11-29T13:26:57+00:00"
     },
     {
-      "id": "science-daily-health-6",
+      "id": "science-daily-health-8",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -147,7 +231,7 @@
       "publishedAt": "2026-11-29T09:13:43+00:00"
     },
     {
-      "id": "science-daily-health-5",
+      "id": "science-daily-health-7",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -159,7 +243,7 @@
       "publishedAt": "2026-11-29T00:58:19+00:00"
     },
     {
-      "id": "science-daily-health-8",
+      "id": "science-daily-health-10",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -171,7 +255,7 @@
       "publishedAt": "2026-11-28T23:51:04+00:00"
     },
     {
-      "id": "science-daily-health-2",
+      "id": "science-daily-health-4",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -183,7 +267,7 @@
       "publishedAt": "2026-11-28T13:58:25+00:00"
     },
     {
-      "id": "science-daily-health-3",
+      "id": "science-daily-health-5",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -195,7 +279,7 @@
       "publishedAt": "2026-11-28T13:44:12+00:00"
     },
     {
-      "id": "science-daily-health-10",
+      "id": "science-daily-health-12",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -207,7 +291,7 @@
       "publishedAt": "2026-11-28T13:20:15+00:00"
     },
     {
-      "id": "science-daily-health-13",
+      "id": "science-daily-health-15",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -219,7 +303,7 @@
       "publishedAt": "2026-11-28T12:54:23+00:00"
     },
     {
-      "id": "science-daily-health-9",
+      "id": "science-daily-health-11",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -231,7 +315,7 @@
       "publishedAt": "2026-11-28T12:04:21+00:00"
     },
     {
-      "id": "science-daily-health-1",
+      "id": "science-daily-health-3",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -243,7 +327,7 @@
       "publishedAt": "2026-11-28T09:37:58+00:00"
     },
     {
-      "id": "science-daily-health-7",
+      "id": "science-daily-health-9",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -255,7 +339,7 @@
       "publishedAt": "2026-11-28T05:32:52+00:00"
     },
     {
-      "id": "science-daily-health-11",
+      "id": "science-daily-health-13",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -267,7 +351,7 @@
       "publishedAt": "2026-11-28T02:12:41+00:00"
     },
     {
-      "id": "science-daily-health-12",
+      "id": "science-daily-health-14",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -279,7 +363,7 @@
       "publishedAt": "2026-11-28T00:28:25+00:00"
     },
     {
-      "id": "stat-news-0",
+      "id": "stat-news-4",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -291,7 +375,7 @@
       "publishedAt": "2026-11-27T16:00:54+00:00"
     },
     {
-      "id": "stat-news-1",
+      "id": "stat-news-5",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -303,7 +387,7 @@
       "publishedAt": "2026-11-27T15:49:05+00:00"
     },
     {
-      "id": "stat-news-2",
+      "id": "stat-news-6",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -315,19 +399,7 @@
       "publishedAt": "2026-11-27T14:54:22+00:00"
     },
     {
-      "id": "science-daily-health-19",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "Breathing less oxygen tripled lifespan in mice with a deadly brain disorder",
-      "titleZh": "呼吸较少的氧气使患有致命脑部疾病的小鼠寿命延长三倍",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261125045304.htm",
-      "summary": "Oxygen is essential for life, but too much of it can become dangerously toxic, particularly in people with certain neurological and mitochondrial disorders. Scientists at Gladstone Institutes have discovered that defective proteins can disrupt the ability of mitochondria to consume oxygen, allowing ",
-      "publishedAt": "2026-11-27T09:38:19+00:00"
-    },
-    {
-      "id": "stat-news-3",
+      "id": "stat-news-7",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -339,7 +411,7 @@
       "publishedAt": "2026-11-27T09:30:00+00:00"
     },
     {
-      "id": "stat-news-4",
+      "id": "stat-news-8",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -351,7 +423,7 @@
       "publishedAt": "2026-11-27T09:30:00+00:00"
     },
     {
-      "id": "science-daily-health-14",
+      "id": "science-daily-health-16",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -363,7 +435,7 @@
       "publishedAt": "2026-11-27T04:42:17+00:00"
     },
     {
-      "id": "science-daily-health-15",
+      "id": "science-daily-health-17",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -375,7 +447,7 @@
       "publishedAt": "2026-11-27T03:56:06+00:00"
     },
     {
-      "id": "science-daily-health-17",
+      "id": "science-daily-health-19",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -387,7 +459,7 @@
       "publishedAt": "2026-11-26T23:34:32+00:00"
     },
     {
-      "id": "stat-news-5",
+      "id": "stat-news-9",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -399,7 +471,7 @@
       "publishedAt": "2026-11-26T19:00:00+00:00"
     },
     {
-      "id": "stat-news-6",
+      "id": "stat-news-10",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -411,7 +483,7 @@
       "publishedAt": "2026-11-26T12:00:00+00:00"
     },
     {
-      "id": "science-daily-health-16",
+      "id": "science-daily-health-18",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -423,19 +495,7 @@
       "publishedAt": "2026-11-26T11:43:30+00:00"
     },
     {
-      "id": "science-daily-health-18",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "The surprising reason women seem better at multitasking than men",
-      "titleZh": "女性似乎比男性更擅长多任务处理的惊人原因",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261125045306.htm",
-      "summary": "Men and women appear to be similarly capable of multitasking, but men are more than twice as likely to ignore conversation while juggling multiple activities. Researchers believe this unexpected difference may help explain why women are widely perceived as better multitaskers.",
-      "publishedAt": "2026-11-26T11:21:47+00:00"
-    },
-    {
-      "id": "stat-news-7",
+      "id": "stat-news-11",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -447,7 +507,7 @@
       "publishedAt": "2026-11-25T21:28:53+00:00"
     },
     {
-      "id": "stat-news-8",
+      "id": "stat-news-12",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -519,7 +579,7 @@
       "publishedAt": "2026-11-25T16:22:26+00:00"
     },
     {
-      "id": "endpoints-0",
+      "id": "endpoints-1",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -531,7 +591,7 @@
       "publishedAt": "2026-11-25T15:55:19+00:00"
     },
     {
-      "id": "endpoints-1",
+      "id": "endpoints-2",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -543,7 +603,7 @@
       "publishedAt": "2026-11-25T15:51:44+00:00"
     },
     {
-      "id": "endpoints-2",
+      "id": "endpoints-3",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -555,7 +615,7 @@
       "publishedAt": "2026-11-25T15:22:38+00:00"
     },
     {
-      "id": "endpoints-3",
+      "id": "endpoints-4",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -567,7 +627,7 @@
       "publishedAt": "2026-11-25T15:00:14+00:00"
     },
     {
-      "id": "endpoints-4",
+      "id": "endpoints-5",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -575,11 +635,11 @@
       "title": "Bristol Myers reports one Phase 3 success, one failure in Sotyktu lupus trials",
       "titleZh": "百时美施贵宝报告Sotyktu狼疮试验中一项III期试验成功，一项失败",
       "link": "https://endpoints.news/bristol-myers-reports-one-phase-3-success-one-failure-in-sotyktu-lupus-trials/",
-      "summary": "Bristol Myers Squibb’s attempt to push Sotyktu, its oral TYK2 inhibitor, into lupus has hit a snag. The drug was being tested in two Phase 3 studies for systemic lupus, with Bristol Myers toplining the ...",
+      "summary": "Bristol Myers Squibb’s attempt to push its oral TYK2 inhibitor Sotyktu into lupus has hit a snag. The drug was being tested in two Phase 3 studies for systemic lupus, with Bristol Myers toplining the ...",
       "publishedAt": "2026-11-25T14:27:50+00:00"
     },
     {
-      "id": "stat-news-9",
+      "id": "stat-news-13",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -591,7 +651,7 @@
       "publishedAt": "2026-11-25T13:55:58+00:00"
     },
     {
-      "id": "stat-news-10",
+      "id": "stat-news-14",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -603,7 +663,7 @@
       "publishedAt": "2026-11-25T13:03:56+00:00"
     },
     {
-      "id": "endpoints-5",
+      "id": "endpoints-6",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -615,7 +675,7 @@
       "publishedAt": "2026-11-25T12:13:28+00:00"
     },
     {
-      "id": "endpoints-6",
+      "id": "endpoints-7",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -627,7 +687,7 @@
       "publishedAt": "2026-11-25T12:02:17+00:00"
     },
     {
-      "id": "stat-news-11",
+      "id": "stat-news-15",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -639,7 +699,7 @@
       "publishedAt": "2026-11-25T09:30:00+00:00"
     },
     {
-      "id": "stat-news-12",
+      "id": "stat-news-16",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -651,7 +711,7 @@
       "publishedAt": "2026-11-25T09:30:00+00:00"
     },
     {
-      "id": "endpoints-7",
+      "id": "endpoints-8",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -687,7 +747,7 @@
       "publishedAt": "2026-11-24T20:46:41+00:00"
     },
     {
-      "id": "stat-news-13",
+      "id": "stat-news-17",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -723,7 +783,7 @@
       "publishedAt": "2026-11-24T18:58:29+00:00"
     },
     {
-      "id": "endpoints-8",
+      "id": "endpoints-9",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -735,7 +795,7 @@
       "publishedAt": "2026-11-24T18:58:04+00:00"
     },
     {
-      "id": "endpoints-9",
+      "id": "endpoints-10",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -759,7 +819,7 @@
       "publishedAt": "2026-11-24T16:36:00+00:00"
     },
     {
-      "id": "endpoints-10",
+      "id": "endpoints-11",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -771,28 +831,16 @@
       "publishedAt": "2026-11-24T16:20:55+00:00"
     },
     {
-      "id": "endpoints-11",
+      "id": "endpoints-12",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
       "category": "市场",
       "title": "Consumers’ changing relationships with blood testing",
-      "titleZh": "消费者与血液检测之间不断变化的关系",
+      "titleZh": "",
       "link": "https://endpoints.news/consumers-changing-relationships-with-blood-testing/",
       "summary": "In the past few years, lab giant Quest Diagnostics has been growing its consumer business. So far, Patrick Plewman, SVP of Diagnostic Services told me at HLTH last week, the business is still fairly small: ...",
       "publishedAt": "2026-11-24T16:11:38+00:00"
-    },
-    {
-      "id": "endpoints-12",
-      "source": "Endpoints News",
-      "sourceId": "endpoints",
-      "lang": "en",
-      "category": "审批",
-      "title": "Kymera's historic $1.75B offering; DiaMedica's fetal growth restriction data",
-      "titleZh": "Kymera 创纪录的 17.5 亿美元募股；DiaMedica 的胎儿生长受限数据",
-      "link": "https://endpoints.news/kymeras-historica-1-75b-offering-diamedicas-fetal-growth-restriction-data/",
-      "summary": "Kymera Therapeutics notches a record at $1.75B: After standout data on Monday, the Boston-area drug developer priced an upsized stock offering at $1.75 billion, marking the largest-ever follow-on offering for a biotech company. Revolution Medicines ...",
-      "publishedAt": "2026-11-24T16:11:32+00:00"
     },
     {
       "id": "endpoints-13",
@@ -800,8 +848,20 @@
       "sourceId": "endpoints",
       "lang": "en",
       "category": "审批",
+      "title": "Kymera's historic $1.75B offering; DiaMedica's fetal growth restriction data",
+      "titleZh": "",
+      "link": "https://endpoints.news/kymeras-historica-1-75b-offering-diamedicas-fetal-growth-restriction-data/",
+      "summary": "Kymera Therapeutics notches a record at $1.75B: After standout data on Monday, the Boston-area drug developer priced an upsized stock offering at $1.75 billion, marking the largest-ever follow-on offering for a biotech company. Revolution Medicines ...",
+      "publishedAt": "2026-11-24T16:11:32+00:00"
+    },
+    {
+      "id": "endpoints-14",
+      "source": "Endpoints News",
+      "sourceId": "endpoints",
+      "lang": "en",
+      "category": "审批",
       "title": "#SABCS26: Novartis, J&J unveil breast cancer data from biotech buyouts",
-      "titleZh": "#SABCS26：诺华和强生公布生物技术收购的乳腺癌数据",
+      "titleZh": "",
       "link": "https://endpoints.news/sabcs26-novartis-jj-unveil-breast-cancer-data-from-biotech-buyouts/",
       "summary": "The San Antonio Breast Cancer Symposium kicks off early next month, and abstracts went live Monday. Endpoints News looked at two of them, featuring assets from Novartis' $2 billion upfront deal with ...",
       "publishedAt": "2026-11-24T15:41:58+00:00"
@@ -813,25 +873,25 @@
       "lang": "en",
       "category": "审批",
       "title": "FDA clears Roche’s oral SERD as treatment in early-stage breast cancer",
-      "titleZh": "FDA批准罗氏的口服SERD用于早期乳腺癌的治疗",
+      "titleZh": "",
       "link": "https://www.biopharmadive.com/news/fda-roche-wilserdly-breast-cancer-approval-early-stage/875563/",
       "summary": "The latest approval represents a large market opportunity for a drug Roche has touted to become a top-selling, multibillion-dollar product.",
       "publishedAt": "2026-11-24T15:36:00+00:00"
     },
     {
-      "id": "stat-news-14",
+      "id": "stat-news-18",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
       "category": "审批",
       "title": "STAT+: Pharmalittle: We’re reading about Sanofi buying Insmed, Roche touting its breast cancer pill, and more",
-      "titleZh": "STAT+：Pharmalittle：我们正在阅读有关赛诺菲收购Insmed、罗氏推销其乳腺癌药物等内容",
+      "titleZh": "",
       "link": "https://www.statnews.com/pharmalot/2026/11/24/sanofi-buying-insmed-roche-breast-cancer-pill/?utm_campaign=rss",
       "summary": "Sanofi is buying the biotech Insmed for $41 billion, the largest biopharma acquisition in years and one that will give the French firm two new approved drugs",
       "publishedAt": "2026-11-24T14:27:36+00:00"
     },
     {
-      "id": "stat-news-15",
+      "id": "stat-news-19",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -841,30 +901,6 @@
       "link": "https://www.statnews.com/2026/11/24/biotech-news-roche-potential-breast-cancer-blockbluster-drug-wins-second-fda-nod/?utm_campaign=rss",
       "summary": "Roche's breast cancer pill has picked up its second FDA clearance in a week, this time in early-stage breast cancer for use after surgery.",
       "publishedAt": "2026-11-24T14:26:07+00:00"
-    },
-    {
-      "id": "stat-news-16",
-      "source": "STAT News",
-      "sourceId": "stat-news",
-      "lang": "en",
-      "category": "技术",
-      "title": "STAT+: Alaskan hospitals use AI to improve stroke care, peptides go mainstream, and RSNA 2026",
-      "titleZh": "",
-      "link": "https://www.statnews.com/2026/11/24/alaskan-hospitals-using-ai-rsna-2026-peptides-health-tech/?utm_campaign=rss",
-      "summary": "In this edition of STAT Health Tech: Alaskan hospitals using AI to improve stroke care, a look ahead at RSNA 2026, and peptides go mainstream.",
-      "publishedAt": "2026-11-24T14:19:30+00:00"
-    },
-    {
-      "id": "stat-news-17",
-      "source": "STAT News",
-      "sourceId": "stat-news",
-      "lang": "en",
-      "category": "研发",
-      "title": "Menopause hormone therapy med popularity increases 141% compared to previous years",
-      "titleZh": "",
-      "link": "https://www.statnews.com/2026/11/24/health-news-menopause-hormone-therapy-med-popularity-increases-141-percent/?utm_campaign=rss",
-      "summary": "In June 2026, 4.9M menopause hormone therapy medications were dispensed to cisgender women in the U.S. between the ages of 40 and 74.",
-      "publishedAt": "2026-11-24T14:15:03+00:00"
     },
     {
       "id": "biopharma-dive-4",
@@ -879,31 +915,7 @@
       "publishedAt": "2026-11-24T13:50:59+00:00"
     },
     {
-      "id": "stat-news-18",
-      "source": "STAT News",
-      "sourceId": "stat-news",
-      "lang": "en",
-      "category": "审批",
-      "title": "STAT+: In a rare move, the FDA cites two drugmakers for failing to report clinical trial results to a database",
-      "titleZh": "",
-      "link": "https://www.statnews.com/pharmalot/2026/11/24/fda-cites-two-drugmakers-for-failing-to-report-clinical-trial-results/?utm_campaign=rss",
-      "summary": "For the first time in more than a year, the FDA sent notices to companies for failing to report required clinical trial information.",
-      "publishedAt": "2026-11-24T13:39:31+00:00"
-    },
-    {
-      "id": "stat-news-19",
-      "source": "STAT News",
-      "sourceId": "stat-news",
-      "lang": "en",
-      "category": "研发",
-      "title": "Opinion: Why medical students should keep going to class",
-      "titleZh": "",
-      "link": "https://www.statnews.com/2026/11/24/medical-school-class-attendance-why-i-keep-going/?utm_campaign=rss",
-      "summary": "“Attending lectures in person has become … the most powerful way I take care of my mental health,” medical student Brian Zhang writes.",
-      "publishedAt": "2026-11-24T09:30:00+00:00"
-    },
-    {
-      "id": "endpoints-14",
+      "id": "endpoints-15",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -915,7 +927,7 @@
       "publishedAt": "2026-11-24T08:20:00+00:00"
     },
     {
-      "id": "endpoints-15",
+      "id": "endpoints-16",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -963,7 +975,7 @@
       "publishedAt": "2026-11-23T20:55:58+00:00"
     },
     {
-      "id": "endpoints-16",
+      "id": "endpoints-17",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -975,19 +987,19 @@
       "publishedAt": "2026-11-23T19:50:42+00:00"
     },
     {
-      "id": "endpoints-17",
+      "id": "endpoints-18",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
       "category": "审批",
-      "title": "FDA approves BridgeBio rare disease drug for muscular dystrophy",
+      "title": "FDA approves BridgeBio's rare disease drug for muscular dystrophy",
       "titleZh": "",
       "link": "https://endpoints.news/fda-approves-bridgebio-rare-disease-drug-for-muscular-dystrophy/",
-      "summary": "The FDA approved a new rare disease drug from BridgeBio Pharma, the first of an expected three on tap for the company. Regulators on Monday waved through BBP-418 to treat patients with limb-girdle muscular dystrophy ...",
+      "summary": "The FDA approved a new rare disease drug from BridgeBio Pharma, the first of an expected three green lights on tap for the company. Regulators on Monday waved through BBP-418 to treat patients with limb-girdle ...",
       "publishedAt": "2026-11-23T19:13:17+00:00"
     },
     {
-      "id": "endpoints-18",
+      "id": "endpoints-19",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -997,18 +1009,6 @@
       "link": "https://endpoints.news/optum-rx-ceo-bets-people-are-ready-to-shop-for-their-prescriptions/",
       "summary": "UnitedHealth Group’s Optum Rx is getting ready for a world in which more consumers shop around for their healthcare. That might include using personal AI agents to help them find the best prices. “I believe ...",
       "publishedAt": "2026-11-23T18:30:25+00:00"
-    },
-    {
-      "id": "endpoints-19",
-      "source": "Endpoints News",
-      "sourceId": "endpoints",
-      "lang": "en",
-      "category": "技术",
-      "title": "Healthcare spending on AI surpasses other sectors, report says",
-      "titleZh": "",
-      "link": "https://endpoints.news/healthcare-spending-on-ai-surpasses-other-sectors-report-says/",
-      "summary": "Spending on AI in healthcare hit $3.7 billion in 2026, up from $1.5 billion in 2025. According to a report from Menlo Ventures, healthcare is spending more than other industries on ...",
-      "publishedAt": "2026-11-23T18:05:58+00:00"
     },
     {
       "id": "biopharma-dive-5",
@@ -1172,6 +1172,30 @@
       "sourceId": "nature-medicine",
       "lang": "en",
       "category": "研发",
+      "title": "Preparing health systems for the next El Niño.",
+      "titleZh": "",
+      "link": "https://www.nature.com/articles/s41591-026-04805-9",
+      "summary": "",
+      "publishedAt": ""
+    },
+    {
+      "id": "nature-medicine-1",
+      "source": "Nature Medicine",
+      "sourceId": "nature-medicine",
+      "lang": "en",
+      "category": "研发",
+      "title": "New technologies for One Health surveillance",
+      "titleZh": "",
+      "link": "https://www.nature.com/articles/s41591-026-04773-0",
+      "summary": "",
+      "publishedAt": ""
+    },
+    {
+      "id": "nature-medicine-2",
+      "source": "Nature Medicine",
+      "sourceId": "nature-medicine",
+      "lang": "en",
+      "category": "研发",
       "title": "New drugs for tuberculosis are put to the test",
       "titleZh": "",
       "link": "https://www.nature.com/articles/d41591-026-00060-0",
@@ -1179,7 +1203,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-medicine-1",
+      "id": "nature-medicine-3",
       "source": "Nature Medicine",
       "sourceId": "nature-medicine",
       "lang": "en",
@@ -1191,7 +1215,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-medicine-2",
+      "id": "nature-medicine-4",
       "source": "Nature Medicine",
       "sourceId": "nature-medicine",
       "lang": "en",
@@ -1203,7 +1227,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-medicine-3",
+      "id": "nature-medicine-5",
       "source": "Nature Medicine",
       "sourceId": "nature-medicine",
       "lang": "en",
@@ -1215,7 +1239,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-medicine-4",
+      "id": "nature-medicine-6",
       "source": "Nature Medicine",
       "sourceId": "nature-medicine",
       "lang": "en",
@@ -1227,7 +1251,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-medicine-5",
+      "id": "nature-medicine-7",
       "source": "Nature Medicine",
       "sourceId": "nature-medicine",
       "lang": "en",
@@ -1235,30 +1259,6 @@
       "title": "Author Correction: On-premise medical AI agents for reliable clinical decision-making",
       "titleZh": "",
       "link": "https://www.nature.com/articles/s41591-026-04822-8",
-      "summary": "",
-      "publishedAt": ""
-    },
-    {
-      "id": "nature-medicine-6",
-      "source": "Nature Medicine",
-      "sourceId": "nature-medicine",
-      "lang": "en",
-      "category": "研发",
-      "title": "Later-born generations have better memory and lose it more slowly",
-      "titleZh": "",
-      "link": "https://www.nature.com/articles/s41591-026-04758-z",
-      "summary": "",
-      "publishedAt": ""
-    },
-    {
-      "id": "nature-medicine-7",
-      "source": "Nature Medicine",
-      "sourceId": "nature-medicine",
-      "lang": "en",
-      "category": "研发",
-      "title": "Publisher Correction: Generational gains in cognitive capacity and dementia incidence rates in Western countries",
-      "titleZh": "",
-      "link": "https://www.nature.com/articles/s41591-026-04824-6",
       "summary": "",
       "publishedAt": ""
     }
