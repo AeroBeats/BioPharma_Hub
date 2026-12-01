@@ -1,6 +1,6 @@
 {
   "ok": true,
-  "updatedAt": "2026-12-01T01:49:39.570806+00:00",
+  "updatedAt": "2026-12-01T19:05:38.757667+00:00",
   "count": 96,
   "sources": [
     {
@@ -48,9 +48,40 @@
   ],
   "failedSources": [],
   "translations": {
+    "DEA permanently eases virtual prescribing of controlled substances": "美国缉毒局永久放宽对受管制物质的虚拟处方限制",
+    "Drug pricing protections are starting to show up in pharma licensing deals": "药品定价保护开始出现在医药许可交易中",
+    "Lundbeck notches key win for seizure drug acquired in multibillion-dollar deal": "灵北在斥资数十亿美元收购的癫痫药物上取得关键性胜利",
+    "Is AI care the new telehealth?": "AI 护理是新的远程医疗吗？",
+    "Shionogi to buy F2G in $1.55B wager on once-rejected antifungal drug": "盐野义斥资15.5亿美元收购F2G，押注曾被拒批的抗真菌药物",
+    "Sara Brenner again tapped to lead FDA as ‘acting’ commissioner": "莎拉·布伦纳再次被任命为美国食品药品监督管理局（FDA）“代理”局长",
+    "What Are the Cells Trying to Tell Us?": "细胞试图告诉我们什么？",
+    "Former BeOne exec builds new cancer biotech in up to $1.2B China deal": "BeOne前高管在中国达成高达12亿美元的交易，成立新的癌症生物技术公司",
+    "Lilly's latest AI biotech deal; J&J's Icotyde performs well against Crohn's": "礼来的最新人工智能生物技术交易；强生的Icotyde在治疗克罗恩病方面表现出色",
+    "STAT+: A profile of Judy Faulkner, and a new FDA leader": "STAT+：Judy Faulkner的个人简介，以及一位新的FDA领导人",
+    "Roche bets big on NLRP3 inflammasome inhibitor for Alzheimer’s": "罗氏对用于治疗阿尔茨海默病的NLRP3炎性体抑制剂寄予厚望",
+    "STAT+: At Epic, Judy Faulkner is firmly in control": "STAT+：在Epic，Judy Faulkner牢牢掌控大局",
+    "STAT+: Pharmalittle: We’re reading about an acting FDA commish, a potential Keytruda rival, and more": "STAT+：Pharmalittle：我们正在阅读有关FDA代理专员、Keytruda潜在竞争对手等内容",
+    "New Technology Strategy Opens New Opportunities for MilliporeSigma": "新科技战略为默克生命科学开辟新机遇",
+    "STAT+: FDA sees Candel’s prostate cancer data as insufficient": "STAT+：FDA认为Candel的前列腺癌数据不足",
+    "Inside $22B voice AI startup ElevenLabs' push into healthcare": "语音人工智能初创公司ElevenLabs进军医疗保健领域的内幕，该公司估值220亿美元",
+    "AbbVie shrugs off psychedelic's mixed results, plans Phase 3 trial": "艾伯维对迷幻药的喜忧参半结果不以为然，计划开展III期试验",
+    "Can an mRNA cancer vaccine cure a form of NSCLC? These researchers are putting it to a test": "mRNA 癌症疫苗能否治愈某种类型的非小细胞肺癌（NSCLC）？这些研究人员正在对其进行测试",
+    "New drug burns fat even on a diet packed with fat and sugar": "即使饮食中含有大量脂肪和糖分，新药物也能燃烧脂肪",
+    "A tiny electronic device that learns like the brain could transform AI": "一种像大脑一样学习的微型电子设备，有望改变人工智能",
+    "Pharming reports positive Phase 2 immunodeficiency trial data, eyes blockbuster potential": "Pharming公布2期免疫缺陷试验的积极数据，瞄准重磅炸弹潜力",
+    "Turmeric supplements may not relieve arthritis pain after all": "毕竟，姜黄补充剂可能无法缓解关节炎疼痛",
+    "BioNTech, Takeda find R&D heads as Acadia names its fourth in four years": "BioNTech、武田物色研发负责人，Acadia四年内任命第四位研发负责人",
+    "Biopharma layoffs are easing, but will it last?": "生物制药行业的裁员正在放缓，但这种势头能否持续？",
+    "Shionogi to buy out antifungal partner F2G for up to $1.55B": "盐野义将以最高15.5亿美元的价格收购抗真菌合作伙伴F2G",
+    "Why some keto diets fuel inflammation instead of fighting it": "为什么有些生酮饮食会助长炎症而不是对抗炎症",
+    "Scientists discover how Viagra may help stop cancer from spreading": "科学家发现伟哥如何有助于阻止癌症扩散",
+    "Opinion: Doctors in training have to get out of the classroom and into the living room": "观点：正在接受培训的医生必须走出课堂，走进客厅",
+    "STAT+: Epic Systems is the house that Judy Faulkner built. She intends to defend it": "STAT+：Epic Systems是Judy Faulkner一手打造的公司。她打算捍卫它",
+    "Their loved one changed, and they didn’t know why. A chance meeting at a bar gave them closure": "他们的爱人变了，他们不知道为什么。一次在酒吧的偶遇让他们释怀。",
+    "Massive study of 8.8 million people links ultra-processed foods to eight major health risks": "一项针对880万人进行的大规模研究将超加工食品与八大健康风险联系起来",
     "Ancient skulls challenge decades of thinking about human evolution": "古老头骨挑战了人们对人类进化的数十年来认知",
     "Revolutionary multi-organ chip reveals how cancer spreads through the human body": "革命性的多器官芯片揭示了癌症如何在人体内扩散",
-    "Trump admin health official Sara Brenner named acting head of FDA": "特朗普政府卫生官员萨拉·布伦纳被任命为美国食品药品监督管理局（FDA）代理局长",
+    "Trump administration health official Sara Brenner named acting head of FDA": "特朗普政府卫生官员萨拉·布伦纳被任命为美国食品药品监督管理局（FDA）代理局长",
     "STAT+: MAHA ally Sara Brenner named acting commissioner of the FDA": "STAT+：MAHA盟友Sara Brenner被任命为FDA代理局长",
     "Princeton scientists build a computer with living brain cells that could transform AI": "普林斯顿大学的科学家们用活体脑细胞打造了一台计算机，这可能会改变人工智能",
     "One of the most widely used food additives may trigger gut inflammation": "一种使用最广泛的食品添加剂可能会引发肠道炎症",
@@ -76,42 +107,383 @@
     "Scientists challenge a Nobel Prize-winning theory of how we hear": "科学家们对一项关于我们如何听见的诺贝尔奖获奖理论提出质疑",
     "600 years of collective happiness research points to one surprisingly simple secret": "600年的集体幸福研究揭示了一个出人意料的简单秘密",
     "Vitamin B12 may be far more important for healthy aging than we thought": "维生素B12对于健康老龄化可能比我们想象的要重要得多",
-    "How Structure Therapeutics plans to break into the obesity pill market": "Structure Therapeutics计划如何打入肥胖症药物市场",
-    "New pill lowers stubborn high blood pressure and may protect the kidneys": "新型药物可降低顽固性高血压，并可能保护肾脏",
-    "A single injection could help stop osteoarthritis in its tracks": "一次注射即可帮助阻止骨关节炎的进展",
-    "STAT+: The U.S. wants faster clinical trials. But first, it needs more willing patients": "STAT+：美国希望临床试验更快。但首先，它需要更多愿意参与的患者",
-    "Opinion: In blocking deramiocel, the FDA betrayed the rare disease community": "观点：FDA在叫停deramiocel时背叛了罕见病群体",
-    "Opinion: California is banning AI doctors. Instead, it should follow Utah’s lead": "观点：加利福尼亚州正在禁止人工智能医生。相反，它应该效仿犹他州的做法",
-    "STAT+: From slashed quality scores to ‘Medicare for All,’ Medicare Advantage faces regulatory tidal wave": "STAT+：从质量评分大幅下调到“全民医保”，Medicare Advantage面临监管巨浪",
-    "Night owls face a 70% higher risk of early retirement due to poor health": "由于健康状况不佳，夜猫子因健康状况不佳而提前退休的风险高出70%",
-    "This anti-aging supplement improved blood vessel function in just 60 minutes": "这款抗衰老保健品仅需60分钟即可改善血管功能",
-    "A single injection could lubricate joints and fight osteoarthritis for weeks": "一次注射即可润滑关节，并对抗骨关节炎数周",
-    "Memory loss may not be the first warning sign of Alzheimer’s": "记忆力减退可能不是阿尔茨海默病的第一个警示信号",
-    "LSD and psilocybin leave surprisingly different marks on the brain": "LSD和裸盖菇素在大脑上留下的印记截然不同",
-    "Why damaged nerves struggle to heal may come down to a single protein": "为什么受损的神经难以愈合可能归结为单一蛋白质",
-    "Brain scans reveal that autistic brains are far more diverse than expected": "脑部扫描显示自闭症患者的大脑远比预期更加多样化",
-    "Scientists may have discovered the hidden root cause of allergies": "科学家们可能已经发现了过敏的深层根源",
-    "Yale scientists may have found a shortcut to the anti-aging benefits of eating less": "耶鲁大学的科学家们可能已经找到了少食抗衰老的捷径",
-    "New once-daily pill slashes “bad” cholesterol by up to 65%": "新型每日一片的药物可将“坏”胆固醇降低多达65%",
-    "Two overlooked “forever chemicals” linked to up to 2.5 times the odds of liver cancer": "两种被忽视的“永久性化学物质”与肝癌风险增加高达2.5倍有关",
-    "STAT+: FDA extends assessment of experimental Vertex kidney drug": "STAT+：FDA延长对Vertex实验性肾脏药物的评估时间",
-    "The stories we’re grateful for this year": "今年让我们心怀感激的故事",
-    "STAT+: Here are some health AI conversation starters for the holidays": "STAT+：以下是一些有关健康的人工智能话题，适合在假期时聊聊",
-    "Pregnancy is the ‘perfect storm’ for eating disorders, but doctors keep missing them": "怀孕是饮食失调的“完美风暴”，但医生却一直忽视这一点",
-    "Opinion: Montana’s ‘right to try’ law makes patients responsible for bearing costs — and risks": "观点：蒙大拿州的“尝试权”法律让患者承担费用和风险",
-    "In a fertility advance, engineered molecular glue stabilizes chromosomes in aging eggs": "在生育领域的进步中，经过基因工程改造的分子胶稳定了衰老卵子的染色体",
-    "STAT+: The grueling struggle to find a primary care doctor in the ‘medical capital’ of America": "STAT+：在美国“医疗之都”寻找初级保健医生的艰苦历程",
-    "Engineered Medical Gloves Cut Bacterial Transmission by Up to 99%": "经过特殊设计的医用手套可将细菌传播减少多达99%",
-    "CGT Manufacturing Success in Asia Requires Standardization and Flexibility": "亚洲CGT制造的成功需要标准化和灵活性",
-    "Medicare sets 2028 prices for 13 new drugs under Biden-era law": "根据拜登时代的法律，Medicare为13种新药设定了2028年的价格",
-    "Amgen takes next step toward biosimilar Opdivo; Bristol Myers taps a new finance head": "安进迈向Opdivo生物类似物的新一步；百时美施贵宝任命新任财务主管",
-    "Coronary Artery Disease Genetics Map Links Risk Variants to Genes and Cell Types": "冠状动脉疾病遗传图谱将风险变异与基因和细胞类型联系起来",
-    "Bayer goes to Hansoh for ADC deal worth $150M up front": "拜耳与翰森制药达成价值1.5亿美元的ADC预付款交易",
-    "Bayer pulls blockbuster drug from Germany over pricing dispute": "拜耳因定价争议将重磅药物从德国撤下"
+    "How Structure Therapeutics plans to break into the obesity pill market": "Structure Therapeutics计划如何打入肥胖症药物市场"
   },
   "items": [
     {
-      "id": "science-daily-health-5",
+      "id": "endpoints-0",
+      "source": "Endpoints News",
+      "sourceId": "endpoints",
+      "lang": "en",
+      "category": "审批",
+      "title": "DEA permanently eases virtual prescribing of controlled substances",
+      "titleZh": "美国缉毒局永久放宽对受管制物质的虚拟处方限制",
+      "link": "https://endpoints.news/dea-permanently-eases-virtual-prescribing-of-controlled-substances/",
+      "summary": "The Drug Enforcement Administration on Monday issued a rule that gives certain healthcare providers a pathway to prescribing controlled medications through telehealth without first seeing a patient in person. But the rule also dropped several ...",
+      "publishedAt": "2026-12-01T18:39:55+00:00"
+    },
+    {
+      "id": "endpoints-1",
+      "source": "Endpoints News",
+      "sourceId": "endpoints",
+      "lang": "en",
+      "category": "市场",
+      "title": "Drug pricing protections are starting to show up in pharma licensing deals",
+      "titleZh": "药品定价保护开始出现在医药许可交易中",
+      "link": "https://endpoints.news/drug-pricing-protections-are-starting-to-show-up-in-pharma-licensing-deals/",
+      "summary": "President Donald Trump’s \"most favored nation\" (MFN) pricing policy, which seeks to lower US drug prices by tying them to prices paid in other countries, including those paid in Europe, is complicating licensing negotiations between ...",
+      "publishedAt": "2026-12-01T18:03:03+00:00"
+    },
+    {
+      "id": "biopharma-dive-0",
+      "source": "BioPharma Dive",
+      "sourceId": "biopharma-dive",
+      "lang": "en",
+      "category": "市场",
+      "title": "Lundbeck notches key win for seizure drug acquired in multibillion-dollar deal",
+      "titleZh": "灵北在斥资数十亿美元收购的癫痫药物上取得关键性胜利",
+      "link": "https://www.biopharmadive.com/news/lundbeck-seizure-bexicaserin-dee-longboard-trial-ocean-results/876009/",
+      "summary": "Developed by Longboard Pharmaceuticals, the drug proved significantly better than a placebo at reducing monthly seizures in people with developmental and epileptic encephalopathies.",
+      "publishedAt": "2026-12-01T17:19:00+00:00"
+    },
+    {
+      "id": "endpoints-2",
+      "source": "Endpoints News",
+      "sourceId": "endpoints",
+      "lang": "en",
+      "category": "技术",
+      "title": "Is AI care the new telehealth?",
+      "titleZh": "AI 护理是新的远程医疗吗？",
+      "link": "https://endpoints.news/is-ai-care-the-new-telehealth/",
+      "summary": "We’ve talked a lot this year about AI doctors — AI systems that treat patient ailments, in place of (or at least in addition to) human clinicians. But every so often, I catch myself thinking: Are ...",
+      "publishedAt": "2026-12-01T17:17:55+00:00"
+    },
+    {
+      "id": "biopharma-dive-1",
+      "source": "BioPharma Dive",
+      "sourceId": "biopharma-dive",
+      "lang": "en",
+      "category": "审批",
+      "title": "Shionogi to buy F2G in $1.55B wager on once-rejected antifungal drug",
+      "titleZh": "盐野义斥资15.5亿美元收购F2G，押注曾被拒批的抗真菌药物",
+      "link": "https://www.biopharmadive.com/news/shionogi-acquisition-f2g-olorofim-antifungal-aspergillus/875972/",
+      "summary": "The deal hands Shionogi full control of a medication U.S. regulators turned back in 2023 but has since come through in late-stage testing.",
+      "publishedAt": "2026-12-01T17:13:00+00:00"
+    },
+    {
+      "id": "biopharma-dive-2",
+      "source": "BioPharma Dive",
+      "sourceId": "biopharma-dive",
+      "lang": "en",
+      "category": "审批",
+      "title": "Sara Brenner again tapped to lead FDA as ‘acting’ commissioner",
+      "titleZh": "莎拉·布伦纳再次被任命为美国食品药品监督管理局（FDA）“代理”局长",
+      "link": "https://www.biopharmadive.com/news/sara-brenner-fda-acting-commissioner-heidi-overton/875969/",
+      "summary": "The White House policy aide&rsquo;s return all but ensures, to some analysts, that the FDA will be without a full-time chief for the rest of President Donald Trump&rsquo;s second term.",
+      "publishedAt": "2026-12-01T17:03:00+00:00"
+    },
+    {
+      "id": "gen-0",
+      "source": "GEN",
+      "sourceId": "gen",
+      "lang": "en",
+      "category": "研发",
+      "title": "What Are the Cells Trying to Tell Us?",
+      "titleZh": "细胞试图告诉我们什么？",
+      "link": "https://www.genengnews.com/multimedia/podcasts/gencast/what-are-the-cells-trying-to-tell-us/",
+      "summary": "In episode 2 of our 3-part podcast series, Antia Veal, PhD (Senior Field Application Scientist, Molecular Devices) discusses how researchers translate cellular responses into meaningful biological insights using advanced technology. The post What Are the Cells Trying to Tell Us? appeared first on GE",
+      "publishedAt": "2026-12-01T16:14:15+00:00"
+    },
+    {
+      "id": "endpoints-3",
+      "source": "Endpoints News",
+      "sourceId": "endpoints",
+      "lang": "en",
+      "category": "市场",
+      "title": "Former BeOne exec builds new cancer biotech in up to $1.2B China deal",
+      "titleZh": "BeOne前高管在中国达成高达12亿美元的交易，成立新的癌症生物技术公司",
+      "link": "https://endpoints.news/former-beone-exec-builds-new-cancer-biotech-in-up-to-1-2b-china-deal/",
+      "summary": "Yet another biotech is taking root with an experimental medicine from the R&amp;D labs of China's burgeoning drug development industry. San Carlos, CA-based Bravera Bio is the latest to form, inking an up to $1.19 ...",
+      "publishedAt": "2026-12-01T16:03:30+00:00"
+    },
+    {
+      "id": "endpoints-4",
+      "source": "Endpoints News",
+      "sourceId": "endpoints",
+      "lang": "en",
+      "category": "市场",
+      "title": "Lilly's latest AI biotech deal; J&J's Icotyde performs well against Crohn's",
+      "titleZh": "礼来的最新人工智能生物技术交易；强生的Icotyde在治疗克罗恩病方面表现出色",
+      "link": "https://endpoints.news/lillys-latest-ai-biotech-deal-jjs-icotyde-performs-well-against-crohns/",
+      "summary": "Plus news about Vaxcyte. Eli Lilly partners with AI-focused biotech: Lilly has entered a “multi-target” discovery and development deal with Biolojic Design, an Israel-based biotech using AI to design multi-specific antibodies ...",
+      "publishedAt": "2026-12-01T15:35:45+00:00"
+    },
+    {
+      "id": "stat-news-0",
+      "source": "STAT News",
+      "sourceId": "stat-news",
+      "lang": "en",
+      "category": "审批",
+      "title": "STAT+: A profile of Judy Faulkner, and a new FDA leader",
+      "titleZh": "STAT+：Judy Faulkner的个人简介，以及一位新的FDA领导人",
+      "link": "https://www.statnews.com/2026/12/01/judy-faulkner-epic-systems-profile-sara-brenner-fda-acting-commissioner-dc-diagnosis/?utm_campaign=rss",
+      "summary": "RFK Jr. taps a new team to lead the FDA, and a deep dive on the CEO of Epic Systems.",
+      "publishedAt": "2026-12-01T15:27:42+00:00"
+    },
+    {
+      "id": "endpoints-5",
+      "source": "Endpoints News",
+      "sourceId": "endpoints",
+      "lang": "en",
+      "category": "研发",
+      "title": "Roche bets big on NLRP3 inflammasome inhibitor for Alzheimer’s",
+      "titleZh": "罗氏对用于治疗阿尔茨海默病的NLRP3炎性体抑制剂寄予厚望",
+      "link": "https://endpoints.news/roche-bets-big-on-nlrp3-inflammasome-inhibitor-for-alzheimers/",
+      "summary": "Roche is gearing up for the biggest test yet of an intriguing hypothesis that puts rampant inflammation at the center of the fight against Alzheimer’s disease. The company’s new study will examine a daily pill ...",
+      "publishedAt": "2026-12-01T15:26:08+00:00"
+    },
+    {
+      "id": "stat-news-1",
+      "source": "STAT News",
+      "sourceId": "stat-news",
+      "lang": "en",
+      "category": "审批",
+      "title": "STAT+: At Epic, Judy Faulkner is firmly in control",
+      "titleZh": "STAT+：在Epic，Judy Faulkner牢牢掌控大局",
+      "link": "https://www.statnews.com/2026/12/01/epic-judy-faulkner-is-firmly-in-control-health-tech/?utm_campaign=rss",
+      "summary": "In this edition of STAT Health Tech: A profile of Epic CEO, Judy Faulkner, DEA finalizes telemedicine rule, and updates from RSNA 2026.",
+      "publishedAt": "2026-12-01T14:29:28+00:00"
+    },
+    {
+      "id": "stat-news-2",
+      "source": "STAT News",
+      "sourceId": "stat-news",
+      "lang": "en",
+      "category": "审批",
+      "title": "STAT+: Pharmalittle: We’re reading about an acting FDA commish, a potential Keytruda rival, and more",
+      "titleZh": "STAT+：Pharmalittle：我们正在阅读有关FDA代理专员、Keytruda潜在竞争对手等内容",
+      "link": "https://www.statnews.com/pharmalot/2026/12/01/acting-fda-commissioner-sara-brenner-potential-keytruda-rival/?utm_campaign=rss",
+      "summary": "Sara Brenner, a preventive medicine physician and ally of the MAHA movement, has been appointed acting head of the FDA",
+      "publishedAt": "2026-12-01T14:23:54+00:00"
+    },
+    {
+      "id": "gen-1",
+      "source": "GEN",
+      "sourceId": "gen",
+      "lang": "en",
+      "category": "市场",
+      "title": "New Technology Strategy Opens New Opportunities for MilliporeSigma",
+      "titleZh": "新科技战略为默克生命科学开辟新机遇",
+      "link": "https://www.genengnews.com/topics/bioprocessing/new-technology-strategy-opens-new-opportunities-for-milliporesigma/",
+      "summary": "In May, CEO Kai Beckmann led Merck KGaA executives in announcing a four-prong strategy for “creating sustainable value and growth,” based on combining biology, chemistry, and physics, with data and artificial intelligence (AI), and enabled by “enhanced company integration for speed and scale.” The p",
+      "publishedAt": "2026-12-01T14:22:40+00:00"
+    },
+    {
+      "id": "stat-news-3",
+      "source": "STAT News",
+      "sourceId": "stat-news",
+      "lang": "en",
+      "category": "审批",
+      "title": "STAT+: FDA sees Candel’s prostate cancer data as insufficient",
+      "titleZh": "STAT+：FDA认为Candel的前列腺癌数据不足",
+      "link": "https://www.statnews.com/2026/12/01/biotech-news-fda-sees-candel-prostate-cancer-data-as-insufficient/?utm_campaign=rss",
+      "summary": "The FDA told Candel Therapeutics that the company's proposed application for its prostate cancer drug is insufficient. Here's why.",
+      "publishedAt": "2026-12-01T14:09:06+00:00"
+    },
+    {
+      "id": "endpoints-6",
+      "source": "Endpoints News",
+      "sourceId": "endpoints",
+      "lang": "en",
+      "category": "技术",
+      "title": "Inside $22B voice AI startup ElevenLabs' push into healthcare",
+      "titleZh": "语音人工智能初创公司ElevenLabs进军医疗保健领域的内幕，该公司估值220亿美元",
+      "link": "https://endpoints.news/inside-22b-voice-ai-startup-elevenlabs-push-into-healthcare/",
+      "summary": "ElevenLabs, a startup known for supplying humanlike voices for companies to use in their own apps and tools, has shifted to building and running AI voice agents in healthcare. It's selling its technology, built on ...",
+      "publishedAt": "2026-12-01T14:03:49+00:00"
+    },
+    {
+      "id": "endpoints-7",
+      "source": "Endpoints News",
+      "sourceId": "endpoints",
+      "lang": "en",
+      "category": "研发",
+      "title": "AbbVie shrugs off psychedelic's mixed results, plans Phase 3 trial",
+      "titleZh": "艾伯维对迷幻药的喜忧参半结果不以为然，计划开展III期试验",
+      "link": "https://endpoints.news/abbvie-shrugs-off-psychedelics-mixed-results-plans-phase-3-trial/",
+      "summary": "AbbVie’s psychedelic compound bretisilocin missed a key endpoint in a mid-stage depression study. But that hasn’t stalled the company’s Phase 3 plans. Patients who got a 10 mg dose of bretisilocin had a larger drop ...",
+      "publishedAt": "2026-12-01T14:01:51+00:00"
+    },
+    {
+      "id": "endpoints-8",
+      "source": "Endpoints News",
+      "sourceId": "endpoints",
+      "lang": "en",
+      "category": "研发",
+      "title": "Can an mRNA cancer vaccine cure a form of NSCLC? These researchers are putting it to a test",
+      "titleZh": "mRNA 癌症疫苗能否治愈某种类型的非小细胞肺癌（NSCLC）？这些研究人员正在对其进行测试",
+      "link": "https://endpoints.news/can-an-mrna-cancer-vaccine-cure-a-form-of-nsclc-these-researchers-are-putting-it-to-a-test/",
+      "summary": "A slate of ALK tyrosine kinase inhibitors has prolonged the lives of patients diagnosed with advanced ALK+ non-small cell lung cancer. But they can’t cure metastatic disease. The residual cancer cells adapt and inevitably boomerang ...",
+      "publishedAt": "2026-12-01T14:00:06+00:00"
+    },
+    {
+      "id": "science-daily-health-0",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "New drug burns fat even on a diet packed with fat and sugar",
+      "titleZh": "即使饮食中含有大量脂肪和糖分，新药物也能燃烧脂肪",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261130230713.htm",
+      "summary": "Researchers have developed an experimental drug that keeps mice slim and healthy despite a lifelong diet rich in sugar and fat. The drug works by limiting magnesium transport into mitochondria, effectively releasing a hidden brake on metabolism and allowing cells to process fats and sugars more effi",
+      "publishedAt": "2026-12-01T12:56:20+00:00"
+    },
+    {
+      "id": "science-daily-health-8",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "审批",
+      "title": "A tiny electronic device that learns like the brain could transform AI",
+      "titleZh": "一种像大脑一样学习的微型电子设备，有望改变人工智能",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261129014725.htm",
+      "summary": "Researchers have developed brain-inspired electronic components that can process information, store memories, and adapt based on previous activity. The technology uses special oxide materials to mimic fundamental behaviors of neurons and synapses. A single nanoscale component can even perform three ",
+      "publishedAt": "2026-12-01T12:25:47+00:00"
+    },
+    {
+      "id": "endpoints-9",
+      "source": "Endpoints News",
+      "sourceId": "endpoints",
+      "lang": "en",
+      "category": "审批",
+      "title": "Pharming reports positive Phase 2 immunodeficiency trial data, eyes blockbuster potential",
+      "titleZh": "Pharming公布2期免疫缺陷试验的积极数据，瞄准重磅炸弹潜力",
+      "link": "https://endpoints.news/pharming-reports-positive-phase-2-immunodeficiency-trial-data-eyes-blockbuster-potential/",
+      "summary": "Pharming said its selective PI3Kδ inhibitor has improved symptoms of common variable immunodeficiency (CVID) in a Phase 2 study, bolstering the company’s plans to pursue approval through a single registrational trial. The Dutch drugmaker’s leniolisib ...",
+      "publishedAt": "2026-12-01T12:01:53+00:00"
+    },
+    {
+      "id": "science-daily-health-11",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "Turmeric supplements may not relieve arthritis pain after all",
+      "titleZh": "毕竟，姜黄补充剂可能无法缓解关节炎疼痛",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261129014715.htm",
+      "summary": "Turmeric supplements may offer far less relief from knee osteoarthritis pain than previously believed, according to a new Cochrane review. Researchers also uncovered concerns about the trustworthiness of several clinical trials, raising questions about earlier claims of turmeric’s effectiveness.",
+      "publishedAt": "2026-12-01T12:01:33+00:00"
+    },
+    {
+      "id": "endpoints-10",
+      "source": "Endpoints News",
+      "sourceId": "endpoints",
+      "lang": "en",
+      "category": "审批",
+      "title": "BioNTech, Takeda find R&D heads as Acadia names its fourth in four years",
+      "titleZh": "BioNTech、武田物色研发负责人，Acadia四年内任命第四位研发负责人",
+      "link": "https://endpoints.news/biontech-takeda-find-rd-heads-as-acadia-names-its-fourth-in-four-years/",
+      "summary": "Perhaps new research leaders are like London buses: You wait ages, and then three come along at once. BioNTech, Takeda and Acadia Pharmaceuticals all announced new hires in this space on Monday, and the three ...",
+      "publishedAt": "2026-12-01T12:00:19+00:00"
+    },
+    {
+      "id": "biopharma-dive-3",
+      "source": "BioPharma Dive",
+      "sourceId": "biopharma-dive",
+      "lang": "en",
+      "category": "市场",
+      "title": "Biopharma layoffs are easing, but will it last?",
+      "titleZh": "生物制药行业的裁员正在放缓，但这种势头能否持续？",
+      "link": "https://www.biopharmadive.com/news/pharma-layoffs-biotech-drug-jobs-newmark/875940/",
+      "summary": "Funding challenges, interest rate uncertainty and rising competition from China could impact the sector&rsquo;s layoff picture in the coming months.",
+      "publishedAt": "2026-12-01T11:48:00+00:00"
+    },
+    {
+      "id": "endpoints-11",
+      "source": "Endpoints News",
+      "sourceId": "endpoints",
+      "lang": "en",
+      "category": "市场",
+      "title": "Shionogi to buy out antifungal partner F2G for up to $1.55B",
+      "titleZh": "盐野义将以最高15.5亿美元的价格收购抗真菌合作伙伴F2G",
+      "link": "https://endpoints.news/shionogi-to-buy-out-antifungal-partner-f2g-for-up-to-1-55b/",
+      "summary": "Biotechs with long, complicated journeys appear to be having a moment. Shionogi became the latest pharma to be won over by a biotech with a winding history. The Japanese drugmaker said ...",
+      "publishedAt": "2026-12-01T11:18:09+00:00"
+    },
+    {
+      "id": "science-daily-health-14",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "Why some keto diets fuel inflammation instead of fighting it",
+      "titleZh": "为什么有些生酮饮食会助长炎症而不是对抗炎症",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261128193110.htm",
+      "summary": "Not all ketogenic diets affect the body in the same way. Researchers discovered that certain saturated fats can trigger inflammation, while other types of fat tend to suppress it. The findings could resolve a longstanding mystery surrounding the conflicting health benefits and risks of ketogenic die",
+      "publishedAt": "2026-12-01T10:46:09+00:00"
+    },
+    {
+      "id": "science-daily-health-1",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "Scientists discover how Viagra may help stop cancer from spreading",
+      "titleZh": "科学家发现伟哥如何有助于阻止癌症扩散",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261130004245.htm",
+      "summary": "Viagra may help prevent cancer from spreading by cutting off cancer cells’ access to cholesterol, a resource essential for forming new tumors in distant organs. Researchers also discovered that combining Viagra with statins may enhance this effect, with medical records revealing promising links to i",
+      "publishedAt": "2026-12-01T10:21:03+00:00"
+    },
+    {
+      "id": "stat-news-4",
+      "source": "STAT News",
+      "sourceId": "stat-news",
+      "lang": "en",
+      "category": "研发",
+      "title": "Opinion: Doctors in training have to get out of the classroom and into the living room",
+      "titleZh": "观点：正在接受培训的医生必须走出课堂，走进客厅",
+      "link": "https://www.statnews.com/2026/12/01/community-engaged-medical-education-training/?utm_campaign=rss",
+      "summary": "“‘Community-engaged medical education’ is the way to train, and forge, a new kind of 21st-century doctor,” writes medical school dean Jeffrey Boscamp.",
+      "publishedAt": "2026-12-01T09:30:00+00:00"
+    },
+    {
+      "id": "stat-news-5",
+      "source": "STAT News",
+      "sourceId": "stat-news",
+      "lang": "en",
+      "category": "研发",
+      "title": "STAT+: Epic Systems is the house that Judy Faulkner built. She intends to defend it",
+      "titleZh": "STAT+：Epic Systems是Judy Faulkner一手打造的公司。她打算捍卫它",
+      "link": "https://www.statnews.com/2026/12/01/judy-faulkner-epic-systems-power-control-conflict/?utm_campaign=rss",
+      "summary": "Judith Faulker, the revered longtime CEO of Epic, has shepherded the electronic health records giant to industry dominance. Read a deep dive into how her singular focus has brought plenty&#8230;",
+      "publishedAt": "2026-12-01T09:30:00+00:00"
+    },
+    {
+      "id": "stat-news-6",
+      "source": "STAT News",
+      "sourceId": "stat-news",
+      "lang": "en",
+      "category": "研发",
+      "title": "Their loved one changed, and they didn’t know why. A chance meeting at a bar gave them closure",
+      "titleZh": "他们的爱人变了，他们不知道为什么。一次在酒吧的偶遇让他们释怀。",
+      "link": "https://www.statnews.com/2026/12/01/cte-study-boston-university-diagnosis-living-people/?utm_campaign=rss",
+      "summary": "Their loved one changed, and they didn’t know why. A chance meeting at a bar gave them the closure they needed.",
+      "publishedAt": "2026-12-01T09:30:00+00:00"
+    },
+    {
+      "id": "science-daily-health-7",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "审批",
+      "title": "Massive study of 8.8 million people links ultra-processed foods to eight major health risks",
+      "titleZh": "一项针对880万人进行的大规模研究将超加工食品与八大健康风险联系起来",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261129014728.htm",
+      "summary": "A massive analysis involving more than 8.8 million people has uncovered troubling links between ultra-processed foods and eight major health outcomes, including cancer, heart disease, diabetes, and premature death. The more people consumed, the greater their health risks, with every additional 100 g",
+      "publishedAt": "2026-12-01T04:32:25+00:00"
+    },
+    {
+      "id": "science-daily-health-9",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -123,7 +495,7 @@
       "publishedAt": "2026-12-01T01:32:12+00:00"
     },
     {
-      "id": "science-daily-health-7",
+      "id": "science-daily-health-12",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -135,19 +507,19 @@
       "publishedAt": "2026-12-01T00:56:43+00:00"
     },
     {
-      "id": "endpoints-0",
+      "id": "endpoints-12",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
       "category": "审批",
-      "title": "Trump admin health official Sara Brenner named acting head of FDA",
+      "title": "Trump administration health official Sara Brenner named acting head of FDA",
       "titleZh": "特朗普政府卫生官员萨拉·布伦纳被任命为美国食品药品监督管理局（FDA）代理局长",
       "link": "https://endpoints.news/trump-admin-health-official-sara-brenner-named-acting-head-of-fda/",
       "summary": "Sara Brenner, who has held multiple health posts in the Trump administration, will take over as acting commissioner of the FDA, HHS Secretary Robert F. Kennedy Jr. announced on Monday. Jeff ...",
       "publishedAt": "2026-12-01T00:37:28+00:00"
     },
     {
-      "id": "stat-news-0",
+      "id": "stat-news-7",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -159,7 +531,7 @@
       "publishedAt": "2026-12-01T00:37:14+00:00"
     },
     {
-      "id": "science-daily-health-8",
+      "id": "science-daily-health-13",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -171,7 +543,7 @@
       "publishedAt": "2026-12-01T00:06:49+00:00"
     },
     {
-      "id": "science-daily-health-9",
+      "id": "science-daily-health-15",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -183,7 +555,7 @@
       "publishedAt": "2026-11-30T23:22:26+00:00"
     },
     {
-      "id": "stat-news-1",
+      "id": "stat-news-8",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -195,7 +567,7 @@
       "publishedAt": "2026-11-30T22:55:00+00:00"
     },
     {
-      "id": "endpoints-1",
+      "id": "endpoints-13",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -207,7 +579,7 @@
       "publishedAt": "2026-11-30T19:55:12+00:00"
     },
     {
-      "id": "gen-0",
+      "id": "gen-2",
       "source": "GEN",
       "sourceId": "gen",
       "lang": "en",
@@ -219,7 +591,7 @@
       "publishedAt": "2026-11-30T19:08:47+00:00"
     },
     {
-      "id": "gen-1",
+      "id": "gen-3",
       "source": "GEN",
       "sourceId": "gen",
       "lang": "en",
@@ -231,7 +603,7 @@
       "publishedAt": "2026-11-30T19:06:36+00:00"
     },
     {
-      "id": "stat-news-2",
+      "id": "stat-news-9",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -243,7 +615,7 @@
       "publishedAt": "2026-11-30T18:07:18+00:00"
     },
     {
-      "id": "biopharma-dive-0",
+      "id": "biopharma-dive-4",
       "source": "BioPharma Dive",
       "sourceId": "biopharma-dive",
       "lang": "en",
@@ -255,7 +627,7 @@
       "publishedAt": "2026-11-30T17:22:00+00:00"
     },
     {
-      "id": "biopharma-dive-1",
+      "id": "biopharma-dive-5",
       "source": "BioPharma Dive",
       "sourceId": "biopharma-dive",
       "lang": "en",
@@ -267,7 +639,7 @@
       "publishedAt": "2026-11-30T17:05:00+00:00"
     },
     {
-      "id": "stat-news-3",
+      "id": "stat-news-10",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -279,7 +651,7 @@
       "publishedAt": "2026-11-30T16:30:16+00:00"
     },
     {
-      "id": "endpoints-2",
+      "id": "endpoints-14",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -291,7 +663,7 @@
       "publishedAt": "2026-11-30T16:22:20+00:00"
     },
     {
-      "id": "endpoints-3",
+      "id": "endpoints-15",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -303,7 +675,7 @@
       "publishedAt": "2026-11-30T16:18:27+00:00"
     },
     {
-      "id": "endpoints-4",
+      "id": "endpoints-16",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -315,7 +687,7 @@
       "publishedAt": "2026-11-30T16:07:53+00:00"
     },
     {
-      "id": "endpoints-5",
+      "id": "endpoints-17",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -327,7 +699,7 @@
       "publishedAt": "2026-11-30T16:04:02+00:00"
     },
     {
-      "id": "biopharma-dive-2",
+      "id": "biopharma-dive-6",
       "source": "BioPharma Dive",
       "sourceId": "biopharma-dive",
       "lang": "en",
@@ -339,7 +711,7 @@
       "publishedAt": "2026-11-30T15:40:00+00:00"
     },
     {
-      "id": "stat-news-4",
+      "id": "stat-news-11",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -351,7 +723,7 @@
       "publishedAt": "2026-11-30T15:05:28+00:00"
     },
     {
-      "id": "gen-2",
+      "id": "gen-4",
       "source": "GEN",
       "sourceId": "gen",
       "lang": "en",
@@ -363,7 +735,7 @@
       "publishedAt": "2026-11-30T14:59:32+00:00"
     },
     {
-      "id": "stat-news-5",
+      "id": "stat-news-12",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -375,7 +747,7 @@
       "publishedAt": "2026-11-30T14:41:07+00:00"
     },
     {
-      "id": "stat-news-6",
+      "id": "stat-news-13",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -387,7 +759,7 @@
       "publishedAt": "2026-11-30T14:30:26+00:00"
     },
     {
-      "id": "stat-news-7",
+      "id": "stat-news-14",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -399,7 +771,7 @@
       "publishedAt": "2026-11-30T13:18:30+00:00"
     },
     {
-      "id": "stat-news-8",
+      "id": "stat-news-15",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
@@ -411,7 +783,7 @@
       "publishedAt": "2026-11-30T13:05:02+00:00"
     },
     {
-      "id": "science-daily-health-4",
+      "id": "science-daily-health-6",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -423,7 +795,7 @@
       "publishedAt": "2026-11-30T12:34:53+00:00"
     },
     {
-      "id": "science-daily-health-0",
+      "id": "science-daily-health-2",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -435,7 +807,7 @@
       "publishedAt": "2026-11-30T12:25:06+00:00"
     },
     {
-      "id": "science-daily-health-1",
+      "id": "science-daily-health-3",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
@@ -447,7 +819,7 @@
       "publishedAt": "2026-11-30T11:56:34+00:00"
     },
     {
-      "id": "endpoints-6",
+      "id": "endpoints-18",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
@@ -459,244 +831,28 @@
       "publishedAt": "2026-11-30T11:00:09+00:00"
     },
     {
-      "id": "science-daily-health-2",
+      "id": "science-daily-health-4",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
       "category": "研发",
       "title": "New pill lowers stubborn high blood pressure and may protect the kidneys",
-      "titleZh": "新型药物可降低顽固性高血压，并可能保护肾脏",
+      "titleZh": "",
       "link": "https://www.sciencedaily.com/releases/2026/11/261130004232.htm",
       "summary": "An experimental medication called baxdrostat may offer a powerful new way to tackle both stubborn high blood pressure and chronic kidney disease. In a 26-week trial, the drug significantly lowered blood pressure while reducing a key marker of kidney damage by 55% compared with a placebo. It works by",
       "publishedAt": "2026-11-30T10:59:10+00:00"
     },
     {
-      "id": "science-daily-health-3",
+      "id": "science-daily-health-5",
       "source": "ScienceDaily Health",
       "sourceId": "science-daily-health",
       "lang": "en",
       "category": "研发",
       "title": "A single injection could help stop osteoarthritis in its tracks",
-      "titleZh": "一次注射即可帮助阻止骨关节炎的进展",
+      "titleZh": "",
       "link": "https://www.sciencedaily.com/releases/2026/11/261130004230.htm",
       "summary": "Researchers have identified a powerful natural defender of cartilage that could open the door to new treatments for osteoarthritis. The protein, called SHP, prevents the activity of enzymes responsible for cartilage destruction, but its levels diminish as the disease advances. In animal experiments,",
       "publishedAt": "2026-11-30T10:26:24+00:00"
-    },
-    {
-      "id": "stat-news-9",
-      "source": "STAT News",
-      "sourceId": "stat-news",
-      "lang": "en",
-      "category": "研发",
-      "title": "STAT+: The U.S. wants faster clinical trials. But first, it needs more willing patients",
-      "titleZh": "STAT+：美国希望临床试验更快。但首先，它需要更多愿意参与的患者",
-      "link": "https://www.statnews.com/2026/11/30/faster-clinical-trials-act-operation-trialblazer-increase-patient-trust/?utm_campaign=rss",
-      "summary": "Advocates want to improve the U.S. clinical trial infrastructure. But do Americans trust the U.S. health care system enough to take part?",
-      "publishedAt": "2026-11-30T09:30:00+00:00"
-    },
-    {
-      "id": "stat-news-10",
-      "source": "STAT News",
-      "sourceId": "stat-news",
-      "lang": "en",
-      "category": "审批",
-      "title": "Opinion: In blocking deramiocel, the FDA betrayed the rare disease community",
-      "titleZh": "观点：FDA在叫停deramiocel时背叛了罕见病群体",
-      "link": "https://www.statnews.com/2026/11/30/deramiocel-capricor-duchenne-muscular-dystrophy-fda-betrayal/?utm_campaign=rss",
-      "summary": "FDA’s recent actions appear to contradict its Rare Disease Framework Initiative, writes Duchenne advocate Catherine Jayasuriya.",
-      "publishedAt": "2026-11-30T09:30:00+00:00"
-    },
-    {
-      "id": "stat-news-11",
-      "source": "STAT News",
-      "sourceId": "stat-news",
-      "lang": "en",
-      "category": "技术",
-      "title": "Opinion: California is banning AI doctors. Instead, it should follow Utah’s lead",
-      "titleZh": "观点：加利福尼亚州正在禁止人工智能医生。相反，它应该效仿犹他州的做法",
-      "link": "https://www.statnews.com/2026/11/30/california-ai-doctor-ban-research-doctronic-utah/?utm_campaign=rss",
-      "summary": "“In many ways, California is better placed to run the clinical AI experiment than any state in the country,” writes Alon Bergman.",
-      "publishedAt": "2026-11-30T09:30:00+00:00"
-    },
-    {
-      "id": "stat-news-12",
-      "source": "STAT News",
-      "sourceId": "stat-news",
-      "lang": "en",
-      "category": "审批",
-      "title": "STAT+: From slashed quality scores to ‘Medicare for All,’ Medicare Advantage faces regulatory tidal wave",
-      "titleZh": "STAT+：从质量评分大幅下调到“全民医保”，Medicare Advantage面临监管巨浪",
-      "link": "https://www.statnews.com/2026/11/30/medicare-advantage-2027-forecast-audits-cuts-political-pressure/?utm_campaign=rss",
-      "summary": "The Medicare Advantage industry is staring down a future that could cut tens of billions of dollars annually from budgets.",
-      "publishedAt": "2026-11-30T09:30:00+00:00"
-    },
-    {
-      "id": "science-daily-health-10",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "Night owls face a 70% higher risk of early retirement due to poor health",
-      "titleZh": "由于健康状况不佳，夜猫子因健康状况不佳而提前退休的风险高出70%",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261128014308.htm",
-      "summary": "Night owls may face a significantly higher risk of being forced into early retirement due to poor health. A 12-year Finnish study found that people who naturally preferred staying up late were 70% more likely to receive a disability pension than morning people. Researchers suspect that disruptions t",
-      "publishedAt": "2026-11-30T02:54:32+00:00"
-    },
-    {
-      "id": "science-daily-health-11",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "This anti-aging supplement improved blood vessel function in just 60 minutes",
-      "titleZh": "这款抗衰老保健品仅需60分钟即可改善血管功能",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261128014303.htm",
-      "summary": "A nutritional supplement targeting multiple mechanisms of aging improved blood vessel function, reduced arterial stiffness, and lowered blood pressure in a six-month clinical trial. Some improvements appeared within just one hour of the first dose, offering promising clues about how targeting the bi",
-      "publishedAt": "2026-11-30T00:19:07+00:00"
-    },
-    {
-      "id": "science-daily-health-15",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "A single injection could lubricate joints and fight osteoarthritis for weeks",
-      "titleZh": "一次注射即可润滑关节，并对抗骨关节炎数周",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261128010154.htm",
-      "summary": "Researchers at the University at Buffalo have developed an innovative injectable hydrogel that could transform the treatment of osteoarthritis by simultaneously lubricating damaged joints and delivering medication for weeks at a time. After a single injection, the liquid transforms into a slippery, ",
-      "publishedAt": "2026-11-29T13:26:57+00:00"
-    },
-    {
-      "id": "science-daily-health-17",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "Memory loss may not be the first warning sign of Alzheimer’s",
-      "titleZh": "记忆力减退可能不是阿尔茨海默病的第一个警示信号",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261127203635.htm",
-      "summary": "Alzheimer’s disease may begin undermining the brain’s ability to adapt long before it affects memory. Researchers discovered that animal models struggled with changing rules months before showing signs of memory impairment. Calming an overactive brain circuit restored cognitive flexibility and reduc",
-      "publishedAt": "2026-11-29T13:17:14+00:00"
-    },
-    {
-      "id": "science-daily-health-6",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "LSD and psilocybin leave surprisingly different marks on the brain",
-      "titleZh": "LSD和裸盖菇素在大脑上留下的印记截然不同",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261129014716.htm",
-      "summary": "Psychedelic drugs may have far more distinct effects on the brain than scientists previously realized. Researchers from the University of Southern Denmark compared LSD, psilocybin, and 2C-B using brain scans in rats, discovering that each drug produced a unique pattern of brain activity, with differ",
-      "publishedAt": "2026-11-29T09:13:43+00:00"
-    },
-    {
-      "id": "science-daily-health-16",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "技术",
-      "title": "Why damaged nerves struggle to heal may come down to a single protein",
-      "titleZh": "为什么受损的神经难以愈合可能归结为单一蛋白质",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261128005831.htm",
-      "summary": "Mount Sinai scientists have discovered a hidden molecular brake that restricts the regeneration of damaged nerve fibers. Releasing this brake improved movement and sensory recovery in injured mice, raising hopes for new treatments for spinal cord injuries and other neurological conditions.",
-      "publishedAt": "2026-11-29T00:58:19+00:00"
-    },
-    {
-      "id": "science-daily-health-19",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "技术",
-      "title": "Brain scans reveal that autistic brains are far more diverse than expected",
-      "titleZh": "脑部扫描显示自闭症患者的大脑远比预期更加多样化",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261127203622.htm",
-      "summary": "Brain scans taken during movie viewing revealed that people with and without autism process the same scenes surprisingly similarly on average, but individual responses vary much more among those with autism. The findings suggest that the key to better understanding autism may lie in individual brain",
-      "publishedAt": "2026-11-28T23:51:04+00:00"
-    },
-    {
-      "id": "science-daily-health-13",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "Scientists may have discovered the hidden root cause of allergies",
-      "titleZh": "科学家们可能已经发现了过敏的深层根源",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261128014255.htm",
-      "summary": "Scientists are challenging decades of medical thinking with a surprising hypothesis that allergies may begin with an energy failure inside the body's protective barrier cells rather than an overactive immune system. When these cells cannot cope with environmental stresses, they may trigger the immun",
-      "publishedAt": "2026-11-28T13:58:25+00:00"
-    },
-    {
-      "id": "science-daily-health-14",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "研发",
-      "title": "Yale scientists may have found a shortcut to the anti-aging benefits of eating less",
-      "titleZh": "耶鲁大学的科学家们可能已经找到了少食抗衰老的捷径",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261128010416.htm",
-      "summary": "Yale researchers have discovered that moderate calorie restriction reduces an immune protein linked to aging and chronic inflammation, apparently independently of weight loss. Blocking this protein could potentially mimic some of the benefits of eating less and help people stay healthier for longer.",
-      "publishedAt": "2026-11-28T13:44:12+00:00"
-    },
-    {
-      "id": "science-daily-health-12",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "审批",
-      "title": "New once-daily pill slashes “bad” cholesterol by up to 65%",
-      "titleZh": "新型每日一片的药物可将“坏”胆固醇降低多达65%",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261128014259.htm",
-      "summary": "A newly approved once-daily pill can slash \"bad\" cholesterol by up to 65%, delivering the benefits of powerful injectable cholesterol-lowering drugs without the needles. With relatively few side effects, enlicitide could open up new treatment possibilities for people struggling to control their chol",
-      "publishedAt": "2026-11-28T09:37:58+00:00"
-    },
-    {
-      "id": "science-daily-health-18",
-      "source": "ScienceDaily Health",
-      "sourceId": "science-daily-health",
-      "lang": "en",
-      "category": "技术",
-      "title": "Two overlooked “forever chemicals” linked to up to 2.5 times the odds of liver cancer",
-      "titleZh": "两种被忽视的“永久性化学物质”与肝癌风险增加高达2.5倍有关",
-      "link": "https://www.sciencedaily.com/releases/2026/11/261127203625.htm",
-      "summary": "Scientists have linked two lesser-known “forever chemicals” to up to 2.5 times the odds of developing liver cancer. The findings reveal a potentially dangerous interaction between chemical exposure and a genetic susceptibility to fatty liver disease.",
-      "publishedAt": "2026-11-28T05:32:52+00:00"
-    },
-    {
-      "id": "stat-news-13",
-      "source": "STAT News",
-      "sourceId": "stat-news",
-      "lang": "en",
-      "category": "审批",
-      "title": "STAT+: FDA extends assessment of experimental Vertex kidney drug",
-      "titleZh": "STAT+：FDA延长对Vertex实验性肾脏药物的评估时间",
-      "link": "https://www.statnews.com/2026/11/27/fda-vertex-povetacicept-kidney-capricor-duchenne-readout-newsletter/?utm_campaign=rss",
-      "summary": "The FDA is extending its assessment of Vertex's investigational kidney drug, as the company faces questions about potential safety concerns.",
-      "publishedAt": "2026-11-27T16:00:54+00:00"
-    },
-    {
-      "id": "stat-news-14",
-      "source": "STAT News",
-      "sourceId": "stat-news",
-      "lang": "en",
-      "category": "研发",
-      "title": "The stories we’re grateful for this year",
-      "titleZh": "今年让我们心怀感激的故事",
-      "link": "https://www.statnews.com/2026/11/27/favorite-stat-stories-health-news-morning-rounds/?utm_campaign=rss",
-      "summary": "STAT staffers have put together a list of the stories we’re thankful for this year — check out our favorites.",
-      "publishedAt": "2026-11-27T15:49:05+00:00"
-    },
-    {
-      "id": "stat-news-15",
-      "source": "STAT News",
-      "sourceId": "stat-news",
-      "lang": "en",
-      "category": "技术",
-      "title": "STAT+: Here are some health AI conversation starters for the holidays",
-      "titleZh": "STAT+：以下是一些有关健康的人工智能话题，适合在假期时聊聊",
-      "link": "https://www.statnews.com/2026/11/27/health-ai-conversation-starters-for-holidays-ai-prognosis/?utm_campaign=rss",
-      "summary": "In this edition of STAT's AI Prognosis: Health stories that can be conversation starters at family gatherings during for the holidays.",
-      "publishedAt": "2026-11-27T14:54:22+00:00"
     },
     {
       "id": "stat-news-16",
@@ -704,11 +860,11 @@
       "sourceId": "stat-news",
       "lang": "en",
       "category": "研发",
-      "title": "Pregnancy is the ‘perfect storm’ for eating disorders, but doctors keep missing them",
-      "titleZh": "怀孕是饮食失调的“完美风暴”，但医生却一直忽视这一点",
-      "link": "https://www.statnews.com/2026/11/27/pregnancy-eating-disorders-expanded-doctor-screening-needed/?utm_campaign=rss",
-      "summary": "Many women struggle with eating disorders before and after childbirth, but they often slip through the cracks of the U.S. health care system.",
-      "publishedAt": "2026-11-27T09:30:00+00:00"
+      "title": "STAT+: The U.S. wants faster clinical trials. But first, it needs more willing patients",
+      "titleZh": "",
+      "link": "https://www.statnews.com/2026/11/30/faster-clinical-trials-act-operation-trialblazer-increase-patient-trust/?utm_campaign=rss",
+      "summary": "Advocates want to improve the U.S. clinical trial infrastructure. But do Americans trust the U.S. health care system enough to take part?",
+      "publishedAt": "2026-11-30T09:30:00+00:00"
     },
     {
       "id": "stat-news-17",
@@ -716,194 +872,170 @@
       "sourceId": "stat-news",
       "lang": "en",
       "category": "审批",
-      "title": "Opinion: Montana’s ‘right to try’ law makes patients responsible for bearing costs — and risks",
-      "titleZh": "观点：蒙大拿州的“尝试权”法律让患者承担费用和风险",
-      "link": "https://www.statnews.com/2026/11/27/montana-sb-535-right-to-try-questions-risks-costs-insurance/?utm_campaign=rss",
-      "summary": "Montana has become the first state to have its own ‘right to try’ law, but important questions remain, researchers write.",
-      "publishedAt": "2026-11-27T09:30:00+00:00"
+      "title": "Opinion: In blocking deramiocel, the FDA betrayed the rare disease community",
+      "titleZh": "",
+      "link": "https://www.statnews.com/2026/11/30/deramiocel-capricor-duchenne-muscular-dystrophy-fda-betrayal/?utm_campaign=rss",
+      "summary": "FDA’s recent actions appear to contradict its Rare Disease Framework Initiative, writes Duchenne advocate Catherine Jayasuriya.",
+      "publishedAt": "2026-11-30T09:30:00+00:00"
     },
     {
       "id": "stat-news-18",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
-      "category": "研发",
-      "title": "In a fertility advance, engineered molecular glue stabilizes chromosomes in aging eggs",
-      "titleZh": "在生育领域的进步中，经过基因工程改造的分子胶稳定了衰老卵子的染色体",
-      "link": "https://www.statnews.com/2026/11/26/fertility-advance-engineered-protein-stabilizes-chromosomes-in-aging-eggs/?utm_campaign=rss",
-      "summary": "Researchers engineered a protein system capable of restoring normal chromosome connections in aging mouse eggs, raising hopes of one day improving IVF outcomes",
-      "publishedAt": "2026-11-26T19:00:00+00:00"
+      "category": "技术",
+      "title": "Opinion: California is banning AI doctors. Instead, it should follow Utah’s lead",
+      "titleZh": "",
+      "link": "https://www.statnews.com/2026/11/30/california-ai-doctor-ban-research-doctronic-utah/?utm_campaign=rss",
+      "summary": "“In many ways, California is better placed to run the clinical AI experiment than any state in the country,” writes Alon Bergman.",
+      "publishedAt": "2026-11-30T09:30:00+00:00"
     },
     {
       "id": "stat-news-19",
       "source": "STAT News",
       "sourceId": "stat-news",
       "lang": "en",
-      "category": "研发",
-      "title": "STAT+: The grueling struggle to find a primary care doctor in the ‘medical capital’ of America",
-      "titleZh": "STAT+：在美国“医疗之都”寻找初级保健医生的艰苦历程",
-      "link": "https://www.statnews.com/2026/11/26/primary-care-appointment-times-doctor-shortage/?utm_campaign=rss",
-      "summary": "Boston is supposed to be the medical capital of America. Yet many don’t have primary care access, hurting their ability to get treatments, screenings, and medical advice.",
-      "publishedAt": "2026-11-26T12:00:00+00:00"
-    },
-    {
-      "id": "gen-3",
-      "source": "GEN",
-      "sourceId": "gen",
-      "lang": "en",
-      "category": "市场",
-      "title": "Engineered Medical Gloves Cut Bacterial Transmission by Up to 99%",
-      "titleZh": "经过特殊设计的医用手套可将细菌传播减少多达99%",
-      "link": "https://www.genengnews.com/topics/infectious-diseases/engineered-medical-gloves-cut-bacterial-transmission-by-up-to-99/",
-      "summary": "Researchers developed innovative medical gloves with microscopic fluid-repelling surfaces that reduce bacterial attachment and transmission by up to 99%, potentially helping prevent hospital-acquired infections. The post Engineered Medical Gloves Cut Bacterial Transmission by Up to 99% appeared firs",
-      "publishedAt": "2026-11-25T19:00:47+00:00"
-    },
-    {
-      "id": "gen-4",
-      "source": "GEN",
-      "sourceId": "gen",
-      "lang": "en",
       "category": "审批",
-      "title": "CGT Manufacturing Success in Asia Requires Standardization and Flexibility",
-      "titleZh": "亚洲CGT制造的成功需要标准化和灵活性",
-      "link": "https://www.genengnews.com/topics/bioprocessing/cgt-manufacturing-success-in-asia-requires-standardization-and-flexibility/",
-      "summary": "Asia's CGT therapy pipeline is expanding rapidly, but the region's fragmented regulatory, manufacturing, and supply-chain landscape creates a distinctive challenge: how to build processes that are standardized enough to be reproducible. The post CGT Manufacturing Success in Asia Requires Standardiza",
-      "publishedAt": "2026-11-25T16:59:23+00:00"
+      "title": "STAT+: From slashed quality scores to ‘Medicare for All,’ Medicare Advantage faces regulatory tidal wave",
+      "titleZh": "",
+      "link": "https://www.statnews.com/2026/11/30/medicare-advantage-2027-forecast-audits-cuts-political-pressure/?utm_campaign=rss",
+      "summary": "The Medicare Advantage industry is staring down a future that could cut tens of billions of dollars annually from budgets.",
+      "publishedAt": "2026-11-30T09:30:00+00:00"
     },
     {
-      "id": "biopharma-dive-3",
-      "source": "BioPharma Dive",
-      "sourceId": "biopharma-dive",
+      "id": "science-daily-health-16",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
       "lang": "en",
       "category": "研发",
-      "title": "Medicare sets 2028 prices for 13 new drugs under Biden-era law",
-      "titleZh": "根据拜登时代的法律，Medicare为13种新药设定了2028年的价格",
-      "link": "https://www.biopharmadive.com/news/inflation-reduction-act-2028-final-medicare-drug-price/875717/",
-      "summary": "Drugs nearing or past patent expiration are facing steep cuts as the Inflation Reduction Act expands the number of medicines subject to cost controls.",
-      "publishedAt": "2026-11-25T16:26:00+00:00"
+      "title": "Night owls face a 70% higher risk of early retirement due to poor health",
+      "titleZh": "",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261128014308.htm",
+      "summary": "Night owls may face a significantly higher risk of being forced into early retirement due to poor health. A 12-year Finnish study found that people who naturally preferred staying up late were 70% more likely to receive a disability pension than morning people. Researchers suspect that disruptions t",
+      "publishedAt": "2026-11-30T02:54:32+00:00"
     },
     {
-      "id": "biopharma-dive-4",
-      "source": "BioPharma Dive",
-      "sourceId": "biopharma-dive",
+      "id": "science-daily-health-17",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "This anti-aging supplement improved blood vessel function in just 60 minutes",
+      "titleZh": "",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261128014303.htm",
+      "summary": "A nutritional supplement targeting multiple mechanisms of aging improved blood vessel function, reduced arterial stiffness, and lowered blood pressure in a six-month clinical trial. Some improvements appeared within just one hour of the first dose, offering promising clues about how targeting the bi",
+      "publishedAt": "2026-11-30T00:19:07+00:00"
+    },
+    {
+      "id": "science-daily-health-10",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "LSD and psilocybin leave surprisingly different marks on the brain",
+      "titleZh": "",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261129014716.htm",
+      "summary": "Psychedelic drugs may have far more distinct effects on the brain than scientists previously realized. Researchers from the University of Southern Denmark compared LSD, psilocybin, and 2C-B using brain scans in rats, discovering that each drug produced a unique pattern of brain activity, with differ",
+      "publishedAt": "2026-11-29T09:13:43+00:00"
+    },
+    {
+      "id": "science-daily-health-19",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
+      "lang": "en",
+      "category": "研发",
+      "title": "Scientists may have discovered the hidden root cause of allergies",
+      "titleZh": "",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261128014255.htm",
+      "summary": "Scientists are challenging decades of medical thinking with a surprising hypothesis that allergies may begin with an energy failure inside the body&#039;s protective barrier cells rather than an overactive immune system. When these cells cannot cope with environmental stresses, they may trigger the ",
+      "publishedAt": "2026-11-28T13:58:25+00:00"
+    },
+    {
+      "id": "science-daily-health-18",
+      "source": "ScienceDaily Health",
+      "sourceId": "science-daily-health",
       "lang": "en",
       "category": "审批",
-      "title": "Amgen takes next step toward biosimilar Opdivo; Bristol Myers taps a new finance head",
-      "titleZh": "安进迈向Opdivo生物类似物的新一步；百时美施贵宝任命新任财务主管",
-      "link": "https://www.biopharmadive.com/news/arcus-quemliclustat-belite-amgen-opdivo-biosimilar/875512/",
-      "summary": "It&rsquo;s the second big change to Bristol Myers&rsquo; executive ranks this month. Elsewhere, Cogent secured a cancer drug approval while Arcus Biosciences and Belite Bio hit setbacks.",
-      "publishedAt": "2026-11-25T16:24:00+00:00"
+      "title": "New once-daily pill slashes “bad” cholesterol by up to 65%",
+      "titleZh": "",
+      "link": "https://www.sciencedaily.com/releases/2026/11/261128014259.htm",
+      "summary": "A newly approved once-daily pill can slash &quot;bad&quot; cholesterol by up to 65%, delivering the benefits of powerful injectable cholesterol-lowering drugs without the needles. With relatively few side effects, enlicitide could open up new treatment possibilities for people struggling to control ",
+      "publishedAt": "2026-11-28T09:37:58+00:00"
     },
     {
       "id": "gen-5",
       "source": "GEN",
       "sourceId": "gen",
       "lang": "en",
+      "category": "市场",
+      "title": "Engineered Medical Gloves Cut Bacterial Transmission by Up to 99%",
+      "titleZh": "",
+      "link": "https://www.genengnews.com/topics/infectious-diseases/engineered-medical-gloves-cut-bacterial-transmission-by-up-to-99/",
+      "summary": "Researchers developed innovative medical gloves with microscopic fluid-repelling surfaces that reduce bacterial attachment and transmission by up to 99%, potentially helping prevent hospital-acquired infections. The post Engineered Medical Gloves Cut Bacterial Transmission by Up to 99% appeared firs",
+      "publishedAt": "2026-11-25T19:00:47+00:00"
+    },
+    {
+      "id": "gen-6",
+      "source": "GEN",
+      "sourceId": "gen",
+      "lang": "en",
+      "category": "审批",
+      "title": "CGT Manufacturing Success in Asia Requires Standardization and Flexibility",
+      "titleZh": "",
+      "link": "https://www.genengnews.com/topics/bioprocessing/cgt-manufacturing-success-in-asia-requires-standardization-and-flexibility/",
+      "summary": "Asia's CGT therapy pipeline is expanding rapidly, but the region's fragmented regulatory, manufacturing, and supply-chain landscape creates a distinctive challenge: how to build processes that are standardized enough to be reproducible. The post CGT Manufacturing Success in Asia Requires Standardiza",
+      "publishedAt": "2026-11-25T16:59:23+00:00"
+    },
+    {
+      "id": "biopharma-dive-7",
+      "source": "BioPharma Dive",
+      "sourceId": "biopharma-dive",
+      "lang": "en",
+      "category": "研发",
+      "title": "Medicare sets 2028 prices for 13 new drugs under Biden-era law",
+      "titleZh": "",
+      "link": "https://www.biopharmadive.com/news/inflation-reduction-act-2028-final-medicare-drug-price/875717/",
+      "summary": "Drugs nearing or past patent expiration are facing steep cuts as the Inflation Reduction Act expands the number of medicines subject to cost controls.",
+      "publishedAt": "2026-11-25T16:26:00+00:00"
+    },
+    {
+      "id": "biopharma-dive-8",
+      "source": "BioPharma Dive",
+      "sourceId": "biopharma-dive",
+      "lang": "en",
+      "category": "审批",
+      "title": "Amgen takes next step toward biosimilar Opdivo; Bristol Myers taps a new finance head",
+      "titleZh": "",
+      "link": "https://www.biopharmadive.com/news/arcus-quemliclustat-belite-amgen-opdivo-biosimilar/875512/",
+      "summary": "It&rsquo;s the second big change to Bristol Myers&rsquo; executive ranks this month. Elsewhere, Cogent secured a cancer drug approval while Arcus Biosciences and Belite Bio hit setbacks.",
+      "publishedAt": "2026-11-25T16:24:00+00:00"
+    },
+    {
+      "id": "gen-7",
+      "source": "GEN",
+      "sourceId": "gen",
+      "lang": "en",
       "category": "研发",
       "title": "Coronary Artery Disease Genetics Map Links Risk Variants to Genes and Cell Types",
-      "titleZh": "冠状动脉疾病遗传图谱将风险变异与基因和细胞类型联系起来",
+      "titleZh": "",
       "link": "https://www.genengnews.com/topics/omics/coronary-artery-disease-genetics-map-links-risk-variants-to-genes-and-cell-types/",
       "summary": "Researchers create a multiomic map of human coronary artery disease that links disease-associated genetic variants with candidate disease-relevant cell types and target genes. The post Coronary Artery Disease Genetics Map Links Risk Variants to Genes and Cell Types appeared first on GEN - Genetic En",
       "publishedAt": "2026-11-25T16:22:26+00:00"
     },
     {
-      "id": "endpoints-7",
+      "id": "endpoints-19",
       "source": "Endpoints News",
       "sourceId": "endpoints",
       "lang": "en",
       "category": "市场",
       "title": "Bayer goes to Hansoh for ADC deal worth $150M up front",
-      "titleZh": "拜耳与翰森制药达成价值1.5亿美元的ADC预付款交易",
+      "titleZh": "",
       "link": "https://endpoints.news/bayer-goes-to-hansoh-for-adc-deal-worth-150m-up-front/",
       "summary": "Hansoh Pharma continues to line up partners as dealmaking with China’s biotech industry shows no signs of abating. Bayer is the latest to sign up for a piece of Hansoh’s pipeline. The German giant on ...",
       "publishedAt": "2026-11-25T15:55:19+00:00"
     },
     {
-      "id": "endpoints-8",
-      "source": "Endpoints News",
-      "sourceId": "endpoints",
-      "lang": "en",
-      "category": "市场",
-      "title": "Bayer pulls blockbuster drug from Germany over pricing dispute",
-      "titleZh": "拜耳因定价争议将重磅药物从德国撤下",
-      "link": "https://endpoints.news/bayer-pulls-blockbuster-drug-from-germany-over-pricing-dispute/",
-      "summary": "Bayer is pulling its blockbuster heart and kidney disease drug Kerendia from Germany, its home market, in a reimbursement dispute that highlights growing tensions between drugmakers and European governments over the price of innovative medicines. ...",
-      "publishedAt": "2026-11-25T15:51:44+00:00"
-    },
-    {
-      "id": "endpoints-9",
-      "source": "Endpoints News",
-      "sourceId": "endpoints",
-      "lang": "en",
-      "category": "研发",
-      "title": "GSK's autoimmune success; AbbVie drug gets expanded label for vitiligo",
-      "titleZh": "",
-      "link": "https://endpoints.news/gsks-autoimmune-success-abbvie-drug-gets-expanded-label-for-vitiligo/",
-      "summary": "Plus news about MPN Therapeutics, Desentum, Schrödinger and CirCode Biomed. GSK’s Exdensur matches Nucala in Phase 3: The UK drugmaker’s Exdensur, given twice a year, achieved non-inferior disease remission rates when set against the company’s ...",
-      "publishedAt": "2026-11-25T15:22:38+00:00"
-    },
-    {
-      "id": "endpoints-10",
-      "source": "Endpoints News",
-      "sourceId": "endpoints",
-      "lang": "en",
-      "category": "市场",
-      "title": "'Prof Oak' is now lending his expertise to Anthropic",
-      "titleZh": "",
-      "link": "https://endpoints.news/prof-oak-is-now-lending-his-expertise-to-anthropic/",
-      "summary": "An unlikely person is involved in Anthropic’s biology R&amp;D, as the artificial intelligence giant adjusts to life after its record-breaking IPO. Cody Tranbarger, who unmasked himself last month as prolific X-poster \"",
-      "publishedAt": "2026-11-25T15:00:14+00:00"
-    },
-    {
-      "id": "endpoints-11",
-      "source": "Endpoints News",
-      "sourceId": "endpoints",
-      "lang": "en",
-      "category": "研发",
-      "title": "Bristol Myers reports one Phase 3 success, one failure in Sotyktu lupus trials",
-      "titleZh": "",
-      "link": "https://endpoints.news/bristol-myers-reports-one-phase-3-success-one-failure-in-sotyktu-lupus-trials/",
-      "summary": "Bristol Myers Squibb’s attempt to push its oral TYK2 inhibitor Sotyktu into lupus has hit a snag. The drug was being tested in two Phase 3 studies for systemic lupus, with Bristol Myers toplining the ...",
-      "publishedAt": "2026-11-25T14:27:50+00:00"
-    },
-    {
-      "id": "endpoints-12",
-      "source": "Endpoints News",
-      "sourceId": "endpoints",
-      "lang": "en",
-      "category": "审批",
-      "title": "Pharming pauses Ruconest production, warns of supply interruption",
-      "titleZh": "",
-      "link": "https://endpoints.news/pharming-pauses-ruconest-production-warns-of-supply-interruption/",
-      "summary": "Pharming said Wednesday it has paused the production of its marketed drug for acute attacks of hereditary angioedema (HAE) due to issues at an unnamed third-party manufacturer. The drugmaker has notified the FDA that the ...",
-      "publishedAt": "2026-11-25T12:13:28+00:00"
-    },
-    {
-      "id": "endpoints-13",
-      "source": "Endpoints News",
-      "sourceId": "endpoints",
-      "lang": "en",
-      "category": "市场",
-      "title": "The 38-year history behind Insmed, now Sanofi's strongest wager since 2004",
-      "titleZh": "",
-      "link": "https://endpoints.news/the-38-year-history-behind-insmed-now-sanofis-strongest-wager-since-2004/",
-      "summary": "The biggest biopharma deal since 2023 — a $41 billion buyout of a respiratory drugmaker — was 38 years in the making. Sanofi's move Tuesday for Insmed marked the culmination of a complicated saga ...",
-      "publishedAt": "2026-11-25T12:02:17+00:00"
-    },
-    {
-      "id": "endpoints-14",
-      "source": "Endpoints News",
-      "sourceId": "endpoints",
-      "lang": "en",
-      "category": "审批",
-      "title": "Cogent prepares for first commercial launch with GI tumor treatment",
-      "titleZh": "",
-      "link": "https://endpoints.news/cogent-prepares-for-first-commercial-launch-with-gi-tumor-treatment/",
-      "summary": "The FDA has approved Cogent Biosciences’ second-line treatment for gastrointestinal stromal tumors. Ekitna, also known as bezuclastinib, will be administered in combination with Pfizer’s oral kinase inhibitor Sutent. The approval is ...",
-      "publishedAt": "2026-11-24T21:54:24+00:00"
-    },
-    {
-      "id": "gen-6",
+      "id": "gen-8",
       "source": "GEN",
       "sourceId": "gen",
       "lang": "en",
@@ -915,7 +1047,7 @@
       "publishedAt": "2026-11-24T21:36:40+00:00"
     },
     {
-      "id": "gen-7",
+      "id": "gen-9",
       "source": "GEN",
       "sourceId": "gen",
       "lang": "en",
@@ -927,55 +1059,7 @@
       "publishedAt": "2026-11-24T20:46:41+00:00"
     },
     {
-      "id": "gen-8",
-      "source": "GEN",
-      "sourceId": "gen",
-      "lang": "en",
-      "category": "技术",
-      "title": "Drug Developers Should Treat AI as an Operating Model, From Target to Trial",
-      "titleZh": "",
-      "link": "https://www.genengnews.com/topics/artificial-intelligence/drug-developers-should-treat-ai-as-an-operating-model-from-target-to-trial/",
-      "summary": "When the evidence is ambiguous, programs often advance anyway and stop once human data confirms what earlier results suggested. AI that evaluates preclinical results as a whole, and compares them with outcomes for similar compounds, can flag weak candidates sooner. The post Drug Developers Should Tr",
-      "publishedAt": "2026-11-24T19:28:57+00:00"
-    },
-    {
-      "id": "gen-9",
-      "source": "GEN",
-      "sourceId": "gen",
-      "lang": "en",
-      "category": "市场",
-      "title": "With Planned $41B Insmed Acquisition, Sanofi Inks Year’s Biggest M&A Deal",
-      "titleZh": "",
-      "link": "https://www.genengnews.com/topics/translational-medicine/with-planned-41b-insmed-acquisition-sanofi-inks-years-biggest-ma-deal/",
-      "summary": "In announcing the deal overnight, Sanofi declared that the transaction was intended to broaden its presence in respiratory diseases—a key therapeutic area of Insmed along with immunology and inflammation, neuro, and rare disease drugs. The post With Planned $41B Insmed Acquisition, Sanofi Inks Year&",
-      "publishedAt": "2026-11-24T18:58:29+00:00"
-    },
-    {
-      "id": "endpoints-15",
-      "source": "Endpoints News",
-      "sourceId": "endpoints",
-      "lang": "en",
-      "category": "审批",
-      "title": "Drug labels must flag accelerated approval to patients, FDA says",
-      "titleZh": "",
-      "link": "https://endpoints.news/drug-labels-must-flag-accelerated-approval-to-patients-fda-says/",
-      "summary": "Drugs and biologics authorized through an accelerated approval will now have to note that nontraditional pathway on their patient labels, the Food and Drug Administration announced Monday. The change follows a ...",
-      "publishedAt": "2026-11-24T18:58:04+00:00"
-    },
-    {
-      "id": "endpoints-16",
-      "source": "Endpoints News",
-      "sourceId": "endpoints",
-      "lang": "en",
-      "category": "市场",
-      "title": "Sanofi makes a huge bet on life after Dupixent",
-      "titleZh": "",
-      "link": "https://endpoints.news/sanofi-makes-a-huge-bet-on-life-after-dupixent/",
-      "summary": "Sanofi may be getting its mojo back. Shares in the French drugmaker jumped more than 10% on Tuesday as investors and analysts cheered the audacity of CEO Belén Garijo’s $41 billion",
-      "publishedAt": "2026-11-24T18:31:26+00:00"
-    },
-    {
-      "id": "biopharma-dive-5",
+      "id": "biopharma-dive-9",
       "source": "BioPharma Dive",
       "sourceId": "biopharma-dive",
       "lang": "en",
@@ -987,91 +1071,19 @@
       "publishedAt": "2026-11-24T16:36:00+00:00"
     },
     {
-      "id": "endpoints-17",
-      "source": "Endpoints News",
-      "sourceId": "endpoints",
-      "lang": "en",
-      "category": "市场",
-      "title": "Pharming eyes deals, awaits leniolisib readout as it looks for new CEO",
-      "titleZh": "",
-      "link": "https://endpoints.news/pharming-eyes-deals-awaits-leniolisib-readout-as-it-looks-for-new-ceo/",
-      "summary": "LONDON — Pharming is looking to stay on course to hit its milestones as the drugmaker hunts for its next leader. On the sidelines of last week's Jefferies Healthcare conference, interim co-CEOs Leverne Marsh and Kenneth ...",
-      "publishedAt": "2026-11-24T16:20:55+00:00"
-    },
-    {
-      "id": "endpoints-18",
-      "source": "Endpoints News",
-      "sourceId": "endpoints",
-      "lang": "en",
-      "category": "市场",
-      "title": "Consumers’ changing relationships with blood testing",
-      "titleZh": "",
-      "link": "https://endpoints.news/consumers-changing-relationships-with-blood-testing/",
-      "summary": "In the past few years, lab giant Quest Diagnostics has been growing its consumer business. So far, Patrick Plewman, SVP of Diagnostic Services told me at HLTH last week, the business is still fairly small: ...",
-      "publishedAt": "2026-11-24T16:11:38+00:00"
-    },
-    {
-      "id": "endpoints-19",
-      "source": "Endpoints News",
-      "sourceId": "endpoints",
-      "lang": "en",
-      "category": "审批",
-      "title": "Kymera's historic $1.75B offering; DiaMedica's fetal growth restriction data",
-      "titleZh": "",
-      "link": "https://endpoints.news/kymeras-historica-1-75b-offering-diamedicas-fetal-growth-restriction-data/",
-      "summary": "Kymera Therapeutics notches a record at $1.75B: After standout data on Monday, the Boston-area drug developer priced an upsized stock offering at $1.75 billion, marking the largest-ever follow-on offering for a biotech company. Revolution Medicines ...",
-      "publishedAt": "2026-11-24T16:11:32+00:00"
-    },
-    {
-      "id": "biopharma-dive-6",
-      "source": "BioPharma Dive",
-      "sourceId": "biopharma-dive",
-      "lang": "en",
-      "category": "审批",
-      "title": "FDA clears Roche’s oral SERD as treatment in early-stage breast cancer",
-      "titleZh": "",
-      "link": "https://www.biopharmadive.com/news/fda-roche-wilserdly-breast-cancer-approval-early-stage/875563/",
-      "summary": "The latest approval represents a large market opportunity for a drug Roche has touted to become a top-selling, multibillion-dollar product.",
-      "publishedAt": "2026-11-24T15:36:00+00:00"
-    },
-    {
-      "id": "biopharma-dive-7",
-      "source": "BioPharma Dive",
-      "sourceId": "biopharma-dive",
-      "lang": "en",
-      "category": "市场",
-      "title": "Sanofi, with $41B Insmed buy, inks year’s biggest biopharma acquisition",
-      "titleZh": "",
-      "link": "https://www.biopharmadive.com/news/sanofi-insmed-acquisition-deal-immunology-rare-disease/875627/",
-      "summary": "Pointing to Insmed&rsquo;s pipeline and two commercial drugs, Sanofi said the deal will be &ldquo;transformative&rdquo; as well as complementary to its immunology and rare disease products.",
-      "publishedAt": "2026-11-24T13:50:59+00:00"
-    },
-    {
-      "id": "biopharma-dive-8",
-      "source": "BioPharma Dive",
-      "sourceId": "biopharma-dive",
-      "lang": "en",
-      "category": "市场",
-      "title": "Lilly buys Huntington’s drug developer LoQus23 in potentially $725M deal",
-      "titleZh": "",
-      "link": "https://www.biopharmadive.com/news/lilly-loqus-huntingtons-drug-acquisition-deal/875448/",
-      "summary": "The acquisition hands Lilly what could become a first-of-its-kind treatment designed to inhibit a protein, &ldquo;MSH3,&rdquo; that can exacerbate the genetic abnormalities underlying diseases like Huntington&#39;s.",
-      "publishedAt": "2026-11-23T16:17:09+00:00"
-    },
-    {
-      "id": "biopharma-dive-9",
-      "source": "BioPharma Dive",
-      "sourceId": "biopharma-dive",
-      "lang": "en",
-      "category": "审批",
-      "title": "Kymera eczema pill meets goals in mid-stage trial",
-      "titleZh": "",
-      "link": "https://www.biopharmadive.com/news/kymera-eczema-pill-phase2-data-protein-degrader-dupixent-ebglyss/875462/",
-      "summary": "The protein degrader drug showed &quot;biologic-like efficacy,&quot; according to Wall Street analysts who argued it could challenge Sanofi and Regeneron&rsquo;s market leader Dupixent.",
-      "publishedAt": "2026-11-23T14:53:55+00:00"
-    },
-    {
       "id": "nature-biotech-0",
+      "source": "Nature Biotechnology",
+      "sourceId": "nature-biotech",
+      "lang": "en",
+      "category": "研发",
+      "title": "Top ten news stories in 2026",
+      "titleZh": "",
+      "link": "https://www.nature.com/articles/s41587-026-03404-w",
+      "summary": "",
+      "publishedAt": ""
+    },
+    {
+      "id": "nature-biotech-1",
       "source": "Nature Biotechnology",
       "sourceId": "nature-biotech",
       "lang": "en",
@@ -1083,7 +1095,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-biotech-1",
+      "id": "nature-biotech-2",
       "source": "Nature Biotechnology",
       "sourceId": "nature-biotech",
       "lang": "en",
@@ -1095,7 +1107,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-biotech-2",
+      "id": "nature-biotech-3",
       "source": "Nature Biotechnology",
       "sourceId": "nature-biotech",
       "lang": "en",
@@ -1107,7 +1119,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-biotech-3",
+      "id": "nature-biotech-4",
       "source": "Nature Biotechnology",
       "sourceId": "nature-biotech",
       "lang": "en",
@@ -1119,7 +1131,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-biotech-4",
+      "id": "nature-biotech-5",
       "source": "Nature Biotechnology",
       "sourceId": "nature-biotech",
       "lang": "en",
@@ -1131,7 +1143,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-biotech-5",
+      "id": "nature-biotech-6",
       "source": "Nature Biotechnology",
       "sourceId": "nature-biotech",
       "lang": "en",
@@ -1143,7 +1155,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-biotech-6",
+      "id": "nature-biotech-7",
       "source": "Nature Biotechnology",
       "sourceId": "nature-biotech",
       "lang": "en",
@@ -1155,19 +1167,19 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-biotech-7",
-      "source": "Nature Biotechnology",
-      "sourceId": "nature-biotech",
+      "id": "nature-medicine-0",
+      "source": "Nature Medicine",
+      "sourceId": "nature-medicine",
       "lang": "en",
       "category": "研发",
-      "title": "China plans ban on biotech exports",
+      "title": "Strengthening cancer surveillance with health-insurance claim data in low- and middle-income countries: lessons from China",
       "titleZh": "",
-      "link": "https://www.nature.com/articles/s41587-026-03397-6",
+      "link": "https://www.nature.com/articles/s41591-026-04794-9",
       "summary": "",
       "publishedAt": ""
     },
     {
-      "id": "nature-medicine-0",
+      "id": "nature-medicine-1",
       "source": "Nature Medicine",
       "sourceId": "nature-medicine",
       "lang": "en",
@@ -1179,7 +1191,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-medicine-1",
+      "id": "nature-medicine-2",
       "source": "Nature Medicine",
       "sourceId": "nature-medicine",
       "lang": "en",
@@ -1191,7 +1203,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-medicine-2",
+      "id": "nature-medicine-3",
       "source": "Nature Medicine",
       "sourceId": "nature-medicine",
       "lang": "en",
@@ -1203,7 +1215,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-medicine-3",
+      "id": "nature-medicine-4",
       "source": "Nature Medicine",
       "sourceId": "nature-medicine",
       "lang": "en",
@@ -1215,7 +1227,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-medicine-4",
+      "id": "nature-medicine-5",
       "source": "Nature Medicine",
       "sourceId": "nature-medicine",
       "lang": "en",
@@ -1227,7 +1239,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-medicine-5",
+      "id": "nature-medicine-6",
       "source": "Nature Medicine",
       "sourceId": "nature-medicine",
       "lang": "en",
@@ -1239,7 +1251,7 @@
       "publishedAt": ""
     },
     {
-      "id": "nature-medicine-6",
+      "id": "nature-medicine-7",
       "source": "Nature Medicine",
       "sourceId": "nature-medicine",
       "lang": "en",
@@ -1247,18 +1259,6 @@
       "title": "STEP Young trial shows semaglutide benefits in children",
       "titleZh": "",
       "link": "https://www.nature.com/articles/d41591-026-00059-7",
-      "summary": "",
-      "publishedAt": ""
-    },
-    {
-      "id": "nature-medicine-7",
-      "source": "Nature Medicine",
-      "sourceId": "nature-medicine",
-      "lang": "en",
-      "category": "技术",
-      "title": "Author Correction: On-premise medical AI agents for reliable clinical decision-making",
-      "titleZh": "",
-      "link": "https://www.nature.com/articles/s41591-026-04822-8",
       "summary": "",
       "publishedAt": ""
     }
