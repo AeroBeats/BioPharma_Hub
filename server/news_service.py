@@ -34,7 +34,6 @@ FEEDS = [
     {"id": "stat-news", "name": "STAT News", "lang": "en", "category": "研发", "url": "https://www.statnews.com/feed/"},
     {"id": "endpoints", "name": "Endpoints News", "lang": "en", "category": "市场", "url": "https://endpts.com/feed/"},
     {"id": "biopharma-dive", "name": "BioPharma Dive", "lang": "en", "category": "审批", "url": "https://www.biopharmadive.com/feeds/news/"},
-    {"id": "gen", "name": "GEN", "lang": "en", "category": "技术", "url": "https://www.genengnews.com/feed/"},
     {"id": "science-daily-health", "name": "ScienceDaily Health", "lang": "en", "category": "技术", "url": "https://www.sciencedaily.com/rss/top/health.xml"},
 ]
 
