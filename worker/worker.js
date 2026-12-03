@@ -2,7 +2,7 @@
 // Deploy via Cloudflare dashboard (Workers & Pages → Create Worker → paste this file).
 // Required Secret: DEEPSEEK_API_KEY  (Workers & Pages → Settings → Variables and Secrets)
 // Optional Var:    ALLOWED_ORIGINS (comma-separated CORS whitelist;
-//                   default "https://aerobeats.github.io")
+//                   default "https://web.aerobeats.xyz")
 
 const DEEPSEEK_API = "https://api.deepseek.com/v1/chat/completions";
 const MODEL = "deepseek-chat"; // or "deepseek-reasoner" for reasoning model
@@ -13,7 +13,7 @@ const SYSTEM_PROMPT =
   "并给出替代试剂或补货建议。用中文回答，使用 Markdown 格式。";
 
 function corsHeaders(request, env) {
-  const allowed = (env.ALLOWED_ORIGINS || "https://aerobeats.github.io")
+  const allowed = (env.ALLOWED_ORIGINS || "https://web.aerobeats.xyz")
     .split(",")
     .map((s) => s.trim())
     .filter(Boolean);

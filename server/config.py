@@ -31,7 +31,7 @@ def _database_url() -> str:
 def _origins() -> list:
     raw = os.environ.get(
         "ALLOWED_ORIGINS",
-        "https://aerobeats.github.io,http://localhost:8099,http://127.0.0.1:8099",
+        "https://web.aerobeats.xyz,http://localhost:8099,http://127.0.0.1:8099",
     )
     return [o.strip() for o in raw.split(",") if o.strip()]
 
@@ -43,3 +43,5 @@ class Config:
     JWT_EXPIRES_DAYS = int(os.environ.get("JWT_EXPIRES_DAYS", "7"))
     ALLOWED_ORIGINS = _origins()
     IS_SQLITE = _database_url().startswith("sqlite")
+    DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
+    NEWS_TTL_SECONDS = int(os.environ.get("NEWS_TTL_SECONDS", "3600"))

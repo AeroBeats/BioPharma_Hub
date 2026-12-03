@@ -2,11 +2,11 @@
 
 生物医药行业资讯聚合与实验室辅助平台。实时聚合全球生物制药领域新闻（研发、审批、市场、技术），提供 Protocol 模板生成与 AI 智能优化、序列对比、胶图处理与试剂库存管理。
 
-**在线演示**: https://aerobeats.github.io/BioPharma_Hub/
+**在线演示**: https://web.aerobeats.xyz
 
 ## 功能特性
 
-- **新闻聚合**: 每小时自动抓取 Nature Biotechnology、Nature Medicine、STAT News 等 7 个权威源，英文标题自动翻译为中文
+- **新闻聚合**: 后端每小时抓取 Nature Biotechnology、Nature Medicine、STAT News 等 7 个权威源（`GET /api/news`），英文标题经 DeepSeek 自动翻译为中文；接口不可用时回退静态种子
 - **实验室**: 四个子模块，除 AI 优化外全部在浏览器本地运行
   - **Protocol 设计**: 内置 PCR、质粒构建、细胞培养、ELISA 等实验模板，填写参数即可生成结构化文档，支持打印导出；试剂表自动与库存台账模糊匹配，显示过期/临期/低库存状态，一键跳转登记或查看
   - **序列对比**: 双序列全局比对（Needleman-Wunsch），DNA 计分 +2/-1/-2，蛋白 BLOSUM62；支持 FASTA，输出一致性/相似性统计与着色比对
@@ -37,17 +37,16 @@ BioPharma_Hub/
 │       ├── news.json       # 新闻聚合结果
 │       └── translations.json # 翻译缓存
 ├── scripts/
-│   └── fetch_news.py       # RSS 抓取 + 翻译脚本
-├── worker/
-│   └── worker.js           # Cloudflare Worker (AI 后端)
-└── .github/workflows/
-    ├── update-news.yml     # 每小时更新新闻数据
-    └── deploy-pages.yml    # GitHub Pages 自动部署
+│   └── fetch_news.py       # 手动重新生成静态种子 news.json（实时新闻已由后端提供）
+├── server/
+│   └── news_service.py     # 后端新闻聚合：RSS 抓取 + DeepSeek 翻译 + 缓存（GET /api/news）
+└── worker/
+    └── worker.js           # Cloudflare Worker (AI 后端)
 ```
 
 **前端**: 纯静态 HTML/CSS/JS，无框架依赖，通过 `import.meta.url` 相对路径加载数据
 **OCR**: Tesseract.js 引擎与中英文语言包全部内置于 `web/vendor/tesseract/`（约 9MB），随站点同源分发，不依赖境外 CDN，首次识别后语言包缓存于浏览器 IndexedDB，可离线使用
-**新闻管道**: Python stdlib (`urllib` + `xml.etree`) → MyMemory API (主) / Google gtx (备) → 持久化 JSON
+**新闻管道**: 后端 Python stdlib (`urllib` + `xml.etree`) 抓 RSS → DeepSeek 翻译 → 缓存 JSON，经 `GET /api/news` 提供
 **AI 后端**: Cloudflare Workers，调用 DeepSeek Chat Completions API，密钥存于 Workers Secret
 
 ## 本地开发
@@ -83,51 +82,38 @@ python scripts/fetch_news.py
 环境变量:
 - `MYMEMORY_EMAIL`: 提升 MyMemory API 每日配额（可选）
 
-## GitHub Pages 部署
+## 前端部署（Cloudflare Pages）
 
-本项目托管于 GitHub Pages，通过 GitHub Actions 实现自动化部署与数据更新。
+前端是纯静态站点（`web/`），托管在 **Cloudflare Pages**，自定义域名 **`https://web.aerobeats.xyz`**。
+Cloudflare Pages 直连 GitHub 仓库，**每次 push 到 `main` 自动构建部署**，无需 GitHub Actions 部署工作流。
+
+> 早期托管在 GitHub Pages，因其 Actions 部署偶发失败，已迁移到 Cloudflare Pages（同为境外托管，不涉及境内备案）。
 
 ### 首次设置
 
-1. **启用 Pages**: Settings → Pages → Source 选 **GitHub Actions**
-2. **创建 PAT** (Personal Access Token):
-   - 访问 https://github.com/settings/tokens
-   - 新建 Classic token，勾选 `repo` 权限
-   - 复制 token，在仓库 Settings → Secrets and variables → Actions 中添加 Secret: `PERSONAL_TOKEN`
-3. **推送代码**:
-   ```bash
-   git remote add origin https://github.com/<你的用户名>/BioPharma_Hub.git
-   git push -u origin main
-   ```
+1. **创建 Pages 项目**: Cloudflare 控制台 → Workers & Pages → Create → **Pages** → Connect to Git → 选 `AeroBeats/BioPharma_Hub`
+2. **构建设置**: Framework preset = `None`；Build command = 留空；Build output directory = `web`；Root = `/`
+3. **绑定自定义域名**: 项目 → Custom domains → 添加 `web.aerobeats.xyz`（橙云代理，Cloudflare 自动签发证书）
+   - `*.pages.dev` 默认域名在中国大陆被 DNS 污染，**必须绑自定义域名**才能从境内访问
+4. **CORS 白名单**: 前端域名 `https://web.aerobeats.xyz` 必须加入两个后端的 `ALLOWED_ORIGINS`：
+   - Cloudflare Worker `biopharma-ai`（AI 后端）的 `ALLOWED_ORIGINS` 变量
+   - 阿里云后端 `server/.env` 的 `ALLOWED_ORIGINS`（改后 `sudo systemctl restart biopharma`）
+   - 漏配会导致页面能打开、但登录 / AI 调用报 CORS 错
 
-### 自动化流程
+### 新闻数据自动化
 
-- **update-news.yml**: 每小时执行一次 (`cron: "5 * * * *"`)
-  1. 运行 `scripts/fetch_news.py` 抓取 RSS 并翻译
-  2. 用 `PERSONAL_TOKEN` 提交 `web/data/news.json` 和 `translations.json`
-  3. 通过 workflow_dispatch API 显式触发 `deploy-pages.yml`
-
-  > **注意**: GitHub Actions 的 scheduled workflows 在高峰时段可能延迟数小时执行，这是 GitHub 平台的已知限制。如需立即更新，可手动触发 workflow_dispatch（Actions → Update news data → Run workflow）。
-
-- **deploy-pages.yml**: 监听 `push` 到 `main` 分支 + `workflow_dispatch`
-  1. 构建静态资源 (直接打包 `web/` 目录)
-  2. 上传为 Pages artifact
-  3. 部署到 GitHub Pages
-
-> **为什么需要 PAT?** GitHub 故意阻止由 `GITHUB_TOKEN` 创建的提交触发其他工作流，以避免无限循环。使用 PAT 推送的提交会被视为普通用户操作。但即使使用 PAT，GitHub **仍然可能阻止** workflow 创建的提交触发其他 push 监听的工作流，所以 update-news 最后会显式调用 workflow_dispatch API 来确保 deploy-pages 一定运行。
+- 新闻由**后端**（阿里云 Flask）生成与提供：`server/news_service.py` 抓取 RSS + DeepSeek 翻译，
+  缓存到 `server/data/news_cache.json`，经公开接口 `GET /api/news` 返回。
+- 刷新为**懒加载 + TTL**（默认 1 小时，可用 `NEWS_TTL_SECONDS` 调整）：缓存过期后的首个请求触发重新抓取；
+  抓取失败时返回上一份缓存（旧但可用），页面不会空白。多 worker 时用文件锁保证仅一个进程抓取。
+- 前端优先读 `https://hubapi.aerobeats.xyz/api/news`，读不到时回退随站点打包的静态种子 `web/data/news.json`。
+- 翻译需在 `server/.env` 配置 `DEEPSEEK_API_KEY`（与 Cloudflare Worker 同一个 key）；不配置则标题保持英文、接口仍可用。
+- 原 GitHub Actions 定时任务（update-news.yml）已退役，不再依赖 GitHub cron（其高峰延迟问题随之消失）。
 
 ### 常见问题
 
 **Q: 网页内容没更新，但 repo 里 data 已更新**
-- 检查 Actions 标签页，确认 `deploy-pages` 工作流是否成功运行
-- update-news 现在会显式调用 workflow_dispatch API 触发部署，如果仍失败，可能是 PERSONAL_TOKEN 权限不足或过期，需要重新生成
-
-**Q: Push 被拒绝 "non-fast-forward"**
-- 远程有 github-actions[bot] 的新闻提交，先拉取再推送:
-  ```bash
-  git pull --rebase origin main
-  git push
-  ```
+- 去 Cloudflare Pages 项目看 Deployments，确认最新 commit 是否构建成功；失败可点 Retry deployment
 
 **Q: AI 优化提示 "Unexpected token '<'"**
 - 这是静态托管下访问不存在的 `/functions/v1/app/protocol/enhance` 返回 HTML 404
@@ -149,7 +135,7 @@ AI 智能优化功能依赖后端服务，部署到 Cloudflare Workers（免费�
 2. **配置密钥**
    - 进入 Worker → Settings → Variables and Secrets
    - 添加 **Secret**: `DEEPSEEK_API_KEY` = 你的 DeepSeek API Key
-   - 添加 Variable (Text): `ALLOWED_ORIGINS` = `https://aerobeats.github.io` (多个域名用逗号分隔)
+   - 添加 Variable (Text): `ALLOWED_ORIGINS` = `https://web.aerobeats.xyz` (多个域名用逗号分隔)
 
 3. **绑定自定义域名（必须）**
    - `*.workers.dev` 默认域名在中国大陆被 DNS 污染 + SNI 封锁，无法访问，必须绑定自定义域名
@@ -217,8 +203,8 @@ GLP（良好实验室规范，NMPA / FDA 21 CFR Part 58 / OECD GLP）是设施�
 
 ### 备案说明
 
-- 现有 GitHub Pages 站点与 Cloudflare Worker（`api.aerobeats.xyz`）均在境外，**无需 ICP 备案**
-- 新用户/组织后端部署在**境内阿里云**，绑定公网域名 `hubapi.aerobeats.xyz` **必须做非经营性 ICP 备案**（经阿里云提交，约 1–3 周，备案后 30 天内做公安联网备案）。备案前阿里云会拦截该域名的 80/443，可先部署好、本机测通，备案通过后再开 HTTPS 对外。具体步骤见 [`server/README.md`](server/README.md) 第 4 节
+- 前端站点（Cloudflare Pages，`web.aerobeats.xyz`）与 Cloudflare Worker（`api.aerobeats.xyz`）均在境外，**无需 ICP 备案**
+- 用户/组织后端部署在**境内阿里云**，公网域名 `hubapi.aerobeats.xyz`。`aerobeats.xyz` 的非经营性 ICP 备案**已完成**（备案号 `苏ICP备2026096272号-1`）；依规定还须在网站开通 30 日内到「全国互联网安全管理服务平台」(`beian.mps.gov.cn`) 做**公安联网备案**。两个备案号均须展示在网站底部（ICP 号已加入前端页脚并链接 `beian.miit.gov.cn`，公安号取得后补上）。具体步骤见 [`server/README.md`](server/README.md) 第 4 节
 
 ## 许可证
 

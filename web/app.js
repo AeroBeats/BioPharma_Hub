@@ -159,8 +159,9 @@ $("#overlay")?.addEventListener("click", closeSidebar);
 // ── NEWS VIEW ─────────────────────────────────
 const newsState = { items: [], sources: [], filter: "全部", query: "", loading: true, error: null, updatedAt: null, failedSources: [], translations: {}, translating: false };
 
-// Static pre-generated news (GitHub Actions → web/data/news.json). Resolved
-// relative to this module so it works at a domain root or a project sub-path.
+// Backend news API (Aliyun Flask: server-side RSS fetch + DeepSeek translation).
+const NEWS_API = "https://hubapi.aerobeats.xyz/api/news";
+// Bundled static seed (web/data/news.json) — fallback when the API is unreachable.
 const NEWS_JSON_URL = new URL("data/news.json", import.meta.url).href;
 
 function applyNewsData(data) {
@@ -178,27 +179,42 @@ async function fetchNews() {
   newsState.error = null;
   renderNewsList();
 
-  let usedStatic = false;
-  // 1) Static build-time data — primary source on GitHub Pages / Qoder Sites.
+  let source = "none";
+  // 1) Backend news API — primary; translations are baked into the payload.
   try {
-    const res = await fetch(`${NEWS_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
+    const res = await fetch(`${NEWS_API}?t=${Date.now()}`, { cache: "no-store" });
     if (res.ok) {
       const data = await res.json();
       if (data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
         applyNewsData(data);
-        usedStatic = true;
+        source = "api";
       }
     }
-  } catch { /* fall through to live function */ }
+  } catch { /* fall through to static seed */ }
 
-  // 2) Live edge function fallback (only when static data is unavailable).
-  if (!usedStatic) {
+  // 2) Bundled static seed (translations also baked in).
+  if (source === "none") {
+    try {
+      const res = await fetch(`${NEWS_JSON_URL}?t=${Date.now()}`, { cache: "no-store" });
+      if (res.ok) {
+        const data = await res.json();
+        if (data && data.ok && Array.isArray(data.items) && data.items.length > 0) {
+          applyNewsData(data);
+          source = "static";
+        }
+      }
+    } catch { /* fall through to dev function */ }
+  }
+
+  // 3) Local dev edge function (dev/server.py); no baked translations.
+  if (source === "none") {
     try {
       const res = await fetch("/functions/v1/app/news");
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
       if (!data.ok) throw new Error(data.error || "unknown");
       applyNewsData(data);
+      source = "dev";
     } catch (e) {
       newsState.error = e.message;
     }
@@ -206,8 +222,8 @@ async function fetchNews() {
 
   newsState.loading = false;
   renderNewsList();
-  // Static JSON already bakes in translations; only the live path needs a runtime call.
-  if (!usedStatic && newsState.items.length > 0) fetchTranslations();
+  // Only the dev path lacks baked-in translations; API and static include them.
+  if (source === "dev" && newsState.items.length > 0) fetchTranslations();
 }
 
 async function fetchTranslations() {
@@ -719,9 +735,9 @@ async function callAI() {
     });
     const ctype = res.headers.get("content-type") || "";
     if (!ctype.includes("application/json")) {
-      // Static hosting (GitHub Pages) answers with an HTML 404 — no backend here.
+      // Static hosting (Cloudflare Pages) answers with an HTML 404 — no backend here.
       protoState.aiError =
-        "AI 优化依赖后端接口，当前静态托管（GitHub Pages）不提供该服务。模板生成的 Protocol 仍可正常使用、打印与导出。";
+        "AI 优化依赖后端接口，当前静态托管（Cloudflare Pages）不提供该服务。模板生成的 Protocol 仍可正常使用、打印与导出。";
     } else {
       const data = await res.json();
       if (!res.ok || !data.ok) {

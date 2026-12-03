@@ -9,6 +9,7 @@ from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 
 from config import Config
 from db import SessionLocal, init_db
+import news_service
 
 log = logging.getLogger("biopharma_hub")
 
@@ -54,6 +55,10 @@ def create_app() -> Flask:
     def health():
         return jsonify(ok=True, service="biopharma-hub-backend",
                        db="sqlite" if Config.IS_SQLITE else "postgresql")
+
+    @app.get("/api/news")
+    def api_news():
+        return jsonify(news_service.get_news())
 
     @app.get("/")
     def root():

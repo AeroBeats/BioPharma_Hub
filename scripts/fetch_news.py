@@ -2,7 +2,10 @@
 """BioPharma Hub — static news generator.
 
 Fetches RSS/Atom feeds, categorizes items, translates English titles to Chinese,
-and writes web/data/news.json for the static frontend (GitHub Pages / Qoder Sites).
+and writes web/data/news.json — the bundled static fallback seed for the frontend.
+
+Live news is now generated and served by the backend (server/news_service.py,
+GET /api/news); this script is only for manually regenerating the bundled seed.
 
 Standard library only. Runs locally and in GitHub Actions.
 

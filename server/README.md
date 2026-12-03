@@ -1,6 +1,6 @@
 # BioPharma Hub 后端部署指南
 
-用户 / 组织 / 角色 / 库存 的后端服务。前端是 GitHub Pages 上的纯静态站点，
+用户 / 组织 / 角色 / 库存 的后端服务。前端是 Cloudflare Pages 上的纯静态站点，
 通过 HTTPS 调用本后端。本指南覆盖：本地开发、生产部署（Linux 服务器 +
 PostgreSQL + gunicorn + nginx + systemd + Cloudflare 子域名）、ICP 备案分支、
 前端对接、日常运维。
@@ -16,7 +16,7 @@ PostgreSQL + gunicorn + nginx + systemd + Cloudflare 子域名）、ICP 备案�
 浏览器
   │  ① 打开静态站点
   ▼
-GitHub Pages  https://aerobeats.github.io/BioPharma_Hub/
+Cloudflare Pages  https://web.aerobeats.xyz/
   │  ② 登录后所有数据请求（JWT Bearer Token）
   ▼
 DNS 解析  hubapi.aerobeats.xyz ──(Cloudflare 灰云/仅解析)──► 阿里云公网 IP
@@ -73,7 +73,7 @@ python init_admin.py --username admin
 python app.py
 ```
 
-另开一个终端跑前端静态服务器（模拟线上 GitHub Pages）：
+另开一个终端跑前端静态服务器（模拟线上 Cloudflare Pages）：
 
 ```bash
 # 在仓库根目录
@@ -175,8 +175,14 @@ DATABASE_URL=postgresql+psycopg://biopharma:你的密码@127.0.0.1:5432/biopharm
 JWT_SECRET=粘贴上面生成的长随机串
 JWT_EXPIRES_DAYS=7
 
-# 允许调用本 API 的前端来源（GitHub Pages 站点）。多个用逗号分隔。
-ALLOWED_ORIGINS=https://aerobeats.github.io
+# 允许调用本 API 的前端来源（Cloudflare Pages 站点）。多个用逗号分隔。
+ALLOWED_ORIGINS=https://web.aerobeats.xyz
+
+# 新闻翻译（GET /api/news）：DeepSeek API key，与 Cloudflare Worker 同一个。
+# 不配置则新闻标题保持英文，接口仍可用。
+DEEPSEEK_API_KEY=
+# 新闻缓存 TTL（秒），默认 3600（1 小时）。
+NEWS_TTL_SECONDS=3600
 ```
 
 保存退出（nano：`Ctrl+O` 回车，`Ctrl+X`）。
@@ -416,21 +422,21 @@ sudo ufw status               # 确认 22/80/443 为 ALLOW
 
 > 备案期间这台服务器的域名公网访问被拦属正常。可先在**服务器本机**用
 > `curl http://127.0.0.1/health` 确认服务正常，备案通过后立即对外可用。
-> 现有 GitHub Pages 站点与 Cloudflare Worker（`api.aerobeats.xyz`）都在境外，不受影响、无需备案。
+> 现有 Cloudflare Pages 站点与 Cloudflare Worker（`api.aerobeats.xyz`）都在境外，不受影响、无需备案。
 
 ---
 
 ## 5. 前端对接说明
 
-- 前端是**纯静态**站点，发布在 GitHub Pages，无需构建。
+- 前端是**纯静态**站点，发布在 Cloudflare Pages，无需构建。
 - `web/auth.js` 自动判断环境：
   - 域名是 `localhost` / `127.0.0.1` → 调 `http://127.0.0.1:8000`（本地后端）。
-  - 其他（即线上 GitHub Pages）→ 调 `PROD_API`（默认 `https://hubapi.aerobeats.xyz`）。
+  - 其他（即线上 Cloudflare Pages）→ 调 `PROD_API`（默认 `https://hubapi.aerobeats.xyz`）。
 - 登录状态、当前组织存在浏览器 `localStorage`（`bph_auth_token` / `bph_current_org`）。
-- **库存双模式**：未登录 / 无组织时，库存用浏览器本地存储（保持现有 GitHub Pages
+- **库存双模式**：未登录 / 无组织时，库存用浏览器本地存储（保持现有 Cloudflare Pages
   站点零回归）；登录且选了组织后，库存改调服务器 API，按组织共享。
   首次进入组织库存会提示「把本地条目迁移到组织台账」（一次性）。
-- 后端 `ALLOWED_ORIGINS` 必须包含前端站点来源（`https://aerobeats.github.io`），
+- 后端 `ALLOWED_ORIGINS` 必须包含前端站点来源（`https://web.aerobeats.xyz`），
   否则浏览器会因 CORS 拦截请求。
 
 ---
@@ -475,6 +481,7 @@ sudo -u postgres pg_dump biopharma_hub > /backup/biopharma_hub_$(date +%F).sql
 | 方法 | 路径 | 说明 | 权限 |
 |------|------|------|------|
 | GET | `/health` | 健康检查 | 公开 |
+| GET | `/api/news` | 新闻聚合（RSS 抓取 + DeepSeek 翻译，TTL 缓存） | 公开 |
 | POST | `/api/auth/register` | 注册（用户名/密码/显示名） | 公开 |
 | POST | `/api/auth/login` | 登录，返回 token + 用户 + 组织列表 | 公开 |
 | GET | `/api/auth/me` | 当前用户 + 组织 | 登录 |
@@ -507,7 +514,7 @@ sudo -u postgres pg_dump biopharma_hub > /backup/biopharma_hub_$(date +%F).sql
 | 现象 | 排查 |
 |------|------|
 | 前端提示「无法连接服务器」 | 后端没起 / DNS 没解析到阿里云 IP / 没备案被拦。先 `curl https://hubapi.aerobeats.xyz/health`，再在服务器本机 `curl http://127.0.0.1/health` 逐层定位。 |
-| 浏览器控制台 CORS 报错 | `.env` 的 `ALLOWED_ORIGINS` 没包含前端来源。加上 `https://aerobeats.github.io` 后重启。 |
+| 浏览器控制台 CORS 报错 | `.env` 的 `ALLOWED_ORIGINS` 没包含前端来源。加上 `https://web.aerobeats.xyz` 后重启。 |
 | 登录返回 401 / 令牌失效 | `JWT_SECRET` 改过（旧令牌作废，重新登录即可）；或账号被禁用 / 删除。 |
 | 500 数据库错误 | 看 `journalctl -u biopharma -f`。常见：`.env` 里 `DATABASE_URL` 密码错、PostgreSQL 没起、库没建。 |
 | `init_admin` 报连接失败 | PostgreSQL 服务没起（`sudo systemctl start postgresql`）或 `.env` 数据库配置错。 |
@@ -528,6 +535,7 @@ server/
 ├── models.py         # ORM 模型（User/Organization/Membership/InviteCode/
 │                     #   InventoryItem/AuditLog/Signature，GLP 对齐）
 ├── security.py       # bcrypt 哈希 / JWT / 角色权限装饰器
+├── news_service.py   # 新闻聚合：RSS 抓取 + DeepSeek 翻译 + TTL 缓存（/api/news）
 ├── audit.py          # 写审计日志（只增不改）
 ├── codes.py          # 邀请码 / 组织码生成
 ├── init_admin.py     # 创建 / 提升超级管理员（建表 + 设密码）
