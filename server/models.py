@@ -32,6 +32,14 @@ ORG_ROLES = (ROLE_ORG_ADMIN, ROLE_QA, ROLE_SD, ROLE_MEMBER)
 ORG_MANAGE_ROLES = (ROLE_ORG_ADMIN,)
 # Roles allowed to read/write org experiment data (inventory).
 ORG_DATA_ROLES = (ROLE_ORG_ADMIN, ROLE_SD, ROLE_MEMBER)
+# Roles allowed to finalize/void study reports (GLP: SD authors and signs, admin oversees).
+REPORT_SIGN_ROLES = (ROLE_ORG_ADMIN, ROLE_SD)
+
+# Study report lifecycle.
+REPORT_DRAFT = "draft"
+REPORT_FINALIZED = "finalized"
+REPORT_VOIDED = "voided"
+REPORT_STATUSES = (REPORT_DRAFT, REPORT_FINALIZED, REPORT_VOIDED)
 
 
 class Base(DeclarativeBase):
@@ -269,3 +277,69 @@ class Signature(Base):
             "meaning": self.meaning,
             "signedAt": self.signed_at.isoformat() if self.signed_at else None,
         }
+
+
+class StudyReport(Base, TimestampMixin, SoftDeleteMixin):
+    """GLP-style experiment result report (summary report elements, NMPA GLP ch.7).
+
+    Lifecycle: draft -> finalized (locked, e-signed) -> voided (reason required).
+    Sections mirror the seven summary-report elements; text is stored as-is.
+    """
+    __tablename__ = "study_reports"
+    __table_args__ = (
+        UniqueConstraint("org_id", "report_no", name="uq_study_report_org_no"),
+        Index("ix_study_report_org", "org_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), nullable=False)
+    report_no: Mapped[str] = mapped_column(String(64), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    study_type: Mapped[str] = mapped_column(String(40), default="", nullable=False)
+    objective: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    test_system: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    materials: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    methods: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    results: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    deviations: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    conclusion: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    status: Mapped[str] = mapped_column(String(16), default=REPORT_DRAFT, nullable=False)
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    finalized_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    finalized_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    void_reason: Mapped[str] = mapped_column(Text, default="", nullable=False)
+
+    # Editable section/content fields accepted from the API.
+    FIELDS = ("title", "study_type", "objective", "test_system", "materials",
+              "methods", "results", "deviations", "conclusion")
+    SECTION_LABELS = (
+        ("objective", "研究目的"),
+        ("test_system", "试验系统"),
+        ("materials", "材料与试剂"),
+        ("methods", "试验方法"),
+        ("results", "试验结果"),
+        ("deviations", "偏离说明"),
+        ("conclusion", "结论"),
+    )
+
+    def to_dict(self, include_sections: bool = True) -> dict:
+        d = {
+            "id": self.id,
+            "orgId": self.org_id,
+            "reportNo": self.report_no,
+            "title": self.title,
+            "studyType": self.study_type,
+            "status": self.status,
+            "version": self.version,
+            "createdBy": self.created_by,
+            "finalizedAt": self.finalized_at.isoformat() if self.finalized_at else None,
+            "finalizedBy": self.finalized_by,
+            "voidReason": self.void_reason,
+            "createdAt": self.created_at.isoformat() if self.created_at else None,
+            "updatedAt": self.updated_at.isoformat() if self.updated_at else None,
+        }
+        if include_sections:
+            for f, _label in self.SECTION_LABELS:
+                d[f] = getattr(self, f)
+        return d

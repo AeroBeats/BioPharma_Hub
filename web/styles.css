@@ -1237,3 +1237,50 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 
   .admin-stats { grid-template-columns: repeat(2, 1fr); }
   .usermenu-name { display: none; }
 }
+
+/* ── Lab Reports (实验报告 · GLP) ───────────────────────── */
+.rpt-panel { padding: 20px 22px; }
+.rpt-msg { padding: 10px 14px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 14px; }
+.rpt-msg-ok { background: var(--accent-soft); color: var(--accent); }
+.rpt-msg-err { background: var(--rose-soft); color: var(--rose); }
+.rpt-st { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.rpt-st-draft { background: var(--amber-soft); color: var(--amber); }
+.rpt-st-finalized { background: var(--accent-soft); color: var(--accent); }
+.rpt-st-voided { background: var(--rose-soft); color: var(--rose); }
+.rpt-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.rpt-table th, .rpt-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
+.rpt-table th { color: var(--text-3); font-weight: 600; font-size: 12px; }
+.rpt-row { cursor: pointer; }
+.rpt-row:hover td { background: var(--surface-2); }
+.rpt-ta { min-height: 88px; resize: vertical; line-height: 1.7; }
+.rpt-sec { margin-top: 18px; }
+.rpt-sec h4 { font-family: var(--font-display); font-size: 14.5px; margin-bottom: 6px; }
+.rpt-sec-body { font-size: 13.5px; line-height: 1.8; color: var(--text-2); background: var(--surface-2); border-radius: var(--radius-sm); padding: 10px 14px; }
+.rpt-audit { margin-top: 20px; border-top: 1px dashed var(--border); padding-top: 14px; }
+.rpt-audit-item { font-size: 12.5px; color: var(--text-2); padding: 6px 0; border-bottom: 1px solid var(--border); }
+.rpt-audit-item details summary { cursor: pointer; color: var(--text-3); font-size: 12px; }
+.rpt-pre { font-family: var(--font-mono); font-size: 11.5px; background: var(--surface-2); padding: 8px 10px; border-radius: var(--radius-sm); overflow-x: auto; white-space: pre-wrap; }
+.rpt-signbox { margin-top: 18px; border: 1px solid var(--amber); background: var(--amber-soft); border-radius: var(--radius-sm); padding: 14px 16px; }
+
+/* 报告打印视图：屏幕隐藏，body.rpt-printing 打印时只显示 A4 报告文档 */
+.rpt-doc { display: none; }
+@media print {
+  body.rpt-printing .sidebar, body.rpt-printing .topbar,
+  body.rpt-printing .rpt-ui, body.rpt-printing .overlay { display: none !important; }
+  body.rpt-printing .view { padding: 0; max-width: none; }
+  body.rpt-printing .rpt-doc { display: block; }
+  .rpt-doc { font-family: var(--font-body); color: #000; }
+  .rpt-doc-head { text-align: center; border-bottom: 2px solid #000; padding-bottom: 10px; margin-bottom: 16px; }
+  .rpt-doc-org { font-size: 15px; font-weight: 700; }
+  .rpt-doc-head h2 { font-family: var(--font-display); font-size: 22px; margin: 6px 0; letter-spacing: 6px; }
+  .rpt-doc-no { font-size: 12px; }
+  .rpt-doc h3 { font-size: 16px; text-align: center; margin: 12px 0 6px; }
+  .rpt-doc-meta { font-size: 12px; color: #333; text-align: center; margin-bottom: 14px; }
+  .rpt-doc-void { border: 2px solid #b3384d; color: #b3384d; padding: 8px 12px; font-weight: 700; margin-bottom: 12px; }
+  .rpt-doc h4 { font-size: 13.5px; margin: 14px 0 4px; border-left: 3px solid #000; padding-left: 8px; }
+  .rpt-doc-sec { font-size: 12.5px; line-height: 1.8; }
+  .rpt-doc-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
+  .rpt-doc-table th, .rpt-doc-table td { border: 1px solid #444; padding: 5px 8px; text-align: left; }
+  .rpt-doc-sign { display: flex; justify-content: space-between; margin-top: 36px; font-size: 13px; }
+  .rpt-doc-foot { margin-top: 28px; border-top: 1px solid #999; padding-top: 6px; font-size: 10.5px; color: #555; text-align: center; }
+}

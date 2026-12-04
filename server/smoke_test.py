@@ -223,6 +223,68 @@ def main():
     r = call("get", "/api/admin/stats", token=root)
     check("admin stats", r.status_code == 200 and body(r).get("orgs", 0) >= 1)
 
+    # ── Study reports (GLP) ──────────────────────────────────────────
+    r = call("post", f"/api/orgs/{org_id}/reports", token=alice,
+             json={"title": "化合物X 28天毒性试验报告", "study_type": "体内试验",
+                   "objective": "评估亚慢性毒性", "results": "各剂量组未见明显异常", "conclusion": "在本试验条件下安全"})
+    check("create report", r.status_code == 201 and body(r).get("report", {}).get("id"), str(body(r)))
+    rpt = body(r).get("report", {})
+    rpt_id = rpt.get("id")
+    check("report_no format", str(rpt.get("reportNo", "")).startswith(f"RPT-{org_code}-")
+          and str(rpt.get("reportNo", "")).endswith("-0001"), str(rpt.get("reportNo")))
+    check("new report draft v1", rpt.get("status") == "draft" and rpt.get("version") == 1)
+
+    # bob (member) can list + edit draft, cannot sign
+    r = call("get", f"/api/orgs/{org_id}/reports", token=bob)
+    check("member lists reports", r.status_code == 200 and len(body(r).get("items", [])) == 1)
+    check("member canWrite not canSign", body(r).get("canWrite") is True and body(r).get("canSign") is False)
+    r = call("patch", f"/api/orgs/{org_id}/reports/{rpt_id}", token=bob, json={"results": "各剂量组未见明显异常（复核）"})
+    check("member edits draft version=2", body(r).get("report", {}).get("version") == 2, str(body(r)))
+    r = call("post", f"/api/orgs/{org_id}/reports/{rpt_id}/finalize", token=bob, json={"password": "bobpass123"})
+    check("member cannot finalize", r.status_code == 403)
+
+    # finalize gates: wrong password / empty results
+    r = call("post", f"/api/orgs/{org_id}/reports/{rpt_id}/finalize", token=alice, json={"password": "wrongpass"})
+    check("finalize wrong password rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/reports", token=alice, json={"title": "空结果报告"})
+    empty_id = body(r).get("report", {}).get("id")
+    r = call("post", f"/api/orgs/{org_id}/reports/{empty_id}/finalize", token=alice, json={"password": "alicepass1"})
+    check("finalize empty results rejected", r.status_code == 400)
+
+    # alice (org_admin) finalizes with correct password -> e-signature recorded
+    r = call("post", f"/api/orgs/{org_id}/reports/{rpt_id}/finalize", token=alice, json={"password": "alicepass1"})
+    check("finalize ok", r.status_code == 200 and body(r).get("report", {}).get("status") == "finalized", str(body(r)))
+    sigs = body(r).get("signatures", [])
+    check("e-signature recorded", any(s["meaning"] == "报告定稿" and s["username"] == "alice" for s in sigs), str(sigs))
+
+    # finalized report locked
+    r = call("patch", f"/api/orgs/{org_id}/reports/{rpt_id}", token=alice, json={"title": "试图修改"})
+    check("finalized report locked", r.status_code == 409)
+
+    # QA read-only on reports
+    r = call("patch", f"/api/orgs/{org_id}/members/{bob_id}", token=alice, json={"role": "qa"})
+    check("promote bob to qa (reports)", r.status_code == 200)
+    r = call("post", f"/api/orgs/{org_id}/reports", token=bob, json={"title": "QA 不应能建"})
+    check("qa cannot create report", r.status_code == 403)
+    r = call("get", f"/api/orgs/{org_id}/reports", token=bob)
+    check("qa can read reports", r.status_code == 200 and body(r).get("canWrite") is False)
+
+    # audit trail: qa can read report audit; member cannot
+    r = call("get", f"/api/orgs/{org_id}/reports/{rpt_id}/audit", token=bob)
+    actions = [e["action"] for e in body(r).get("entries", [])]
+    check("report audit complete", all(a in actions for a in ("report.create", "report.update", "report.finalize")), str(actions))
+    r = call("patch", f"/api/orgs/{org_id}/members/{bob_id}", token=alice, json={"role": "member"})
+    r = call("get", f"/api/orgs/{org_id}/reports/{rpt_id}/audit", token=bob)
+    check("member cannot read report audit", r.status_code == 403)
+
+    # void: reason required, e-signed, irreversible
+    r = call("post", f"/api/orgs/{org_id}/reports/{rpt_id}/void", token=alice, json={"password": "alicepass1"})
+    check("void without reason rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/reports/{rpt_id}/void", token=alice, json={"reason": "数据有误", "password": "alicepass1"})
+    check("void ok", r.status_code == 200 and body(r).get("report", {}).get("status") == "voided", str(body(r)))
+    r = call("post", f"/api/orgs/{org_id}/reports/{rpt_id}/void", token=alice, json={"reason": "重复作废", "password": "alicepass1"})
+    check("double void rejected", r.status_code == 409)
+
     # org delete requires e-sign
     r = call("delete", f"/api/orgs/{org_id}", token=alice, json={"reason": "测试"})
     check("org delete without e-sign rejected", r.status_code == 400)

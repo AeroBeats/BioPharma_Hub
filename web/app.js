@@ -8,6 +8,7 @@ import {
 import { renderLogin, renderRegister, renderAccount } from "./auth-views.js";
 import { renderOrg } from "./org-views.js";
 import { renderAdmin } from "./admin-views.js";
+import { renderReports } from "./lab-report.js";
 
 // ── Backend config ─────────────────────────────────
 // Absolute URL of the deployed AI backend (Cloudflare Worker, see worker/worker.js).
@@ -57,6 +58,7 @@ const ROUTES = {
   register: { title: "注册", render: renderRegister, public: true },
   account: { title: "账号", render: renderAccount, auth: true },
   org: { title: "组织", render: renderOrg, auth: true },
+  reports: { title: "实验报告", render: renderReports, auth: true },
   admin: { title: "管理后台", render: renderAdmin, auth: true, super: true },
 };
 

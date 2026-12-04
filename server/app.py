@@ -46,10 +46,12 @@ def create_app() -> Flask:
     from routes.orgs import bp as orgs_bp
     from routes.admin import bp as admin_bp
     from routes.inventory import bp as inventory_bp
+    from routes.reports import bp as reports_bp
     app.register_blueprint(auth_bp)
     app.register_blueprint(orgs_bp)
     app.register_blueprint(admin_bp)
     app.register_blueprint(inventory_bp)
+    app.register_blueprint(reports_bp)
 
     @app.get("/health")
     def health():
