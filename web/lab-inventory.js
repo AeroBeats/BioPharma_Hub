@@ -2,6 +2,7 @@
 // 双模式：未登录或无当前组织 → localStorage（本浏览器）；登录且有组织 → 按组织共享的服务器台账。
 // QA 角色为只读（GLP 职责分离）。支持 CSV 导入导出、批量粘贴、批量管理与一次性本地迁移。
 import { isLoggedIn, currentOrg, api } from "./auth.js";
+import { confirmDialog } from "./ui.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -418,7 +419,11 @@ function _paint(container) {
 
 // ── 一次性迁移：本浏览器 localStorage → 组织服务器台账 ─────────────
 async function _migrateLocal(container, mig) {
-  const ok = confirm(`将本浏览器的 ${mig.count} 条库存复制到组织台账？\n（本地数据保留，不会删除）`);
+  const ok = await confirmDialog({
+    title: "迁移本地库存",
+    message: `将本浏览器的 ${mig.count} 条库存复制到组织台账？（本地数据保留，不会删除）`,
+    confirmLabel: "开始迁移",
+  });
   if (!ok) return;
   const rows = mig.localItems.map((i) => {
     const o = {};
@@ -442,7 +447,7 @@ async function _migrateLocal(container, mig) {
 async function deleteOne(id, container) {
   const item = invState.items.find((i) => i.id === id);
   if (!item) return;
-  if (!confirm(`删除「${item.name}」？`)) return;
+  if (!await confirmDialog({ title: "删除条目", message: `删除「${item.name}」？`, confirmLabel: "删除", danger: true })) return;
   if (orgMode()) {
     const res = await api(_invPath(`/${id}`), { method: "DELETE", body: { reason: "用户删除" } });
     if (!res.ok) { invState.message = res.error === "network" ? (res.message || "无法连接服务器") : (res.error || "删除失败"); _paint(container); return; }
@@ -576,7 +581,7 @@ function renderBulkBar(container) {
     exportItems(selectedItems(), `lab-inventory-selected-${new Date().toISOString().slice(0, 10)}.csv`);
   });
   $("#inv-bulk-del").addEventListener("click", async () => {
-    if (!confirm(`删除所选 ${n} 条？`)) return;
+    if (!await confirmDialog({ title: "批量删除", message: `删除所选 ${n} 条？`, confirmLabel: "删除", danger: true })) return;
     if (orgMode()) {
       const res = await api(_invPath("/bulk-delete"), { method: "POST", body: { ids: selectedIds().map(Number), reason: "批量删除" } });
       if (!res.ok) { invState.message = res.error === "network" ? (res.message || "无法连接服务器") : (res.error || "批量删除失败"); _paint(container); return; }

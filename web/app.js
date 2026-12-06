@@ -9,6 +9,7 @@ import { renderLogin, renderRegister, renderAccount } from "./auth-views.js";
 import { renderOrg } from "./org-views.js";
 import { renderAdmin } from "./admin-views.js";
 import { renderReports } from "./lab-report.js";
+import { toast } from "./ui.js";
 
 // ── Backend config ─────────────────────────────────
 // Absolute URL of the deployed AI backend (Cloudflare Worker, see worker/worker.js).
@@ -572,7 +573,7 @@ function renderDoc(tpl) {
       const btn = $("#btn-copy");
       btn.textContent = "已复制 ✓";
       setTimeout(() => { btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg> 复制文本`; }, 2000);
-    } catch { alert("复制失败，请手动选择文本复制。"); }
+    } catch { toast("复制失败，请手动选择文本复制。", "error"); }
   });
 }
 
@@ -1016,7 +1017,7 @@ function previewMd() {
 
 function exportMdPdf() {
   const md = $("#md-input").value;
-  if (!md.trim()) { alert("请先输入 Markdown 内容"); return; }
+  if (!md.trim()) { toast("请先输入 Markdown 内容", "error"); return; }
   previewMd();
   // Open print dialog with rendered content
   const win = window.open("", "_blank");

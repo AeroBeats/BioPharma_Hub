@@ -4,7 +4,7 @@
 // QA 角色只读（GLP 职责分离）；定稿/作废仅 SD 与组织管理员可操作。
 // 打印视图为 A4 报告版式，浏览器打印即可导出 PDF。
 import { isLoggedIn, currentOrg, api, apiBase, getToken } from "./auth.js";
-import { toast } from "./ui.js";
+import { toast, promptPassword, promptInput } from "./ui.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -266,7 +266,6 @@ function drawDetail(root) {
         ${sigs ? `<div class="rpt-audit"><div class="form-section-title">电子签名</div>
           <table class="rpt-table"><thead><tr><th>签署人</th><th>含义</th><th>时间</th></tr></thead><tbody>${sigs}</tbody></table></div>` : ""}
         ${auditHtml}
-        <div id="rpt-signbox"></div>
       </div>
     </div>
     ${printDoc(r, org)}`;
@@ -283,8 +282,8 @@ function drawDetail(root) {
     window.addEventListener("afterprint", done);
     window.print();
   });
-  $("#rpt-finalize", root)?.addEventListener("click", () => signBox(root, "finalize"));
-  $("#rpt-void", root)?.addEventListener("click", () => signBox(root, "void"));
+  $("#rpt-finalize", root)?.addEventListener("click", () => signFlow(root, "finalize"));
+  $("#rpt-void", root)?.addEventListener("click", () => signFlow(root, "void"));
 
   // 原始数据附件交互
   $("#rpt-att-add", root)?.addEventListener("click", async () => {
@@ -300,10 +299,15 @@ function drawDetail(root) {
     inp.click();
   }));
   $$("[data-del]", root).forEach((b) => b.addEventListener("click", async () => {
-    const reason = window.prompt("移除原因（必填，将记入审计；文件按 GLP 保留在服务器）");
+    const reason = await promptInput({
+      title: "移除附件",
+      message: "文件按 GLP 要求保留在服务器，此操作仅从列表移除并记入审计。",
+      label: "移除原因（必填）",
+      confirmLabel: "确认移除",
+    });
     if (reason === null) return;
-    if (!reason.trim()) { state.message = { type: "error", text: "移除附件必须填写原因" }; draw(root); return; }
-    const data = await api(`${orgPrefix()}/${state.current.id}/attachments/${b.dataset.del}`, { method: "DELETE", body: { reason } });
+    if (!reason.trim()) { toast("移除附件必须填写原因", "error"); return; }
+    const data = await api(`${orgPrefix()}/${state.current.id}/attachments/${b.dataset.del}`, { method: "DELETE", body: { reason: reason.trim() } });
     if (data.ok) {
       state.message = { type: "ok", text: "附件已移除并记入审计" };
       await openDetail(state.current.id);
@@ -392,40 +396,40 @@ async function downloadAtt(id, root) {
   }
 }
 
-// 定稿/作废的密码重认证小面板（Part 11：签署需重新认证）
-function signBox(root, mode) {
-  const box = $("#rpt-signbox", root);
+// 定稿/作废：居中弹窗输入（作废先填原因），密码重认证（Part 11：签署需重新认证）
+async function signFlow(root, mode) {
   const isVoid = mode === "void";
-  box.innerHTML = `
-    <div class="rpt-signbox">
-      <div class="form-section-title">${isVoid ? "作废报告" : "定稿签署"}（电子签名，需重新输入密码确认）</div>
-      ${isVoid ? `<label class="field"><span class="hint">作废原因（必填，将永久记入审计）</span>
-        <textarea class="input" id="rpt-void-reason" rows="2"></textarea></label>` : ""}
-      <label class="field"><span class="hint">当前账号密码</span>
-        <input class="input" type="password" id="rpt-sign-pw" autocomplete="current-password"></label>
-      <div class="inv-form-actions">
-        <button class="btn btn-sm btn-ghost" id="rpt-sign-cancel">取消</button>
-        <button class="btn ${isVoid ? "btn-danger" : "btn-primary"} btn-sm" id="rpt-sign-ok">${isVoid ? "确认作废" : "确认签署（定稿后不可修改）"}</button>
-      </div>
-    </div>`;
-  $("#rpt-sign-cancel", box).addEventListener("click", () => { box.innerHTML = ""; });
-  $("#rpt-sign-ok", box).addEventListener("click", async () => {
-    const password = $("#rpt-sign-pw", box).value;
-    const body = { password };
-    if (isVoid) {
-      body.reason = $("#rpt-void-reason", box).value.trim();
-      if (!body.reason) { state.message = { type: "error", text: "作废必须填写原因" }; draw(root); return; }
-    }
-    const base = orgPrefix();
-    const data = await api(`${base}/${state.current.id}/${isVoid ? "void" : "finalize"}`, { method: "POST", body });
-    if (data.ok) {
-      state.message = { type: "ok", text: isVoid ? "报告已作废，已记入审计" : "报告已定稿并签署" };
-      await openDetail(state.current.id);
-    } else {
-      state.message = { type: "error", text: mapErr(data.error) };
-    }
-    draw(root);
+  const r = state.current;
+  let reason = "";
+  if (isVoid) {
+    const input = await promptInput({
+      title: "作废报告",
+      message: "作废后报告不可恢复，原因将永久记入审计。",
+      label: "作废原因（必填）",
+      confirmLabel: "下一步",
+    });
+    if (input === null) return;
+    reason = input.trim();
+    if (!reason) { toast("作废必须填写原因", "error"); return; }
+  }
+  const password = await promptPassword({
+    title: isVoid ? "作废确认" : "定稿签署",
+    message: isVoid
+      ? `确认作废「${r.reportNo}」？此操作将以电子签名记录。`
+      : `定稿后「${r.reportNo}」将被锁定，不可再修改。此操作将以电子签名记录。`,
+    confirmLabel: isVoid ? "确认作废" : "确认签署（定稿后不可修改）",
   });
+  if (password === null) return;
+  const body = { password };
+  if (isVoid) body.reason = reason;
+  const data = await api(`${orgPrefix()}/${r.id}/${isVoid ? "void" : "finalize"}`, { method: "POST", body });
+  if (data.ok) {
+    state.message = { type: "ok", text: isVoid ? "报告已作废，已记入审计" : "报告已定稿并签署" };
+    await openDetail(r.id);
+  } else {
+    state.message = { type: "error", text: mapErr(data.error) };
+  }
+  draw(root);
 }
 
 function mapErr(e) {
