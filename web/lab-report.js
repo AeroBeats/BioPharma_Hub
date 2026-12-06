@@ -4,6 +4,7 @@
 // QA 角色只读（GLP 职责分离）；定稿/作废仅 SD 与组织管理员可操作。
 // 打印视图为 A4 报告版式，浏览器打印即可导出 PDF。
 import { isLoggedIn, currentOrg, api, apiBase, getToken } from "./auth.js";
+import { toast } from "./ui.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -112,16 +113,18 @@ export async function renderReports(root) {
 }
 
 function draw(root) {
+  flushMessage();
   if (state.view === "list") drawList(root);
   else if (state.view === "edit") drawEdit(root);
   else drawDetail(root);
 }
 
-function messageBar() {
-  if (!state.message) return "";
+// 消息统一走右下角 toast 弹窗（页面长时顶部消息条看不到）
+function flushMessage() {
+  if (!state.message) return;
   const m = state.message;
   state.message = null;
-  return `<div class="rpt-msg ${m.type === "error" ? "rpt-msg-err" : "rpt-msg-ok"}">${esc(m.text)}</div>`;
+  toast(m.text, m.type === "error" ? "error" : "ok", m.type === "error" ? 4200 : 2600);
 }
 
 function statusChip(s) {
@@ -141,7 +144,6 @@ function drawList(root) {
       <td>${fmtTime(r.updatedAt)}</td>
     </tr>`).join("");
   root.innerHTML = `
-    ${messageBar()}
     <div class="card rpt-panel">
       <div class="inv-head">
         <div>
@@ -176,7 +178,6 @@ function drawEdit(root) {
       <textarea class="input rpt-ta" data-f="${f}" rows="4" ${isNew && f === "objective" ? "autofocus" : ""}>${esc(d[f] ?? "")}</textarea>
     </label>`).join("");
   root.innerHTML = `
-    ${messageBar()}
     <div class="card rpt-panel">
       <div class="card-title">${isNew ? "新建报告" : `编辑草稿 · ${esc(d.reportNo || "")}`}</div>
       <div class="panel-desc">${isNew ? "保存后生成报告编号，处于草稿状态，可随时修改。" : "草稿保存后版本号 +1，并写入审计记录。"}</div>
@@ -239,7 +240,6 @@ function drawDetail(root) {
     </div>` : "";
 
   root.innerHTML = `
-    ${messageBar()}
     <div class="rpt-ui">
       <div class="card rpt-panel">
         <div class="inv-head">
