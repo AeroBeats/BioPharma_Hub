@@ -17,6 +17,7 @@ log = logging.getLogger("biopharma_hub")
 def create_app() -> Flask:
     app = Flask(__name__)
     app.config["JSON_AS_ASCII"] = False
+    app.config["MAX_CONTENT_LENGTH"] = (Config.RAW_DATA_MAX_MB + 1) * 1024 * 1024
     app.json.ensure_ascii = False
 
     CORS(
@@ -75,6 +76,10 @@ def create_app() -> Flask:
     @app.errorhandler(405)
     def _405(e):
         return jsonify(ok=False, error="method_not_allowed"), 405
+
+    @app.errorhandler(413)
+    def _413(e):
+        return jsonify(ok=False, error=f"文件超过 {Config.RAW_DATA_MAX_MB}MB 上限"), 413
 
     @app.errorhandler(IntegrityError)
     def _integrity(e):

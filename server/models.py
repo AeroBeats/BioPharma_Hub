@@ -41,6 +41,12 @@ REPORT_FINALIZED = "finalized"
 REPORT_VOIDED = "voided"
 REPORT_STATUSES = (REPORT_DRAFT, REPORT_FINALIZED, REPORT_VOIDED)
 
+# Raw-data attachment whitelist (document / data / image formats seen in labs).
+ATTACHMENT_ALLOWED_EXTS = (
+    "pdf", "csv", "txt", "md", "doc", "docx", "xls", "xlsx", "ppt", "pptx",
+    "png", "jpg", "jpeg", "gif", "bmp", "tif", "tiff", "zip",
+)
+
 
 class Base(DeclarativeBase):
     pass
@@ -343,3 +349,40 @@ class StudyReport(Base, TimestampMixin, SoftDeleteMixin):
             for f, _label in self.SECTION_LABELS:
                 d[f] = getattr(self, f)
         return d
+
+
+class ReportAttachment(Base, TimestampMixin, SoftDeleteMixin):
+    """Append-only raw-data file linked to a study report.
+
+    Files live on disk (Config.RAW_DATA_DIR) under UUID names and are NEVER
+    overwritten: a "modification" uploads a new row and marks the old one
+    `superseded`. sha256 is the tamper-evidence fingerprint (ALCOA+). Soft-deleted
+    rows keep their file on disk per GLP retention requirements.
+    """
+    __tablename__ = "report_attachments"
+    __table_args__ = (Index("ix_attachment_report", "report_id"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), nullable=False)
+    report_id: Mapped[int] = mapped_column(ForeignKey("study_reports.id"), nullable=False)
+    stored_name: Mapped[str] = mapped_column(String(120), nullable=False)
+    original_name: Mapped[str] = mapped_column(String(255), nullable=False)
+    size_bytes: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
+    sha256: Mapped[str] = mapped_column(String(64), nullable=False)
+    replaces_id: Mapped[int | None] = mapped_column(
+        ForeignKey("report_attachments.id"), nullable=True)
+    superseded: Mapped[bool] = mapped_column(Boolean, default=False, nullable=False)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "reportId": self.report_id,
+            "originalName": self.original_name,
+            "sizeBytes": self.size_bytes,
+            "sha256": self.sha256,
+            "replacesId": self.replaces_id,
+            "superseded": bool(self.superseded),
+            "createdBy": self.created_by,
+            "createdAt": self.created_at.isoformat() if self.created_at else None,
+        }

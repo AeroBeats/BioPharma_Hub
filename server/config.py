@@ -45,3 +45,6 @@ class Config:
     IS_SQLITE = _database_url().startswith("sqlite")
     DEEPSEEK_API_KEY = os.environ.get("DEEPSEEK_API_KEY", "")
     NEWS_TTL_SECONDS = int(os.environ.get("NEWS_TTL_SECONDS", "3600"))
+    # Raw-data attachment storage (GLP: append-only files on disk, metadata in DB).
+    RAW_DATA_DIR = os.environ.get("RAW_DATA_DIR", str(BASE_DIR / "data" / "raw"))
+    RAW_DATA_MAX_MB = int(os.environ.get("RAW_DATA_MAX_MB", "50"))

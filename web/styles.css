@@ -1247,6 +1247,7 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 
 .rpt-st-draft { background: var(--amber-soft); color: var(--amber); }
 .rpt-st-finalized { background: var(--accent-soft); color: var(--accent); }
 .rpt-st-voided { background: var(--rose-soft); color: var(--rose); }
+.rpt-st-superseded { background: var(--surface-2); color: var(--text-3); font-weight: 500; }
 .rpt-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .rpt-table th, .rpt-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
 .rpt-table th { color: var(--text-3); font-weight: 600; font-size: 12px; }
@@ -1255,6 +1256,10 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 
 .rpt-ta { min-height: 88px; resize: vertical; line-height: 1.7; }
 .rpt-sec { margin-top: 18px; }
 .rpt-sec h4 { font-family: var(--font-display); font-size: 14.5px; margin-bottom: 6px; }
+.rpt-att-up { float: right; display: inline-flex; gap: 8px; align-items: center; font-weight: 400; }
+.rpt-att-input { font-size: 12px; max-width: 240px; color: var(--text-2); }
+.rpt-att-ops { white-space: nowrap; }
+.rpt-att-ops .btn { margin-right: 4px; }
 .rpt-sec-body { font-size: 13.5px; line-height: 1.8; color: var(--text-2); background: var(--surface-2); border-radius: var(--radius-sm); padding: 10px 14px; }
 .rpt-audit { margin-top: 20px; border-top: 1px dashed var(--border); padding-top: 14px; }
 .rpt-audit-item { font-size: 12.5px; color: var(--text-2); padding: 6px 0; border-bottom: 1px solid var(--border); }
@@ -1281,6 +1286,7 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 
   .rpt-doc-sec { font-size: 12.5px; line-height: 1.8; }
   .rpt-doc-table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 6px; }
   .rpt-doc-table th, .rpt-doc-table td { border: 1px solid #444; padding: 5px 8px; text-align: left; }
+  .rpt-doc-hash { font-family: var(--font-mono); font-size: 8.5px; word-break: break-all; }
   .rpt-doc-sign { display: flex; justify-content: space-between; margin-top: 36px; font-size: 13px; }
   .rpt-doc-foot { margin-top: 28px; border-top: 1px solid #999; padding-top: 6px; font-size: 10.5px; color: #555; text-align: center; }
 }

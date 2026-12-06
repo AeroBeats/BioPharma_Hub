@@ -7,6 +7,7 @@ and last-admin guards. Prints PASS/FAIL per check and exits non-zero on any fail
 """
 from __future__ import annotations
 
+import io
 import os
 import sys
 import tempfile
@@ -17,6 +18,8 @@ os.environ["DB_BACKEND"] = "sqlite"
 os.environ["SQLITE_PATH"] = os.path.join(_tmp, "smoke.db")
 os.environ["JWT_SECRET"] = "smoke-test-secret"
 os.environ["ALLOWED_ORIGINS"] = "http://localhost"
+os.environ["RAW_DATA_DIR"] = os.path.join(_tmp, "raw")
+os.environ["RAW_DATA_MAX_MB"] = "1"
 
 from app import app  # noqa: E402
 from db import init_db, SessionLocal  # noqa: E402
@@ -52,6 +55,12 @@ def call(method, path, token=None, json=None):
     headers = {"Authorization": f"Bearer {token}"} if token else {}
     fn = getattr(client, method)
     return fn(path, headers=headers, json=json)
+
+
+def call_files(method, path, token=None, data=None):
+    headers = {"Authorization": f"Bearer {token}"} if token else {}
+    fn = getattr(client, method)
+    return fn(path, headers=headers, data=data, content_type="multipart/form-data")
 
 
 def body(resp):
@@ -243,6 +252,52 @@ def main():
     r = call("post", f"/api/orgs/{org_id}/reports/{rpt_id}/finalize", token=bob, json={"password": "bobpass123"})
     check("member cannot finalize", r.status_code == 403)
 
+    # ── Raw-data attachments (append-only) ────────────────────────────
+    r = call_files("post", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments", alice,
+                   {"file": (io.BytesIO(b"well,conc,area\n1,10,2048\n"), "hplc-raw.csv")})
+    check("upload attachment", r.status_code == 201 and len(body(r).get("attachment", {}).get("sha256", "")) == 64, str(body(r)))
+    att_id = body(r).get("attachment", {}).get("id")
+    r = call("get", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments", token=bob)
+    check("member lists attachments", r.status_code == 200 and len(body(r).get("attachments", [])) == 1)
+    r = call("get", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments/{att_id}/download", token=bob)
+    check("download returns original bytes", r.status_code == 200 and r.data.startswith(b"well,conc,area"))
+    r = call("get", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments/{att_id}/download")
+    check("download without token 401", r.status_code == 401)
+    r = call_files("post", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments", alice,
+                   {"file": (io.BytesIO(b"MZ\x00\x01"), "payload.exe")})
+    check("bad extension rejected", r.status_code == 400, str(body(r)))
+    r = call_files("post", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments", alice,
+                   {"file": (io.BytesIO(b"x" * (1024 * 1024 + 100)), "big.csv")})
+    check("oversize rejected (test limit 1MB)", r.status_code == 400, str(body(r)))
+
+    # supersede = upload new version, old marked (append-only, never overwritten)
+    r = call_files("post", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments", bob,
+                   {"file": (io.BytesIO(b"well,conc,area\n1,10,2048\n2,20,4096\n"), "hplc-raw-v2.csv"),
+                    "replaces": str(att_id)})
+    check("supersede upload", r.status_code == 201 and body(r).get("attachment", {}).get("replacesId") == att_id, str(body(r)))
+    att2 = body(r).get("attachment", {})
+    att2_id, att2_sha = att2.get("id"), att2.get("sha256")
+    r = call("get", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments", token=alice)
+    atts = body(r).get("attachments", [])
+    old_att = next((a for a in atts if a["id"] == att_id), {})
+    check("old attachment marked superseded", old_att.get("superseded") is True and len(atts) == 2, str(atts))
+    r = call_files("post", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments", alice,
+                   {"file": (io.BytesIO(b"x"), "x.csv"), "replaces": str(att_id)})
+    check("cannot supersede an already superseded", r.status_code == 400)
+
+    # remove = soft delete, reason required (file kept on disk per retention)
+    r = call_files("post", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments", alice,
+                   {"file": (io.BytesIO(b"temp notes"), "temp-notes.txt")})
+    att3_id = body(r).get("attachment", {}).get("id")
+    r = call("delete", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments/{att3_id}", token=alice, json={})
+    check("delete attachment without reason rejected", r.status_code == 400)
+    r = call("delete", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments/{att3_id}", token=alice, json={"reason": "误传"})
+    check("delete attachment ok", r.status_code == 200)
+    r = call("get", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments", token=alice)
+    check("deleted attachment hidden", all(a["id"] != att3_id for a in body(r).get("attachments", [])))
+    r = call("get", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments/{att3_id}/download", token=alice)
+    check("deleted attachment not downloadable", r.status_code == 404)
+
     # finalize gates: wrong password / empty results
     r = call("post", f"/api/orgs/{org_id}/reports/{rpt_id}/finalize", token=alice, json={"password": "wrongpass"})
     check("finalize wrong password rejected", r.status_code == 400)
@@ -256,10 +311,15 @@ def main():
     check("finalize ok", r.status_code == 200 and body(r).get("report", {}).get("status") == "finalized", str(body(r)))
     sigs = body(r).get("signatures", [])
     check("e-signature recorded", any(s["meaning"] == "报告定稿" and s["username"] == "alice" for s in sigs), str(sigs))
+    check("finalize locks attachment manifest",
+          att2_sha in [a.get("sha256") for a in body(r).get("attachments", [])], str(body(r).get("attachments")))
 
     # finalized report locked
     r = call("patch", f"/api/orgs/{org_id}/reports/{rpt_id}", token=alice, json={"title": "试图修改"})
     check("finalized report locked", r.status_code == 409)
+    r = call_files("post", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments", alice,
+                   {"file": (io.BytesIO(b"late"), "late.csv")})
+    check("finalized report attachments locked", r.status_code == 409)
 
     # QA read-only on reports
     r = call("patch", f"/api/orgs/{org_id}/members/{bob_id}", token=alice, json={"role": "qa"})
@@ -268,11 +328,23 @@ def main():
     check("qa cannot create report", r.status_code == 403)
     r = call("get", f"/api/orgs/{org_id}/reports", token=bob)
     check("qa can read reports", r.status_code == 200 and body(r).get("canWrite") is False)
+    r = call("get", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments", token=bob)
+    check("qa lists attachments read-only", r.status_code == 200 and body(r).get("canWrite") is False)
+    r = call_files("post", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments", bob,
+                   {"file": (io.BytesIO(b"x"), "qa.csv")})
+    check("qa cannot upload attachment", r.status_code == 403)
+    r = call("get", f"/api/orgs/{org_id}/reports/{rpt_id}/attachments/{att2_id}/download", token=bob)
+    check("qa can download attachment", r.status_code == 200)
 
     # audit trail: qa can read report audit; member cannot
     r = call("get", f"/api/orgs/{org_id}/reports/{rpt_id}/audit", token=bob)
-    actions = [e["action"] for e in body(r).get("entries", [])]
-    check("report audit complete", all(a in actions for a in ("report.create", "report.update", "report.finalize")), str(actions))
+    entries = body(r).get("entries", [])
+    actions = [e["action"] for e in entries]
+    check("report audit complete",
+          all(a in actions for a in ("report.create", "report.update", "report.finalize",
+                                     "attachment.upload", "attachment.delete")), str(actions))
+    fin = next((e for e in entries if e["action"] == "report.finalize"), {})
+    check("finalize audit snapshot contains attachment sha", att2_sha in fin.get("after", ""))
     r = call("patch", f"/api/orgs/{org_id}/members/{bob_id}", token=alice, json={"role": "member"})
     r = call("get", f"/api/orgs/{org_id}/reports/{rpt_id}/audit", token=bob)
     check("member cannot read report audit", r.status_code == 403)
