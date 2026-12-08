@@ -9,6 +9,7 @@ import { renderLogin, renderRegister, renderAccount } from "./auth-views.js";
 import { renderOrg } from "./org-views.js";
 import { renderAdmin } from "./admin-views.js";
 import { renderReports } from "./lab-report.js";
+import { renderProtocols } from "./lab-protocol.js";
 import { toast } from "./ui.js";
 
 // ── Backend config ─────────────────────────────────
@@ -60,15 +61,12 @@ const ROUTES = {
   account: { title: "账号", render: renderAccount, auth: true },
   org: { title: "组织", render: renderOrg, auth: true },
   reports: { title: "实验报告", render: renderReports, auth: true },
+  protocols: { title: "实验方案", render: renderProtocols, auth: true },
   admin: { title: "管理后台", render: renderAdmin, auth: true, super: true },
 };
 
 function navigate() {
   let hash = location.hash.replace("#/", "") || "news";
-  if (hash === "protocols") {
-    hash = "lab"; // old bookmark alias
-    history.replaceState(null, "", "#/lab");
-  }
   let route = ROUTES[hash] ? hash : "news";
 
   // 路由门禁

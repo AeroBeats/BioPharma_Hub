@@ -23,7 +23,8 @@ from sqlalchemy import func, select
 from audit import write_audit, verify_and_sign
 from config import Config
 from models import (
-    AuditLog, Organization, ReportAttachment, Signature, StudyReport, User, utcnow,
+    AuditLog, Organization, ReportAttachment, Signature, StudyProtocol, StudyReport,
+    User, utcnow,
     ATTACHMENT_ALLOWED_EXTS,
     REPORT_DRAFT, REPORT_FINALIZED, REPORT_VOIDED, REPORT_SIGN_ROLES,
     ROLE_ORG_ADMIN, ROLE_QA, ROLE_SD,
@@ -214,6 +215,9 @@ def get_report(org_id: int, report_id: int):
     if report.finalized_by:
         u = db.get(User, report.finalized_by)
         d["finalizedByName"] = (u.display_name or u.username) if u else ""
+    if report.protocol_id:
+        p = db.get(StudyProtocol, report.protocol_id)
+        d["protocolNo"] = p.protocol_no if p else ""
     return jsonify(
         ok=True, report=d, signatures=_signatures(db, report_id),
         attachments=_attachment_dicts(db, _attachment_rows(db, report_id)),

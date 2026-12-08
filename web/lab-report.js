@@ -247,6 +247,7 @@ function drawDetail(root) {
             <div class="card-title">${esc(r.title)}</div>
             <div class="panel-desc">
               <span class="input-mono">${esc(r.reportNo)}</span> · ${esc(r.studyType || "—")} · ${statusChip(r.status)} · v${r.version}
+              ${r.protocolNo ? ` · 基于方案 <span class="input-mono">${esc(r.protocolNo)}</span>` : ""}
               · 创建：${esc(r.createdByName || "—")}（${fmtTime(r.createdAt)}）
               ${r.status !== "draft" ? ` · ${r.status === "finalized" ? "定稿" : "作废"}：${esc(r.finalizedByName || "—")}（${fmtTime(r.finalizedAt)}）` : ""}
             </div>
@@ -474,6 +475,7 @@ function printDoc(r, org) {
     </div>
     <h3>${esc(r.title)}</h3>
     <div class="rpt-doc-meta">试验类型：${esc(r.studyType || "—")} · 编制人：${esc(r.createdByName || "—")} · 创建时间：${fmtTime(r.createdAt)}
+      ${r.protocolNo ? ` · 依据方案：${esc(r.protocolNo)}` : ""}
       ${r.finalizedAt ? ` · 定稿人：${esc(r.finalizedByName || "—")} · 定稿时间：${fmtTime(r.finalizedAt)}` : ""}</div>
     ${r.status === "voided" ? `<div class="rpt-doc-void">本报告已作废。原因：${esc(r.voidReason)}</div>` : ""}
     ${SECTIONS.map(([f, label]) => `<h4>${label}</h4><div class="rpt-doc-sec">${r[f] ? esc(r[f]).replace(/\n/g, "<br>") : "（空）"}</div>`).join("")}

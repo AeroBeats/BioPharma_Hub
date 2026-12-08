@@ -357,6 +357,87 @@ def main():
     r = call("post", f"/api/orgs/{org_id}/reports/{rpt_id}/void", token=alice, json={"reason": "重复作废", "password": "alicepass1"})
     check("double void rejected", r.status_code == 409)
 
+    # ── Study protocols & supervisor review (GLP) ─────────────────────
+    r = call("post", f"/api/orgs/{org_id}/protocols", token=alice,
+             json={"title": "化合物BPH-2026 28天经口毒性试验方案", "study_type": "体内试验",
+                   "objective": "评估亚慢性毒性，确定NOAEL", "test_system": "SD大鼠40只，雌雄各半",
+                   "materials": "受试物BPH-2026，纯度98.5%", "methods": "4个剂量组灌胃给药28天，每周称体重",
+                   "schedule": "2026-12适应期，2027-01给药", "statistics": "方差分析，P<0.05"})
+    check("create protocol", r.status_code == 201 and body(r).get("protocol", {}).get("id"), str(body(r)))
+    prot = body(r).get("protocol", {})
+    prot_id = prot.get("id")
+    check("protocol_no format", str(prot.get("protocolNo", "")).startswith(f"PRO-{org_code}-")
+          and str(prot.get("protocolNo", "")).endswith("-0001"), str(prot.get("protocolNo")))
+    check("new protocol draft v1", prot.get("status") == "draft" and prot.get("version") == 1)
+
+    r = call("post", f"/api/orgs/{org_id}/protocols/{prot_id}/submit", token=bob)
+    check("non-author cannot submit", r.status_code == 403)
+    r = call("post", f"/api/orgs/{org_id}/protocols/{prot_id}/submit", token=alice)
+    check("submit protocol", r.status_code == 200 and body(r).get("protocol", {}).get("status") == "submitted", str(body(r)))
+    r = call("patch", f"/api/orgs/{org_id}/protocols/{prot_id}", token=alice, json={"title": "改了再交"})
+    check("submitted protocol locked", r.status_code == 409)
+    r = call("post", f"/api/orgs/{org_id}/protocols/{prot_id}/review", token=alice, json={"decision": "approve", "password": "alicepass1"})
+    check("author cannot review own protocol", r.status_code == 403)
+    r = call("post", f"/api/orgs/{org_id}/protocols/{prot_id}/review", token=bob, json={"decision": "approve", "password": "bobpass123"})
+    check("member cannot review", r.status_code == 403)
+
+    # bob becomes SD -> supervisor review
+    r = call("patch", f"/api/orgs/{org_id}/members/{bob_id}", token=alice, json={"role": "sd"})
+    check("promote bob to sd", r.status_code == 200)
+    r = call("post", f"/api/orgs/{org_id}/protocols/{prot_id}/review", token=bob, json={"decision": "reject"})
+    check("reject without comment rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/protocols/{prot_id}/review", token=bob, json={"decision": "reject", "comment": "剂量设置依据不足，请补充"})
+    check("reject ok", r.status_code == 200 and body(r).get("protocol", {}).get("status") == "rejected"
+          and "剂量" in body(r).get("protocol", {}).get("reviewComment", ""), str(body(r)))
+
+    # author edits the rejected protocol and resubmits
+    r = call("patch", f"/api/orgs/{org_id}/protocols/{prot_id}", token=alice,
+             json={"methods": "4个剂量组(0/50/150/500 mg/kg)灌胃给药28天"})
+    check("edit rejected protocol", r.status_code == 200 and body(r).get("protocol", {}).get("version", 0) >= 3, str(body(r)))
+    r = call("post", f"/api/orgs/{org_id}/protocols/{prot_id}/submit", token=alice)
+    check("resubmit ok", r.status_code == 200 and body(r).get("protocol", {}).get("status") == "submitted")
+
+    # approve gate: wrong password, then correct password -> e-signature
+    r = call("post", f"/api/orgs/{org_id}/protocols/{prot_id}/review", token=bob, json={"decision": "approve", "password": "wrongpass"})
+    check("approve wrong password rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/protocols/{prot_id}/review", token=bob, json={"decision": "approve", "comment": "同意开展", "password": "bobpass123"})
+    check("approve ok", r.status_code == 200 and body(r).get("protocol", {}).get("status") == "approved", str(body(r)))
+    check("approval e-signature recorded", any(s["meaning"] == "方案批准" and s["username"] == "bob" for s in body(r).get("signatures", [])), str(body(r).get("signatures")))
+    r = call("patch", f"/api/orgs/{org_id}/protocols/{prot_id}", token=alice, json={"title": "试图修改"})
+    check("approved protocol locked", r.status_code == 409)
+
+    # one-click report from the approved protocol: shared sections copied verbatim
+    r = call("post", f"/api/orgs/{org_id}/protocols/{prot_id}/to-report", token=alice, json={})
+    check("to-report creates draft", r.status_code == 201 and body(r).get("report", {}).get("protocolId") == prot_id, str(body(r)))
+    nr = body(r).get("report", {})
+    check("to-report copies method sections", nr.get("objective", "").startswith("评估亚慢性毒性")
+          and "500 mg/kg" in nr.get("methods", "")
+          and nr.get("title") == "化合物BPH-2026 28天经口毒性试验方案", str(nr.get("methods")))
+    r = call("get", f"/api/orgs/{org_id}/reports/{nr.get('id')}", token=alice)
+    check("report detail shows protocolNo", str(body(r).get("report", {}).get("protocolNo", "")).startswith(f"PRO-{org_code}-"))
+    r = call("post", f"/api/orgs/{org_id}/protocols/{prot_id}/to-report", token=bob)
+    check("sd can also generate report", r.status_code == 201)
+
+    # QA read + audit; member cannot audit
+    r = call("patch", f"/api/orgs/{org_id}/members/{bob_id}", token=alice, json={"role": "qa"})
+    check("demote bob to qa (protocols)", r.status_code == 200)
+    r = call("get", f"/api/orgs/{org_id}/protocols", token=bob)
+    check("qa can read protocols", r.status_code == 200 and body(r).get("canWrite") is False)
+    r = call("post", f"/api/orgs/{org_id}/protocols/{prot_id}/to-report", token=bob)
+    check("qa cannot generate report", r.status_code == 403)
+    r = call("get", f"/api/orgs/{org_id}/protocols/{prot_id}/audit", token=bob)
+    actions = [e["action"] for e in body(r).get("entries", [])]
+    check("protocol audit complete", all(a in actions for a in ("protocol.create", "protocol.submit", "protocol.reject", "protocol.approve")), str(actions))
+    r = call("patch", f"/api/orgs/{org_id}/members/{bob_id}", token=alice, json={"role": "member"})
+    r = call("get", f"/api/orgs/{org_id}/protocols/{prot_id}/audit", token=bob)
+    check("member cannot read protocol audit", r.status_code == 403)
+
+    # void: reason + e-sign, irreversible
+    r = call("post", f"/api/orgs/{org_id}/protocols/{prot_id}/void", token=alice, json={"reason": "试验取消"})
+    check("void without password rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/protocols/{prot_id}/void", token=alice, json={"reason": "试验取消", "password": "alicepass1"})
+    check("void protocol ok", r.status_code == 200 and body(r).get("protocol", {}).get("status") == "voided")
+
     # org delete requires e-sign
     r = call("delete", f"/api/orgs/{org_id}", token=alice, json={"reason": "测试"})
     check("org delete without e-sign rejected", r.status_code == 400)

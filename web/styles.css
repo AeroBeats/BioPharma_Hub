@@ -1248,6 +1248,9 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 
 .rpt-st-finalized { background: var(--accent-soft); color: var(--accent); }
 .rpt-st-voided { background: var(--rose-soft); color: var(--rose); }
 .rpt-st-superseded { background: var(--surface-2); color: var(--text-3); font-weight: 500; }
+.rpt-st-submitted { background: var(--violet-soft); color: var(--violet); }
+.rpt-st-approved { background: var(--accent-soft); color: var(--accent); }
+.rpt-st-rejected { background: var(--rose-soft); color: var(--rose); }
 .rpt-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .rpt-table th, .rpt-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }
 .rpt-table th { color: var(--text-3); font-weight: 600; font-size: 12px; }

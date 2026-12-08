@@ -41,6 +41,18 @@ REPORT_FINALIZED = "finalized"
 REPORT_VOIDED = "voided"
 REPORT_STATUSES = (REPORT_DRAFT, REPORT_FINALIZED, REPORT_VOIDED)
 
+# Study protocol lifecycle: draft -> submitted -> approved / rejected (editable,
+# resubmittable) -> voided. Approval requires a supervisor e-signature.
+PROTOCOL_DRAFT = "draft"
+PROTOCOL_SUBMITTED = "submitted"
+PROTOCOL_APPROVED = "approved"
+PROTOCOL_REJECTED = "rejected"
+PROTOCOL_VOIDED = "voided"
+PROTOCOL_STATUSES = (PROTOCOL_DRAFT, PROTOCOL_SUBMITTED, PROTOCOL_APPROVED,
+                     PROTOCOL_REJECTED, PROTOCOL_VOIDED)
+# Supervisor roles allowed to approve/reject protocols (never their own).
+PROTOCOL_REVIEW_ROLES = (ROLE_ORG_ADMIN, ROLE_SD)
+
 # Raw-data attachment whitelist (document / data / image formats seen in labs).
 ATTACHMENT_ALLOWED_EXTS = (
     "pdf", "csv", "txt", "md", "doc", "docx", "xls", "xlsx", "ppt", "pptx",
@@ -315,6 +327,10 @@ class StudyReport(Base, TimestampMixin, SoftDeleteMixin):
     finalized_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
     finalized_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
     void_reason: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    # Source protocol (study_protocols.id) when the report was created from an
+    # approved protocol. Plain integer, not a DB-level FK: the column is added to
+    # pre-existing tables by db._migrate(), which cannot attach constraints.
+    protocol_id: Mapped[int | None] = mapped_column(Integer, nullable=True)
 
     # Editable section/content fields accepted from the API.
     FIELDS = ("title", "study_type", "objective", "test_system", "materials",
@@ -341,6 +357,78 @@ class StudyReport(Base, TimestampMixin, SoftDeleteMixin):
             "createdBy": self.created_by,
             "finalizedAt": self.finalized_at.isoformat() if self.finalized_at else None,
             "finalizedBy": self.finalized_by,
+            "voidReason": self.void_reason,
+            "protocolId": self.protocol_id,
+            "createdAt": self.created_at.isoformat() if self.created_at else None,
+            "updatedAt": self.updated_at.isoformat() if self.updated_at else None,
+        }
+        if include_sections:
+            for f, _label in self.SECTION_LABELS:
+                d[f] = getattr(self, f)
+        return d
+
+
+class StudyProtocol(Base, TimestampMixin, SoftDeleteMixin):
+    """GLP study protocol: written before the study, approved by a supervisor.
+
+    Lifecycle: draft -> submitted -> approved (locked, e-signed) / rejected
+    (author edits and resubmits) -> voided (reason required). The first four
+    sections mirror StudyReport so an approved protocol can seed a report
+    (see REPORT_SHARED_FIELDS and routes/protocols.py to-report).
+    """
+    __tablename__ = "study_protocols"
+    __table_args__ = (
+        UniqueConstraint("org_id", "protocol_no", name="uq_study_protocol_org_no"),
+        Index("ix_study_protocol_org", "org_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), nullable=False)
+    protocol_no: Mapped[str] = mapped_column(String(64), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    study_type: Mapped[str] = mapped_column(String(40), default="", nullable=False)
+    objective: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    test_system: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    materials: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    methods: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    schedule: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    statistics: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    status: Mapped[str] = mapped_column(String(16), default=PROTOCOL_DRAFT, nullable=False)
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    submitted_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    reviewed_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    reviewed_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    review_comment: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    void_reason: Mapped[str] = mapped_column(Text, default="", nullable=False)
+
+    FIELDS = ("title", "study_type", "objective", "test_system", "materials",
+              "methods", "schedule", "statistics")
+    SECTION_LABELS = (
+        ("objective", "研究目的"),
+        ("test_system", "试验系统"),
+        ("materials", "材料与试剂"),
+        ("methods", "试验方法"),
+        ("schedule", "时间安排"),
+        ("statistics", "检测指标与统计方法"),
+    )
+    # Sections copied verbatim into a StudyReport created from an approved protocol.
+    REPORT_SHARED_FIELDS = ("objective", "test_system", "materials", "methods")
+
+    def to_dict(self, include_sections: bool = True) -> dict:
+        d = {
+            "id": self.id,
+            "orgId": self.org_id,
+            "protocolNo": self.protocol_no,
+            "title": self.title,
+            "studyType": self.study_type,
+            "status": self.status,
+            "version": self.version,
+            "createdBy": self.created_by,
+            "submittedAt": self.submitted_at.isoformat() if self.submitted_at else None,
+            "reviewedBy": self.reviewed_by,
+            "reviewedAt": self.reviewed_at.isoformat() if self.reviewed_at else None,
+            "reviewComment": self.review_comment,
             "voidReason": self.void_reason,
             "createdAt": self.created_at.isoformat() if self.created_at else None,
             "updatedAt": self.updated_at.isoformat() if self.updated_at else None,
