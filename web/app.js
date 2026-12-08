@@ -3,7 +3,7 @@ import { renderSeq } from "./lab-seq.js";
 import { renderGel } from "./lab-gel.js";
 import { renderInventory, inventoryItems, inventoryStatus, matchInventory, prefillNewItem, setInventoryQuery } from "./lab-inventory.js";
 import {
-  authState, loadMe, logout, isLoggedIn, isSuperAdmin, currentOrg, setUnauthorizedHandler,
+  api, authState, loadMe, logout, isLoggedIn, isSuperAdmin, currentOrg, setUnauthorizedHandler,
 } from "./auth.js";
 import { renderLogin, renderRegister, renderAccount } from "./auth-views.js";
 import { renderOrg } from "./org-views.js";
@@ -11,12 +11,6 @@ import { renderAdmin } from "./admin-views.js";
 import { renderReports } from "./lab-report.js";
 import { renderProtocols } from "./lab-protocol.js";
 import { toast } from "./ui.js";
-
-// ── Backend config ─────────────────────────────────
-// Absolute URL of the deployed AI backend (Cloudflare Worker, see worker/worker.js).
-// Must be the custom domain: *.workers.dev is DNS/SNI-blocked in mainland China.
-// Leave "" to fall back to the same-origin Functions endpoint (Qoder Sites only).
-const AI_ENDPOINT = "https://api.aerobeats.xyz";
 
 // ── Utilities ─────────────────────────────────
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -401,7 +395,7 @@ function renderLab(container) {
 
 function renderLabBody() {
   const body = $("#lab-body");
-  if (labState.tab === "protocol") renderProtocols(body);
+  if (labState.tab === "protocol") renderProtocolDesigner(body);
   else if (labState.tab === "seq") renderSeq(body);
   else if (labState.tab === "gel") renderGel(body);
   else renderInventory(body);
@@ -410,7 +404,7 @@ function renderLabBody() {
 // ── PROTOCOL VIEW ─────────────────────────────────
 const protoState = { templateId: "pcr", values: {}, aiResult: null, aiLoading: false, aiError: null };
 
-function renderProtocols(container) {
+function renderProtocolDesigner(container) {
   const tpl = getTemplate(protoState.templateId) || TEMPLATES[0];
   const inLab = container.id === "lab-body";
 
@@ -467,7 +461,7 @@ function renderTemplateGrid(selected, container) {
     tpl.fields.forEach((f) => { if (f.default !== undefined) protoState.values[f.key] = f.default; });
     protoState.aiResult = null;
     protoState.aiError = null;
-    renderProtocols(container);
+    renderProtocolDesigner(container);
   };
 }
 
@@ -724,29 +718,24 @@ async function callAI() {
   renderAIBody();
 
   try {
-    const endpoint = (AI_ENDPOINT ? AI_ENDPOINT.replace(/\/+$/, "") : "") + "/protocol/enhance";
-    const res = await fetch(AI_ENDPOINT ? endpoint : "/functions/v1/app/protocol/enhance", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        topic: `${tpl.name}实验`,
-        draft: (protocolText + "\n\n用户补充要求：" + instruction).slice(0, 8000),
-        inventory: buildInventoryContext(tpl),
-      }),
-    });
-    const ctype = res.headers.get("content-type") || "";
-    if (!ctype.includes("application/json")) {
-      // Static hosting (Cloudflare Pages) answers with an HTML 404 — no backend here.
+    if (!isLoggedIn()) {
       protoState.aiError =
-        "AI 优化依赖后端接口，当前静态托管（Cloudflare Pages）不提供该服务。模板生成的 Protocol 仍可正常使用、打印与导出。";
+        "AI 优化由境内服务器提供，需登录后使用（防止匿名滥用额度）。模板生成的 Protocol 仍可正常使用、打印与导出。";
     } else {
-      const data = await res.json();
-      if (!res.ok || !data.ok) {
-        protoState.aiError = data.message || data.error || `请求失败 (HTTP ${res.status})`;
+      const data = await api("/api/ai/protocol/enhance", {
+        method: "POST",
+        body: {
+          topic: `${tpl.name}实验`,
+          draft: (protocolText + "\n\n用户补充要求：" + instruction).slice(0, 8000),
+          inventory: buildInventoryContext(tpl),
+        },
+      });
+      if (!data.ok) {
+        protoState.aiError = data.message || data.error || "请求失败";
       } else if (data.ai === false) {
         protoState.aiError = data.note || "AI 服务暂不可用。";
       } else {
-        protoState.aiResult = data.text || data.content || "（AI 未返回内容）";
+        protoState.aiResult = data.text || "（AI 未返回内容）";
       }
     }
   } catch (e) {

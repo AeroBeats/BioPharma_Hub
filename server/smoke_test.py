@@ -20,6 +20,8 @@ os.environ["JWT_SECRET"] = "smoke-test-secret"
 os.environ["ALLOWED_ORIGINS"] = "http://localhost"
 os.environ["RAW_DATA_DIR"] = os.path.join(_tmp, "raw")
 os.environ["RAW_DATA_MAX_MB"] = "1"
+# Pre-set empty so dotenv never injects the real key: smoke runs must stay offline.
+os.environ["DEEPSEEK_API_KEY"] = ""
 
 from app import app  # noqa: E402
 from db import init_db, SessionLocal  # noqa: E402
@@ -445,6 +447,14 @@ def main():
     check("org delete with e-sign ok", r.status_code == 200)
     r = call("get", f"/api/orgs/{org_id}/inventory", token=alice)
     check("deleted org inaccessible", r.status_code == 404)
+
+    # --- AI enhance proxy (domestic, login-gated; no DEEPSEEK key in test env) ---
+    r = call("post", "/api/ai/protocol/enhance", json={"topic": "PCR"})
+    check("ai enhance requires login", r.status_code == 401)
+    r = call("post", "/api/ai/protocol/enhance", token=alice, json={})
+    check("ai enhance empty input 400", r.status_code == 400)
+    r = call("post", "/api/ai/protocol/enhance", token=alice, json={"topic": "PCR 实验", "draft": "步骤一"})
+    check("ai enhance graceful without key", r.status_code == 200 and body(r).get("ai") is False)
 
     print("\n" + "=" * 50)
     if FAILURES:

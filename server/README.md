@@ -178,7 +178,7 @@ JWT_EXPIRES_DAYS=7
 # 允许调用本 API 的前端来源（Cloudflare Pages 站点）。多个用逗号分隔。
 ALLOWED_ORIGINS=https://web.aerobeats.xyz
 
-# 新闻翻译（GET /api/news）：DeepSeek API key，与 Cloudflare Worker 同一个。
+# 新闻翻译（GET /api/news）与 AI 优化（/api/ai/protocol/enhance）：DeepSeek API key。
 # 不配置则新闻标题保持英文，接口仍可用。
 DEEPSEEK_API_KEY=
 # 新闻缓存 TTL（秒），默认 3600（1 小时）。
@@ -422,7 +422,7 @@ sudo ufw status               # 确认 22/80/443 为 ALLOW
 
 > 备案期间这台服务器的域名公网访问被拦属正常。可先在**服务器本机**用
 > `curl http://127.0.0.1/health` 确认服务正常，备案通过后立即对外可用。
-> 现有 Cloudflare Pages 站点与 Cloudflare Worker（`api.aerobeats.xyz`）都在境外，不受影响、无需备案。
+> 现有 Cloudflare Pages 站点为境外静态托管，不受影响、无需备案；AI 与用户数据接口均在本境内服务器。
 
 ---
 

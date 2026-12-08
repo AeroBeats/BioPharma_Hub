@@ -12,7 +12,7 @@
   - **序列对比**: 双序列全局比对（Needleman-Wunsch），DNA 计分 +2/-1/-2，蛋白 BLOSUM62；支持 FASTA，输出一致性/相似性统计与着色比对
   - **胶图处理**: 电泳胶图亮度/对比度/反相/灰度增强，Marker 标定（含 DL2000 预设），log 线性回归估算条带大小，标注导出 PNG
   - **库存管理**: 试剂/耗材台账（localStorage 持久化，含厂家/生产批次字段），过期/临期/低库存提醒，CSV 导入导出备份；支持批量粘贴导入（逗号/Tab 自动识别，可从 Excel 直接复制，附 CSV 模板下载，兼容旧版 9 列格式）与多选批量管理（改类别/改位置/导出所选/删除所选）
-- **AI 智能优化**: 基于 DeepSeek 模型，针对 Protocol 草稿给出专业改进建议，并自动结合库存台账指出过期/低库存/未登记试剂风险（需部署 Cloudflare Worker）
+- **AI 智能优化**: 基于 DeepSeek 模型，针对 Protocol 草稿给出专业改进建议，并自动结合库存台账指出过期/低库存/未登记试剂风险（境内后端提供，需登录）
 - **小工具**: PDF/Markdown 互转、图片 OCR 文字识别（Tesseract.js 本地内置，支持中英文混合/仅英文/仅中文，图片不上传服务器，结果可复制或下载 .txt）
 - **英语学习**: 生物医药术语卡片与阅读练习
 
@@ -38,16 +38,14 @@ BioPharma_Hub/
 │       └── translations.json # 翻译缓存
 ├── scripts/
 │   └── fetch_news.py       # 手动重新生成静态种子 news.json（实时新闻已由后端提供）
-├── server/
-│   └── news_service.py     # 后端新闻聚合：RSS 抓取 + DeepSeek 翻译 + 缓存（GET /api/news）
-└── worker/
-    └── worker.js           # Cloudflare Worker (AI 后端)
+└── server/
+    └── news_service.py     # 后端新闻聚合：RSS 抓取 + DeepSeek 翻译 + 缓存（GET /api/news）
 ```
 
 **前端**: 纯静态 HTML/CSS/JS，无框架依赖，通过 `import.meta.url` 相对路径加载数据
 **OCR**: Tesseract.js 引擎与中英文语言包全部内置于 `web/vendor/tesseract/`（约 9MB），随站点同源分发，不依赖境外 CDN，首次识别后语言包缓存于浏览器 IndexedDB，可离线使用
 **新闻管道**: 后端 Python stdlib (`urllib` + `xml.etree`) 抓 RSS → DeepSeek 翻译 → 缓存 JSON，经 `GET /api/news` 提供
-**AI 后端**: Cloudflare Workers，调用 DeepSeek Chat Completions API，密钥存于 Workers Secret
+**AI 后端**: 境内 Flask 后端 `POST /api/ai/protocol/enhance`（需登录），调用 DeepSeek Chat Completions API，密钥存于 `server/.env`
 
 ## 本地开发
 
@@ -96,7 +94,6 @@ Cloudflare Pages 直连 GitHub 仓库，**每次 push 到 `main` 自动构建部
 3. **绑定自定义域名**: 项目 → Custom domains → 添加 `web.aerobeats.xyz`（橙云代理，Cloudflare 自动签发证书）
    - `*.pages.dev` 默认域名在中国大陆被 DNS 污染，**必须绑自定义域名**才能从境内访问
 4. **CORS 白名单**: 前端域名 `https://web.aerobeats.xyz` 必须加入两个后端的 `ALLOWED_ORIGINS`：
-   - Cloudflare Worker `biopharma-ai`（AI 后端）的 `ALLOWED_ORIGINS` 变量
    - 阿里云后端 `server/.env` 的 `ALLOWED_ORIGINS`（改后 `sudo systemctl restart biopharma`）
    - 漏配会导致页面能打开、但登录 / AI 调用报 CORS 错
 
@@ -107,7 +104,7 @@ Cloudflare Pages 直连 GitHub 仓库，**每次 push 到 `main` 自动构建部
 - 刷新为**懒加载 + TTL**（默认 1 小时，可用 `NEWS_TTL_SECONDS` 调整）：缓存过期后的首个请求触发重新抓取；
   抓取失败时返回上一份缓存（旧但可用），页面不会空白。多 worker 时用文件锁保证仅一个进程抓取。
 - 前端优先读 `https://hubapi.aerobeats.xyz/api/news`，读不到时回退随站点打包的静态种子 `web/data/news.json`。
-- 翻译需在 `server/.env` 配置 `DEEPSEEK_API_KEY`（与 Cloudflare Worker 同一个 key）；不配置则标题保持英文、接口仍可用。
+- 翻译需在 `server/.env` 配置 `DEEPSEEK_API_KEY`（与 AI 优化接口共用）；不配置则标题保持英文、接口仍可用。
 - 原 GitHub Actions 定时任务（update-news.yml）已退役，不再依赖 GitHub cron（其高峰延迟问题随之消失）。
 
 ### 常见问题
@@ -115,55 +112,20 @@ Cloudflare Pages 直连 GitHub 仓库，**每次 push 到 `main` 自动构建部
 **Q: 网页内容没更新，但 repo 里 data 已更新**
 - 去 Cloudflare Pages 项目看 Deployments，确认最新 commit 是否构建成功；失败可点 Retry deployment
 
-**Q: AI 优化提示 "Unexpected token '<'"**
-- 这是静态托管下访问不存在的 `/functions/v1/app/protocol/enhance` 返回 HTML 404
-- 需要部署 Cloudflare Worker 后端（见下文）
+**Q: AI 优化提示需登录 / 暂不可用**
+- AI 优化由境内后端 `/api/ai/protocol/enhance` 提供，**需登录**；未登录点击会提示登录
+- 已登录仍提示不可用：检查 `server/.env` 是否配置 `DEEPSEEK_API_KEY`（改后 `sudo systemctl restart biopharma`）
 
-## Cloudflare Workers AI 后端部署
+## AI 后端说明
 
-AI 智能优化功能依赖后端服务，部署到 Cloudflare Workers（免费额度足够个人使用）。
-
-### 部署步骤
-
-> **已部署过的用户**: 库存偶联功能更新了 Worker 代码，需在 Cloudflare dashboard 重新粘贴 [worker/worker.js](worker/worker.js) 最新内容并 Deploy，AI 建议才会包含库存上下文（密钥与域名配置无需改动）。
-
-1. **创建 Worker**
-   - 打开 https://dash.cloudflare.com → Workers & Pages → Create → Create Worker
-   - 名字填 `biopharma-ai` → Deploy
-   - 点击 Edit code，清空默认内容，粘贴 [worker/worker.js](worker/worker.js) 的完整代码 → Deploy
-
-2. **配置密钥**
-   - 进入 Worker → Settings → Variables and Secrets
-   - 添加 **Secret**: `DEEPSEEK_API_KEY` = 你的 DeepSeek API Key
-   - 添加 Variable (Text): `ALLOWED_ORIGINS` = `https://web.aerobeats.xyz` (多个域名用逗号分隔)
-
-3. **绑定自定义域名（必须）**
-   - `*.workers.dev` 默认域名在中国大陆被 DNS 污染 + SNI 封锁，无法访问，必须绑定自定义域名
-   - 准备一个自己的域名（如阿里云/腾讯云购买），在 Cloudflare 添加该域名（Add domain → Free 计划）
-   - 到域名注册商处把 NS（DNS 服务器）改为 Cloudflare 分配的两个 `*.ns.cloudflare.com`，等待状态变为 Active
-   - Worker → Settings → Domains & Routes → **Add Custom Domain** → 填 `api.你的域名`（如 `api.aerobeats.xyz`）
-   - Cloudflare 自动创建 DNS 记录并签发证书
-   - 验证: 浏览器打开 `https://api.你的域名/health`
-     应返回 `{"ok":true,"service":"biopharma-hub-ai"}`
-
-4. **前端配置**
-   - 修改 [web/app.js](web/app.js) 顶部的 `AI_ENDPOINT`:
-     ```js
-     const AI_ENDPOINT = "https://api.你的域名";
-     ```
-   - 提交并推送:
-     ```bash
-     git add web/app.js
-     git commit -m "feat: configure AI backend endpoint"
-     git push
-     ```
-
-### 安全说明
-
-- **DEEPSEEK_API_KEY 必须存为 Secret**，不会出现在代码或前端
-- Worker 只允许白名单域名发起请求（CORS 校验）
-- 如需轮换 API Key，直接在 Cloudflare 控制台修改 Secret，无需重新部署代码
-- DeepSeek API 按 token 计费，建议设置月度预算上限（DeepSeek 控制台 → Billing）
+- AI 智能优化由**境内后端**提供：`POST /api/ai/protocol/enhance`（**需登录**，防止匿名刷额度），
+  服务端转发 DeepSeek Chat Completions，请求与响应不落地存储。
+- 密钥为 `server/.env` 的 `DEEPSEEK_API_KEY`（与新闻翻译共用）；未配置时接口返回
+  「AI 暂不可用」提示，模板流程不受影响。
+- 原 Cloudflare Worker AI 后端（`api.aerobeats.xyz`）已退役：前端不再调用。
+  可在 Cloudflare 控制台删除该 Worker（Workers & Pages → `biopharma-ai` → Delete），
+  其自定义域名与 Secret 随删除一并失效。
+- DeepSeek API 按 token 计费，建议设置月度预算上限（DeepSeek 控制台 → Billing）。
 
 ## 路线图：用户/组织管理 + GLP 合规
 
@@ -203,7 +165,7 @@ GLP（良好实验室规范，NMPA / FDA 21 CFR Part 58 / OECD GLP）是设施�
 
 ### 备案说明
 
-- 前端站点（Cloudflare Pages，`web.aerobeats.xyz`）与 Cloudflare Worker（`api.aerobeats.xyz`）均在境外，**无需 ICP 备案**
+- 前端站点（Cloudflare Pages，`web.aerobeats.xyz`）为境外静态托管；原 Cloudflare Worker AI 后端已退役，AI 与用户数据接口均在境内后端
 - 用户/组织后端部署在**境内阿里云**，公网域名 `hubapi.aerobeats.xyz`。`aerobeats.xyz` 的非经营性 ICP 备案**已完成**（备案号 `苏ICP备2026096272号-1`）；依规定还须在网站开通 30 日内到「全国互联网安全管理服务平台」(`beian.mps.gov.cn`) 做**公安联网备案**。两个备案号均须展示在网站底部（ICP 号已加入前端页脚并链接 `beian.miit.gov.cn`，公安号取得后补上）。具体步骤见 [`server/README.md`](server/README.md) 第 4 节
 
 ## 许可证
