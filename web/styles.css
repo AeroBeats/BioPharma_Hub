@@ -582,6 +582,20 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 
   border-radius: 3px;
 }
 .ai-result ul, .ai-result ol { padding-left: 20px; margin: 6px 0; }
+.ai-result .md-table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 8px 0;
+  font-size: 12.5px;
+  white-space: normal;
+}
+.ai-result .md-table th, .ai-result .md-table td {
+  border: 1px solid var(--border);
+  padding: 6px 9px;
+  text-align: left;
+  vertical-align: top;
+}
+.ai-result .md-table th { background: var(--surface-2); font-weight: 600; }
 .ai-unavailable {
   font-size: 12.5px;
   color: var(--text-3);
