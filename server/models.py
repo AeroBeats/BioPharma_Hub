@@ -53,6 +53,17 @@ PROTOCOL_STATUSES = (PROTOCOL_DRAFT, PROTOCOL_SUBMITTED, PROTOCOL_APPROVED,
 # Supervisor roles allowed to approve/reject protocols (never their own).
 PROTOCOL_REVIEW_ROLES = (ROLE_ORG_ADMIN, ROLE_SD)
 
+# Training record lifecycle: assigned (by SD/admin) -> signed (trainee e-signs
+# the acknowledgement personally) -> voided (reason required). GLP: personnel
+# must be trained on the SOP/protocol before performing the work; the signed
+# record is the qualification evidence.
+TRAINING_ASSIGNED = "assigned"
+TRAINING_SIGNED = "signed"
+TRAINING_VOIDED = "voided"
+TRAINING_STATUSES = (TRAINING_ASSIGNED, TRAINING_SIGNED, TRAINING_VOIDED)
+TRAINING_MANAGE_ROLES = (ROLE_ORG_ADMIN, ROLE_SD)
+TRAINING_MATERIAL_TYPES = ("SOP", "试验方案", "仪器操作", "安全与合规", "其他")
+
 # Raw-data attachment whitelist (document / data / image formats seen in labs).
 ATTACHMENT_ALLOWED_EXTS = (
     "pdf", "csv", "txt", "md", "doc", "docx", "xls", "xlsx", "ppt", "pptx",
@@ -473,4 +484,63 @@ class ReportAttachment(Base, TimestampMixin, SoftDeleteMixin):
             "superseded": bool(self.superseded),
             "createdBy": self.created_by,
             "createdAt": self.created_at.isoformat() if self.created_at else None,
+        }
+
+
+class TrainingRecord(Base, TimestampMixin, SoftDeleteMixin):
+    """GLP training & qualification record: assigned by SD/admin, personally
+    acknowledged (e-signed) by the trainee. A signed record is the evidence
+    that the person is qualified for the covered SOP/protocol/operation.
+
+    Lifecycle: assigned -> signed (locked) / voided (reason + e-signature).
+    `due_date` marks retraining expiry; overdue assigned records are flagged
+    in the UI so supervisors can chase sign-off.
+    """
+    __tablename__ = "training_records"
+    __table_args__ = (
+        UniqueConstraint("org_id", "training_no", name="uq_training_org_no"),
+        Index("ix_training_org", "org_id"),
+        Index("ix_training_trainee", "trainee_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), nullable=False)
+    training_no: Mapped[str] = mapped_column(String(64), nullable=False)
+    trainee_id: Mapped[int] = mapped_column(ForeignKey("users.id"), nullable=False)
+    trainer_name: Mapped[str] = mapped_column(String(100), default="", nullable=False)
+    topic: Mapped[str] = mapped_column(String(200), nullable=False)
+    material_type: Mapped[str] = mapped_column(String(40), default="其他", nullable=False)
+    protocol_id: Mapped[int | None] = mapped_column(
+        ForeignKey("study_protocols.id"), nullable=True)
+    training_date: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    due_date: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    content: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    status: Mapped[str] = mapped_column(String(16), default=TRAINING_ASSIGNED, nullable=False)
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    signed_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    void_reason: Mapped[str] = mapped_column(Text, default="", nullable=False)
+
+    FIELDS = ("trainer_name", "topic", "material_type", "content")
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "orgId": self.org_id,
+            "trainingNo": self.training_no,
+            "traineeId": self.trainee_id,
+            "trainerName": self.trainer_name,
+            "topic": self.topic,
+            "materialType": self.material_type,
+            "protocolId": self.protocol_id,
+            "trainingDate": self.training_date.isoformat() if self.training_date else None,
+            "dueDate": self.due_date.isoformat() if self.due_date else None,
+            "content": self.content,
+            "status": self.status,
+            "version": self.version,
+            "createdBy": self.created_by,
+            "signedAt": self.signed_at.isoformat() if self.signed_at else None,
+            "voidReason": self.void_reason,
+            "createdAt": self.created_at.isoformat() if self.created_at else None,
+            "updatedAt": self.updated_at.isoformat() if self.updated_at else None,
         }

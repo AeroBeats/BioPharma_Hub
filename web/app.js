@@ -10,6 +10,7 @@ import { renderOrg } from "./org-views.js";
 import { renderAdmin } from "./admin-views.js";
 import { renderReports } from "./lab-report.js";
 import { renderProtocols } from "./lab-protocol.js";
+import { renderTraining } from "./training.js";
 import { toast, renderMarkdown } from "./ui.js";
 
 // ── Utilities ─────────────────────────────────
@@ -56,6 +57,7 @@ const ROUTES = {
   org: { title: "组织", render: renderOrg, auth: true },
   reports: { title: "实验报告", render: renderReports, auth: true },
   protocols: { title: "实验方案", render: renderProtocols, auth: true },
+  training: { title: "培训记录", render: renderTraining, auth: true },
   admin: { title: "管理后台", render: renderAdmin, auth: true, super: true },
 };
 

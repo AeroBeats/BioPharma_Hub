@@ -440,6 +440,54 @@ def main():
     r = call("post", f"/api/orgs/{org_id}/protocols/{prot_id}/void", token=alice, json={"reason": "试验取消", "password": "alicepass1"})
     check("void protocol ok", r.status_code == 200 and body(r).get("protocol", {}).get("status") == "voided")
 
+    # ── Training & qualification records (GLP) ────────────────────────
+    r = call("post", f"/api/orgs/{org_id}/training", token=bob,
+             json={"topic": "SOP-001 动物给药操作", "traineeId": bob_id})
+    check("member cannot create training", r.status_code == 403)
+    r = call("post", f"/api/orgs/{org_id}/training", token=alice,
+             json={"topic": "SOP-001 动物给药操作", "traineeId": 999999})
+    check("training for non-member rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/training", token=alice,
+             json={"topic": "SOP-001 动物给药操作", "traineeId": bob_id,
+                   "material_type": "SOP", "trainer_name": "Alice",
+                   "protocolId": prot_id, "dueDate": "2027-06-30",
+                   "content": "灌胃操作要点、剂量计算、动物福利"})
+    check("create training record", r.status_code == 201 and body(r).get("record", {}).get("id"), str(body(r)))
+    tr = body(r).get("record", {})
+    tr_id = tr.get("id")
+    check("training_no format", str(tr.get("trainingNo", "")).startswith(f"TR-{org_code}-"), str(tr.get("trainingNo")))
+    check("new training assigned v1", tr.get("status") == "assigned" and tr.get("version") == 1)
+
+    r = call("post", f"/api/orgs/{org_id}/training/{tr_id}/sign", token=alice, json={"password": "alicepass1"})
+    check("non-trainee cannot sign", r.status_code == 403)
+    r = call("post", f"/api/orgs/{org_id}/training/{tr_id}/sign", token=bob, json={"password": "wrongpass"})
+    check("sign wrong password rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/training/{tr_id}/sign", token=bob, json={"password": "bobpass123"})
+    check("trainee signs ok", r.status_code == 200 and body(r).get("record", {}).get("status") == "signed", str(body(r)))
+    check("sign e-signature recorded", any(s["meaning"] == "培训签收" and s["username"] == "bob" for s in body(r).get("signatures", [])), str(body(r).get("signatures")))
+    r = call("patch", f"/api/orgs/{org_id}/training/{tr_id}", token=alice, json={"topic": "试图修改"})
+    check("signed training locked", r.status_code == 409)
+
+    # SD can assign; void requires reason + e-sign; audit role-gated
+    r = call("patch", f"/api/orgs/{org_id}/members/{bob_id}", token=alice, json={"role": "sd"})
+    check("promote bob to sd (training)", r.status_code == 200)
+    r = call("post", f"/api/orgs/{org_id}/training", token=bob,
+             json={"topic": "仪器操作：HPLC", "traineeId": alice_id, "material_type": "仪器操作"})
+    check("sd can create training", r.status_code == 201)
+    tr2_id = body(r).get("record", {}).get("id")
+    r = call("post", f"/api/orgs/{org_id}/training/{tr2_id}/void", token=bob, json={"password": "bobpass123"})
+    check("training void without reason rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/training/{tr2_id}/void", token=bob, json={"reason": "指派错误", "password": "bobpass123"})
+    check("training void ok", r.status_code == 200 and body(r).get("record", {}).get("status") == "voided")
+    r = call("get", f"/api/orgs/{org_id}/training/{tr_id}/audit", token=bob)
+    actions = [e["action"] for e in body(r).get("entries", [])]
+    check("training audit complete", all(a in actions for a in ("training.create", "training.sign")), str(actions))
+    r = call("patch", f"/api/orgs/{org_id}/members/{bob_id}", token=alice, json={"role": "member"})
+    r = call("get", f"/api/orgs/{org_id}/training/{tr_id}/audit", token=bob)
+    check("member cannot read training audit", r.status_code == 403)
+    r = call("get", f"/api/orgs/{org_id}/training", token=bob)
+    check("member can list training", r.status_code == 200 and body(r).get("canManage") is False)
+
     # org delete requires e-sign
     r = call("delete", f"/api/orgs/{org_id}", token=alice, json={"reason": "测试"})
     check("org delete without e-sign rejected", r.status_code == 400)
