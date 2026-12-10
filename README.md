@@ -118,13 +118,13 @@ Cloudflare Pages 直连 GitHub 仓库，**每次 push 到 `main` 自动构建部
 
 ## AI 后端说明
 
-- AI 智能优化由**境内后端**提供：`POST /api/ai/protocol/enhance`（**需登录**，防止匿名刷额度），
-  服务端转发 DeepSeek Chat Completions，请求与响应不落地存储。
+- AI 智能优化由**境内后端**提供（均**需登录**，防止匿名刷额度），
+  服务端转发 DeepSeek Chat Completions，请求与响应不落地存储：
+  - `POST /api/ai/protocol/enhance`：方案整体润色（实验台「AI 优化」按钮）；
+  - `POST /api/ai/section-draft`：方案/报告单个章节的 AI 草稿（编辑页每节「AI 辅助」按钮）。
 - 密钥为 `server/.env` 的 `DEEPSEEK_API_KEY`（与新闻翻译共用）；未配置时接口返回
   「AI 暂不可用」提示，模板流程不受影响。
-- 原 Cloudflare Worker AI 后端（`api.aerobeats.xyz`）已退役：前端不再调用。
-  可在 Cloudflare 控制台删除该 Worker（Workers & Pages → `biopharma-ai` → Delete），
-  其自定义域名与 Secret 随删除一并失效。
+- 原 Cloudflare Worker AI 后端（`api.aerobeats.xyz`）已退役并删除，源码已从本仓库移除。
 - DeepSeek API 按 token 计费，建议设置月度预算上限（DeepSeek 控制台 → Billing）。
 
 ## 路线图：用户/组织管理 + GLP 合规
