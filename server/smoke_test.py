@@ -455,6 +455,12 @@ def main():
     check("ai enhance empty input 400", r.status_code == 400)
     r = call("post", "/api/ai/protocol/enhance", token=alice, json={"topic": "PCR 实验", "draft": "步骤一"})
     check("ai enhance graceful without key", r.status_code == 200 and body(r).get("ai") is False)
+    r = call("post", "/api/ai/section-draft", json={"section": "四、试验方法"})
+    check("ai section-draft requires login", r.status_code == 401)
+    r = call("post", "/api/ai/section-draft", token=alice, json={"title": "x"})
+    check("ai section-draft empty section 400", r.status_code == 400)
+    r = call("post", "/api/ai/section-draft", token=alice, json={"section": "四、试验方法", "title": "x"})
+    check("ai section-draft graceful without key", r.status_code == 200 and body(r).get("ai") is False)
 
     print("\n" + "=" * 50)
     if FAILURES:

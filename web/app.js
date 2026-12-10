@@ -10,7 +10,7 @@ import { renderOrg } from "./org-views.js";
 import { renderAdmin } from "./admin-views.js";
 import { renderReports } from "./lab-report.js";
 import { renderProtocols } from "./lab-protocol.js";
-import { toast } from "./ui.js";
+import { toast, renderMarkdown } from "./ui.js";
 
 // ── Utilities ─────────────────────────────────
 const $ = (sel, el = document) => el.querySelector(sel);
@@ -669,7 +669,7 @@ function renderAIBody() {
 
   if (protoState.aiResult) {
     body.innerHTML = `
-      <div class="ai-result">${renderMarkdown(protoState.aiResult)}</div>
+      <div class="ai-result md-body">${renderMarkdown(protoState.aiResult)}</div>
       <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap;align-items:center">
         <textarea class="textarea" id="ai-instruction" rows="2" style="flex:1;min-width:200px" placeholder="追问或要求修改…"></textarea>
         <button class="btn btn-primary" id="ai-again" style="align-self:flex-end">继续优化</button>
@@ -691,56 +691,6 @@ function renderAIBody() {
       </button>
     </div>`;
   $("#ai-run").addEventListener("click", () => callAI());
-}
-
-function mdTableCells(row) {
-  return row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((c) => c.trim());
-}
-
-function mdIsSepRow(row) {
-  return row.includes("|") && row.includes("-") &&
-    mdTableCells(row).every((c) => /^:?-+:?$/.test(c));
-}
-
-// GFM tables → single-line <table> HTML so the later \n→<br/> pass leaves them intact.
-function renderMdTables(text) {
-  const lines = text.split("\n");
-  const out = [];
-  let i = 0;
-  while (i < lines.length) {
-    if (i + 1 < lines.length && lines[i].includes("|") && mdIsSepRow(lines[i + 1])) {
-      const head = mdTableCells(lines[i]);
-      i += 2;
-      const rows = [];
-      while (i < lines.length && lines[i].includes("|") && lines[i].trim() !== "") {
-        rows.push(mdTableCells(lines[i]));
-        i++;
-      }
-      out.push('<table class="md-table"><thead><tr>' +
-        head.map((h) => `<th>${h}</th>`).join("") + "</tr></thead><tbody>" +
-        rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join("")}</tr>`).join("") +
-        "</tbody></table>");
-    } else {
-      out.push(lines[i]);
-      i++;
-    }
-  }
-  return out.join("\n");
-}
-
-function renderMarkdown(md) {
-  let html = renderMdTables(esc(md));
-  html = html.replace(/^### (.+)$/gm, "<h3>$1</h3>");
-  html = html.replace(/^## (.+)$/gm, "<h2>$1</h2>");
-  html = html.replace(/^# (.+)$/gm, "<h1>$1</h1>");
-  html = html.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
-  html = html.replace(/`(.+?)`/g, "<code>$1</code>");
-  html = html.replace(/^[-*] (.+)$/gm, "<li>$1</li>");
-  html = html.replace(/(<li>.*<\/li>\n?)+/g, (m) => `<ul>${m}</ul>`);
-  html = html.replace(/^\d+\. (.+)$/gm, "<li>$1</li>");
-  html = html.replace(/\n{2,}/g, "<br/><br/>");
-  html = html.replace(/\n/g, "<br/>");
-  return html;
 }
 
 async function callAI() {

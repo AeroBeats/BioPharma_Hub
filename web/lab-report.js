@@ -4,7 +4,8 @@
 // QA 角色只读（GLP 职责分离）；定稿/作废仅 SD 与组织管理员可操作。
 // 打印视图为 A4 报告版式，浏览器打印即可导出 PDF。
 import { isLoggedIn, currentOrg, api, apiBase, getToken } from "./auth.js";
-import { toast, promptPassword, promptInput } from "./ui.js";
+import { toast, promptPassword, promptInput, renderMarkdown, confirmDialog } from "./ui.js";
+import { mdEditor, aiSection } from "./md-editor.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -174,9 +175,11 @@ function drawEdit(root) {
   const isNew = !d.id;
   const typeOpts = STUDY_TYPES.map((t) => `<option value="${t}" ${d.studyType === t ? "selected" : ""}>${t}</option>`).join("");
   const sections = SECTIONS.map(([f, label]) => `
-    <label class="field"><span class="form-section-title">${label}</span>
-      <textarea class="input rpt-ta" data-f="${f}" rows="4" ${isNew && f === "objective" ? "autofocus" : ""}>${esc(d[f] ?? "")}</textarea>
-    </label>`).join("");
+    <div class="field">
+      <div class="form-section-head"><span class="form-section-title">${label}</span>
+        <button type="button" class="btn btn-sm btn-ghost md-ai" data-f="${f}">AI 辅助</button></div>
+      <div data-md="${f}"></div>
+    </div>`).join("");
   root.innerHTML = `
     <div class="card rpt-panel">
       <div class="card-title">${isNew ? "新建报告" : `编辑草稿 · ${esc(d.reportNo || "")}`}</div>
@@ -192,9 +195,18 @@ function drawEdit(root) {
       </div>
     </div>`;
 
+  const eds = {};
+  SECTIONS.forEach(([f]) => {
+    eds[f] = mdEditor({ value: d[f] ?? "", rows: 4, placeholder: "支持 Markdown：| 表格 |、### 标题、- 列表；从 Excel 复制表格粘贴自动转换" });
+    root.querySelector(`[data-md="${f}"]`).appendChild(eds[f].node);
+  });
+  if (isNew) eds.objective.focus();
+  $$(".md-ai", root).forEach((b) => b.addEventListener("click", () =>
+    aiSection(eds, b.dataset.f, SECTIONS, () => $("#rpt-title", root).value)));
+
   const collect = () => {
     const out = { title: $("#rpt-title", root).value, study_type: $("#rpt-type", root).value };
-    $$(".rpt-ta", root).forEach((ta) => { out[ta.dataset.f] = ta.value; });
+    SECTIONS.forEach(([f]) => { out[f] = eds[f].get(); });
     return out;
   };
   $("#rpt-cancel", root).addEventListener("click", () => {
@@ -227,7 +239,7 @@ function drawDetail(root) {
   if (!r) { state.view = "list"; drawList(root); return; }
   const org = currentOrg();
   const sections = SECTIONS.map(([f, label]) => `
-    <div class="rpt-sec"><h4>${label}</h4><div class="rpt-sec-body">${r[f] ? esc(r[f]).replace(/\n/g, "<br>") : `<span class="hint">（空）</span>`}</div></div>`).join("");
+    <div class="rpt-sec"><h4>${label}</h4><div class="rpt-sec-body md-body">${r[f] ? renderMarkdown(r[f]) : `<span class="hint">（空）</span>`}</div></div>`).join("");
   const sigs = state.signatures.map((s) => `<tr><td>${esc(s.username)}</td><td>${esc(s.meaning)}</td><td>${fmtTime(s.signedAt)}</td></tr>`).join("");
   const auditHtml = state.auditOpen && state.audit ? `
     <div class="rpt-audit">
@@ -257,6 +269,7 @@ function drawDetail(root) {
             <button class="btn btn-sm" id="rpt-print">打印 / 导出 PDF</button>
             <button class="btn btn-sm btn-ghost" id="rpt-audit">${state.auditOpen ? "收起审计" : "审计记录"}</button>
             ${r.status === "draft" && state.canWrite ? `<button class="btn btn-sm" id="rpt-edit">编辑</button>` : ""}
+            ${state.canWrite ? `<button class="btn btn-sm btn-ghost" id="rpt-dup">复制为新草稿</button>` : ""}
             ${r.status === "draft" && state.canSign ? `<button class="btn btn-primary btn-sm" id="rpt-finalize">定稿签署</button>` : ""}
             ${r.status !== "voided" && state.canSign ? `<button class="btn btn-danger btn-sm" id="rpt-void">作废</button>` : ""}
           </div>
@@ -276,6 +289,22 @@ function drawDetail(root) {
   $("#rpt-edit", root)?.addEventListener("click", () => {
     state.editingDraft = { ...r, id: r.id, studyType: r.studyType };
     state.view = "edit"; draw(root);
+  });
+  $("#rpt-dup", root)?.addEventListener("click", async () => {
+    const ok = await confirmDialog({ title: "复制为新草稿", message: `将以「${r.title}」的内容创建一份新草稿，原报告不受影响。`, confirmLabel: "复制" });
+    if (!ok) return;
+    const body = { title: (r.title + "（副本）").slice(0, 200), study_type: r.studyType || "" };
+    SECTIONS.forEach(([f]) => { body[f] = r[f] ?? ""; });
+    const data = await api(orgPrefix(), { method: "POST", body });
+    if (data.ok && data.report) {
+      state.message = { type: "ok", text: `已创建副本：${data.report.reportNo}` };
+      await openDetail(data.report.id);
+      await loadList();
+      draw(root);
+    } else {
+      state.message = { type: "error", text: data.error === "network" ? data.message : (data.error || "复制失败") };
+      draw(root);
+    }
   });
   $("#rpt-print", root).addEventListener("click", () => {
     document.body.classList.add("rpt-printing");
@@ -478,7 +507,7 @@ function printDoc(r, org) {
       ${r.protocolNo ? ` · 依据方案：${esc(r.protocolNo)}` : ""}
       ${r.finalizedAt ? ` · 定稿人：${esc(r.finalizedByName || "—")} · 定稿时间：${fmtTime(r.finalizedAt)}` : ""}</div>
     ${r.status === "voided" ? `<div class="rpt-doc-void">本报告已作废。原因：${esc(r.voidReason)}</div>` : ""}
-    ${SECTIONS.map(([f, label]) => `<h4>${label}</h4><div class="rpt-doc-sec">${r[f] ? esc(r[f]).replace(/\n/g, "<br>") : "（空）"}</div>`).join("")}
+    ${SECTIONS.map(([f, label]) => `<h4>${label}</h4><div class="rpt-doc-sec md-body">${r[f] ? renderMarkdown(r[f]) : "（空）"}</div>`).join("")}
     ${attRows ? `<h4>原始数据附件清单</h4><table class="rpt-doc-table"><thead><tr><th>文件名</th><th>大小</th><th>SHA-256</th><th>上传人</th><th>上传时间</th></tr></thead><tbody>${attRows}</tbody></table>` : ""}
     ${sigRows ? `<h4>电子签名记录</h4><table class="rpt-doc-table"><thead><tr><th>签署人</th><th>含义</th><th>时间</th></tr></thead><tbody>${sigRows}</tbody></table>` : ""}
     <div class="rpt-doc-sign">

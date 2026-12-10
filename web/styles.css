@@ -582,20 +582,61 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 
   border-radius: 3px;
 }
 .ai-result ul, .ai-result ol { padding-left: 20px; margin: 6px 0; }
-.ai-result .md-table {
+.md-body { font-size: 13px; line-height: 1.7; color: var(--text); word-break: break-word; }
+.md-body h1, .md-body h2, .md-body h3 { margin: 10px 0 6px; }
+.md-body strong { color: var(--violet); }
+.md-body code {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  background: var(--surface-2);
+  padding: 1px 5px;
+  border-radius: 3px;
+}
+.md-body ul, .md-body ol { padding-left: 20px; margin: 6px 0; }
+.md-body .md-table {
   border-collapse: collapse;
   width: 100%;
   margin: 8px 0;
   font-size: 12.5px;
   white-space: normal;
 }
-.ai-result .md-table th, .ai-result .md-table td {
+.md-body .md-table th, .md-body .md-table td {
   border: 1px solid var(--border);
   padding: 6px 9px;
   text-align: left;
   vertical-align: top;
 }
-.ai-result .md-table th { background: var(--surface-2); font-weight: 600; }
+.md-body .md-table th { background: var(--surface-2); font-weight: 600; }
+.md-ed-bar { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px; }
+.md-ed-bar button {
+  padding: 3px 9px;
+  font-size: 12px;
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+  border-radius: 4px;
+  cursor: pointer;
+  color: var(--text-2);
+}
+.md-ed-bar button:hover { border-color: var(--border-strong); color: var(--text); }
+.md-ed-ta { font-family: var(--font-mono); font-size: 12.5px; min-height: 90px; }
+.md-ed-preview {
+  margin-top: 8px;
+  padding: 10px;
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  background: var(--surface);
+  max-height: 340px;
+  overflow: auto;
+}
+.form-section-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.rpt-doc .md-table { border-collapse: collapse; width: 100%; margin: 6px 0; }
+.rpt-doc .md-table th, .rpt-doc .md-table td {
+  border: 1px solid #8a8f94;
+  padding: 4px 6px;
+  font-size: 10px;
+  text-align: left;
+  vertical-align: top;
+}
 .ai-unavailable {
   font-size: 12.5px;
   color: var(--text-3);
