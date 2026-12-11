@@ -488,6 +488,59 @@ def main():
     r = call("get", f"/api/orgs/{org_id}/training", token=bob)
     check("member can list training", r.status_code == 200 and body(r).get("canManage") is False)
 
+    # ── Equipment ledger + calibration schedule (GLP) ─────────────────
+    r = call("post", f"/api/orgs/{org_id}/equipment", token=bob, json={"name": "HPLC"})
+    check("member cannot create equipment", r.status_code == 403)
+    r = call("post", f"/api/orgs/{org_id}/equipment", token=alice,
+             json={"name": "高效液相色谱仪", "model": "Agilent 1260", "manufacturer": "Agilent",
+                   "serial_no": "CN12345", "location": "分析室", "custodian": "Alice",
+                   "nextCalDate": "2026-01-01", "iqDate": "2025-06-01"})
+    check("create equipment", r.status_code == 201 and body(r).get("equipment", {}).get("id"), str(body(r)))
+    eq = body(r).get("equipment", {})
+    eq_id = eq.get("id")
+    check("equip_no format", str(eq.get("equipNo", "")).startswith(f"EQ-{org_code}-"), str(eq.get("equipNo")))
+    r = call("get", f"/api/orgs/{org_id}/equipment", token=alice)
+    item = next((e for e in body(r).get("items", []) if e["id"] == eq_id), {})
+    check("cal overdue flagged", item.get("calOverdue") is True, str(item.get("nextCalDate")))
+    r = call("patch", f"/api/orgs/{org_id}/equipment/{eq_id}", token=alice, json={"status": "maintenance"})
+    check("status to maintenance", r.status_code == 200 and body(r).get("equipment", {}).get("status") == "maintenance")
+    r = call("post", f"/api/orgs/{org_id}/equipment/{eq_id}/calibrations", token=bob,
+             json={"kind": "校准", "result": "合格", "performedDate": "2026-12-01",
+                   "dueDate": "2027-12-01", "certificateNo": "CAL-2026-001", "agency": "省计量院"})
+    check("member can record calibration", r.status_code == 201, str(body(r)))
+    check("calibration refreshes next date", body(r).get("equipment", {}).get("nextCalDate", "").startswith("2027-12-01"), str(body(r).get("equipment", {}).get("nextCalDate")))
+    cal_id = body(r).get("calibration", {}).get("id")
+    r = call("post", f"/api/orgs/{org_id}/equipment/{eq_id}/calibrations/{cal_id}/void", token=bob,
+             json={"reason": "记错了", "password": "bobpass123"})
+    check("member cannot void calibration", r.status_code == 403)
+    r = call("post", f"/api/orgs/{org_id}/equipment/{eq_id}/calibrations/{cal_id}/void", token=alice,
+             json={"password": "alicepass1"})
+    check("void calibration without reason rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/equipment/{eq_id}/calibrations/{cal_id}/void", token=alice,
+             json={"reason": "证书编号录入错误", "password": "alicepass1"})
+    check("void calibration ok", r.status_code == 200 and body(r).get("calibration", {}).get("voidReason") == "证书编号录入错误")
+    r = call("post", f"/api/orgs/{org_id}/equipment/{eq_id}/calibrations/{cal_id}/void", token=alice,
+             json={"reason": "重复", "password": "alicepass1"})
+    check("double void calibration rejected", r.status_code == 409)
+    r = call("post", f"/api/orgs/{org_id}/equipment/{eq_id}/retire", token=alice, json={"password": "alicepass1"})
+    check("retire without reason rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/equipment/{eq_id}/retire", token=alice, json={"reason": "报废", "password": "wrongpass"})
+    check("retire wrong password rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/equipment/{eq_id}/retire", token=alice, json={"reason": "超期服役报废", "password": "alicepass1"})
+    check("retire ok", r.status_code == 200 and body(r).get("equipment", {}).get("status") == "retired")
+    check("retire e-signature recorded", any(s["meaning"] == "设备停用" for s in body(r).get("signatures", [])), str(body(r).get("signatures")))
+    r = call("patch", f"/api/orgs/{org_id}/equipment/{eq_id}", token=alice, json={"name": "改"})
+    check("retired equipment locked", r.status_code == 409)
+    r = call("post", f"/api/orgs/{org_id}/equipment/{eq_id}/calibrations", token=alice, json={})
+    check("retired equipment cannot calibrate", r.status_code == 409)
+    r = call("get", f"/api/orgs/{org_id}/equipment/{eq_id}/audit", token=bob)
+    check("member cannot read equipment audit", r.status_code == 403)
+    r = call("patch", f"/api/orgs/{org_id}/members/{bob_id}", token=alice, json={"role": "qa"})
+    r = call("get", f"/api/orgs/{org_id}/equipment/{eq_id}/audit", token=bob)
+    actions = [e["action"] for e in body(r).get("entries", [])]
+    check("equipment audit complete", all(a in actions for a in ("equipment.create", "equipment.update", "equipment.calibrate", "equipment.retire")), str(actions))
+    r = call("patch", f"/api/orgs/{org_id}/members/{bob_id}", token=alice, json={"role": "member"})
+
     # org delete requires e-sign
     r = call("delete", f"/api/orgs/{org_id}", token=alice, json={"reason": "测试"})
     check("org delete without e-sign rejected", r.status_code == 400)

@@ -64,6 +64,16 @@ TRAINING_STATUSES = (TRAINING_ASSIGNED, TRAINING_SIGNED, TRAINING_VOIDED)
 TRAINING_MANAGE_ROLES = (ROLE_ORG_ADMIN, ROLE_SD)
 TRAINING_MATERIAL_TYPES = ("SOP", "试验方案", "仪器操作", "安全与合规", "其他")
 
+# Equipment ledger lifecycle: in_use -> maintenance (under repair/calibration)
+# -> retired (reason + e-signature, record kept forever). Calibration records
+# are append-only; voiding one (e-signed) is the correction path.
+EQUIP_IN_USE = "in_use"
+EQUIP_MAINTENANCE = "maintenance"
+EQUIP_RETIRED = "retired"
+EQUIP_STATUSES = (EQUIP_IN_USE, EQUIP_MAINTENANCE, EQUIP_RETIRED)
+EQUIP_MANAGE_ROLES = (ROLE_ORG_ADMIN, ROLE_SD)
+CAL_RESULTS = ("合格", "不合格", "限用")
+
 # Raw-data attachment whitelist (document / data / image formats seen in labs).
 ATTACHMENT_ALLOWED_EXTS = (
     "pdf", "csv", "txt", "md", "doc", "docx", "xls", "xlsx", "ppt", "pptx",
@@ -543,4 +553,112 @@ class TrainingRecord(Base, TimestampMixin, SoftDeleteMixin):
             "voidReason": self.void_reason,
             "createdAt": self.created_at.isoformat() if self.created_at else None,
             "updatedAt": self.updated_at.isoformat() if self.updated_at else None,
+        }
+
+
+class Equipment(Base, TimestampMixin, SoftDeleteMixin):
+    """GLP equipment/instrument ledger row: identity, location, custodian,
+    qualification dates (IQ/OQ/PQ) and the calibration/maintenance schedule.
+
+    Lifecycle: in_use -> maintenance -> retired (reason + e-signature; the row
+    is never deleted). `next_cal_date` / `next_maint_date` drive the overdue
+    reminders; an instrument past its calibration date must not be used for
+    GLP raw-data generation (surfaced as 超期 in the UI).
+    """
+    __tablename__ = "equipment"
+    __table_args__ = (
+        UniqueConstraint("org_id", "equip_no", name="uq_equipment_org_no"),
+        Index("ix_equipment_org", "org_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), nullable=False)
+    equip_no: Mapped[str] = mapped_column(String(64), nullable=False)
+    name: Mapped[str] = mapped_column(String(200), nullable=False)
+    model: Mapped[str] = mapped_column(String(120), default="", nullable=False)
+    manufacturer: Mapped[str] = mapped_column(String(120), default="", nullable=False)
+    serial_no: Mapped[str] = mapped_column(String(120), default="", nullable=False)
+    location: Mapped[str] = mapped_column(String(120), default="", nullable=False)
+    custodian: Mapped[str] = mapped_column(String(100), default="", nullable=False)
+    status: Mapped[str] = mapped_column(String(16), default=EQUIP_IN_USE, nullable=False)
+    purchase_date: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    commission_date: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    iq_date: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    oq_date: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    pq_date: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    last_cal_date: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    next_cal_date: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    next_maint_date: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    notes: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    retired_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    retire_reason: Mapped[str] = mapped_column(Text, default="", nullable=False)
+
+    FIELDS = ("name", "model", "manufacturer", "serial_no", "location",
+              "custodian", "status", "notes")
+    DATE_FIELDS = ("purchase_date", "commission_date", "iq_date", "oq_date",
+                   "pq_date", "next_cal_date", "next_maint_date")
+
+    def to_dict(self) -> dict:
+        d = {
+            "id": self.id,
+            "orgId": self.org_id,
+            "equipNo": self.equip_no,
+            "status": self.status,
+            "version": self.version,
+            "createdBy": self.created_by,
+            "retiredAt": self.retired_at.isoformat() if self.retired_at else None,
+            "retireReason": self.retire_reason,
+            "createdAt": self.created_at.isoformat() if self.created_at else None,
+            "updatedAt": self.updated_at.isoformat() if self.updated_at else None,
+        }
+        for f in self.FIELDS:
+            d[f] = getattr(self, f)
+        for f in self.DATE_FIELDS + ("last_cal_date",):
+            v = getattr(self, f)
+            d["".join(w.capitalize() if i else w for i, w in enumerate(f.split("_")))] = \
+                v.isoformat() if v else None
+        return d
+
+
+class CalibrationRecord(Base, TimestampMixin, SoftDeleteMixin):
+    """Append-only calibration/maintenance event for one instrument.
+
+    Creating a record also refreshes the instrument's last/next calibration
+    dates (audited). Voiding (reason + e-signature) is the only correction
+    path; a voided record no longer counts toward the schedule.
+    """
+    __tablename__ = "calibration_records"
+    __table_args__ = (Index("ix_calibration_equip", "equipment_id"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), nullable=False)
+    equipment_id: Mapped[int] = mapped_column(ForeignKey("equipment.id"), nullable=False)
+    kind: Mapped[str] = mapped_column(String(20), default="校准", nullable=False)
+    performed_date: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    due_date: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    result: Mapped[str] = mapped_column(String(20), default="合格", nullable=False)
+    certificate_no: Mapped[str] = mapped_column(String(120), default="", nullable=False)
+    agency: Mapped[str] = mapped_column(String(120), default="", nullable=False)
+    performer: Mapped[str] = mapped_column(String(100), default="", nullable=False)
+    notes: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    void_reason: Mapped[str] = mapped_column(Text, default="", nullable=False)
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "equipmentId": self.equipment_id,
+            "kind": self.kind,
+            "performedDate": self.performed_date.isoformat() if self.performed_date else None,
+            "dueDate": self.due_date.isoformat() if self.due_date else None,
+            "result": self.result,
+            "certificateNo": self.certificate_no,
+            "agency": self.agency,
+            "performer": self.performer,
+            "notes": self.notes,
+            "createdBy": self.created_by,
+            "voidReason": self.void_reason,
+            "createdAt": self.created_at.isoformat() if self.created_at else None,
         }
