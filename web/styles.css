@@ -122,6 +122,10 @@ body {
   font-size: 11.5px;
   color: var(--text-3);
 }
+.sidebar-footer .beian { margin-top: 4px; }
+.sidebar-footer .beian a { color: inherit; text-decoration: none; display: inline-flex; align-items: center; gap: 4px; }
+.sidebar-footer .beian a:hover { text-decoration: underline; }
+.beian-badge { width: 13px; height: 14px; }
 
 /* ── Main ───────────────────────────────── */
 .main { flex: 1; min-width: 0; display: flex; flex-direction: column; }

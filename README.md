@@ -166,7 +166,7 @@ GLP（良好实验室规范，NMPA / FDA 21 CFR Part 58 / OECD GLP）是设施�
 ### 备案说明
 
 - 前端站点（Cloudflare Pages，`web.aerobeats.xyz`）为境外静态托管；原 Cloudflare Worker AI 后端已退役，AI 与用户数据接口均在境内后端
-- 用户/组织后端部署在**境内阿里云**，公网域名 `hubapi.aerobeats.xyz`。`aerobeats.xyz` 的非经营性 ICP 备案**已完成**（备案号 `苏ICP备2026096272号-1`）；依规定还须在网站开通 30 日内到「全国互联网安全管理服务平台」(`beian.mps.gov.cn`) 做**公安联网备案**。两个备案号均须展示在网站底部（ICP 号已加入前端页脚并链接 `beian.miit.gov.cn`，公安号取得后补上）。具体步骤见 [`server/README.md`](server/README.md) 第 4 节
+- 用户/组织后端部署在**境内阿里云**，公网域名 `hubapi.aerobeats.xyz`。`aerobeats.xyz` 的非经营性 ICP 备案**已完成**（备案号 `苏ICP备2026096272号-1`）；依规定还须在网站开通 30 日内到「全国互联网安全管理服务平台」(`beian.mps.gov.cn`) 做**公安联网备案**。两个备案号均须展示在网站底部，**均已加入前端页脚**：ICP 号链接 `beian.miit.gov.cn`；公安备案号（`苏公网安备32011502014658号`，含公安徽标 `web/img/beian.png`）链接 `beian.mps.gov.cn` 查询页。具体步骤见 [`server/README.md`](server/README.md) 第 4 节
 
 ## 许可证
 
