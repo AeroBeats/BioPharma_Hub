@@ -1320,6 +1320,12 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 
 .rpt-st-maintenance { background: var(--amber-soft); color: var(--amber); }
 .rpt-st-retired { background: var(--surface-2); color: var(--text-3); font-weight: 500; }
 .eq-cal-voided td { color: var(--text-3); text-decoration: line-through; }
+.rpt-st-planned { background: var(--surface-2); color: var(--text-3); font-weight: 500; }
+.rpt-st-ongoing { background: var(--violet-soft); color: var(--violet); }
+.rpt-st-completed { background: var(--accent-soft); color: var(--accent); }
+.env-card { padding: 16px 18px; margin-bottom: 12px; }
+.env-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-top: 8px; }
+.env-val { font-family: var(--font-display); font-size: 18px; font-weight: 600; }
 @media (max-width: 640px) { .tr-grid2, .tr-grid3 { grid-template-columns: 1fr; } }
 .rpt-table { width: 100%; border-collapse: collapse; font-size: 13px; }
 .rpt-table th, .rpt-table td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--border); }

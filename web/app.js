@@ -12,6 +12,8 @@ import { renderReports } from "./lab-report.js";
 import { renderProtocols } from "./lab-protocol.js";
 import { renderTraining } from "./training.js";
 import { renderEquipment } from "./equipment.js";
+import { renderEnv } from "./env.js";
+import { renderStudies } from "./study.js";
 import { toast, renderMarkdown } from "./ui.js";
 
 // ── Utilities ─────────────────────────────────
@@ -60,6 +62,8 @@ const ROUTES = {
   protocols: { title: "实验方案", render: renderProtocols, auth: true },
   training: { title: "培训记录", render: renderTraining, auth: true },
   equipment: { title: "设备台账", render: renderEquipment, auth: true },
+  env: { title: "环境监控", render: renderEnv, auth: true },
+  studies: { title: "研究追溯", render: renderStudies, auth: true },
   admin: { title: "管理后台", render: renderAdmin, auth: true, super: true },
 };
 

@@ -9,8 +9,8 @@ from __future__ import annotations
 from flask import Blueprint, g, jsonify, request
 from sqlalchemy import select
 
-from audit import write_audit
-from models import InventoryItem, Organization, utcnow
+from audit import write_audit, verify_and_sign
+from models import InventoryItem, Organization, PrepRecord, User, utcnow, PREP_MANAGE_ROLES, ROLE_ORG_ADMIN, ROLE_QA, ROLE_SD
 from security import login_required, org_role, can_use_org_data
 
 bp = Blueprint("inventory", __name__, url_prefix="/api/orgs/<int:org_id>/inventory")
@@ -18,6 +18,7 @@ bp = Blueprint("inventory", __name__, url_prefix="/api/orgs/<int:org_id>/invento
 _MAXLEN = {
     "name": 200, "category": 40, "spec": 120, "qty": 40, "unit": 40,
     "location": 120, "expiry": 32, "low": 40, "vendor": 160, "batch": 120,
+    "received": 32, "opened": 32, "storage": 120,
 }
 
 
@@ -220,3 +221,97 @@ def bulk_delete(org_id: int):
         deleted += 1
     db.commit()
     return jsonify(ok=True, count=deleted)
+
+
+def _user_name(db, user_id) -> str:
+    if not user_id:
+        return ""
+    u = db.get(User, user_id)
+    return (u.display_name or u.username) if u else ""
+
+
+@bp.get("/preps")
+@login_required
+def list_preps(org_id: int):
+    db = g.db
+    _, err = _read_guard(db, org_id)
+    if err:
+        return err
+    rows = db.execute(
+        select(PrepRecord).where(PrepRecord.org_id == org_id,
+                                 PrepRecord.deleted_at.is_(None))
+        .order_by(PrepRecord.created_at.desc(), PrepRecord.id.desc())
+    ).scalars().all()
+    items = []
+    for r in rows:
+        d = r.to_dict()
+        d["createdByName"] = _user_name(db, r.created_by)
+        d["voided"] = bool(r.void_reason)
+        it = db.get(InventoryItem, r.item_id) if r.item_id else None
+        d["itemName"] = it.name if it else ""
+        d["itemBatch"] = it.batch if it else ""
+        items.append(d)
+    return jsonify(ok=True, items=items,
+                   canManage=org_role(db, g.user, org_id) in PREP_MANAGE_ROLES)
+
+
+@bp.post("/<int:item_id>/preps")
+@login_required
+def add_prep(org_id: int, item_id: int):
+    db = g.db
+    _, err = _write_guard(db, org_id)
+    if err:
+        return err
+    item = db.get(InventoryItem, item_id)
+    if item is None or item.is_deleted or item.org_id != org_id:
+        return jsonify(ok=False, error="库存条目不存在"), 404
+    data = request.get_json(silent=True) or {}
+    rec = PrepRecord(
+        org_id=org_id, item_id=item_id,
+        solution_name=str(data.get("solutionName", "")).strip()[:200] or item.name,
+        batch_no=str(data.get("batchNo", "")).strip()[:120] or item.batch,
+        prep_date=str(data.get("prepDate", "")).strip()[:32],
+        expiry_date=str(data.get("expiryDate", "")).strip()[:32],
+        concentration=str(data.get("concentration", "")).strip()[:80],
+        method=str(data.get("method", ""))[:20000],
+        created_by=g.user.id,
+    )
+    if not rec.solution_name:
+        return jsonify(ok=False, error="溶液名称不能为空"), 400
+    db.add(rec)
+    db.flush()
+    write_audit(db, actor=g.user, action="inventory.prep", entity_type="inventory_item",
+                entity_id=item_id, org_id=org_id, after=rec.to_dict(),
+                reason=f"配制 {rec.solution_name}（批号 {rec.batch_no or '无'}）")
+    db.commit()
+    return jsonify(ok=True, prep=rec.to_dict()), 201
+
+
+@bp.post("/preps/<int:prep_id>/void")
+@login_required
+def void_prep(org_id: int, prep_id: int):
+    db = g.db
+    _, err = _write_guard(db, org_id)
+    if err:
+        return err
+    if org_role(db, g.user, org_id) not in PREP_MANAGE_ROLES:
+        return jsonify(ok=False, error="仅 SD / 组织管理员可作废配制记录"), 403
+    rec = db.get(PrepRecord, prep_id)
+    if rec is None or rec.is_deleted or rec.org_id != org_id:
+        return jsonify(ok=False, error="配制记录不存在"), 404
+    if rec.void_reason:
+        return jsonify(ok=False, error="记录已作废"), 409
+    data = request.get_json(silent=True) or {}
+    reason = str(data.get("reason", "")).strip()[:2000]
+    if not reason:
+        return jsonify(ok=False, error="作废必须填写原因"), 400
+    if not verify_and_sign(db, user=g.user, password=str(data.get("password", "")),
+                           record_type="prep_record", record_id=rec.id,
+                           meaning="配制记录作废"):
+        return jsonify(ok=False, error="密码不正确，作废取消"), 400
+    rec.void_reason = reason
+    write_audit(db, actor=g.user, action="inventory.prep.void", entity_type="inventory_item",
+                entity_id=rec.item_id or 0, org_id=org_id, before=rec.to_dict(),
+                after={**rec.to_dict(), "voidReason": reason}, reason=reason)
+    db.commit()
+    return jsonify(ok=True, prep=rec.to_dict())

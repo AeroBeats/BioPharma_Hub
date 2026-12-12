@@ -29,9 +29,15 @@ def _migrate() -> None:
     from sqlalchemy import text
 
     if Config.IS_SQLITE:
-        stmts = ["ALTER TABLE study_reports ADD COLUMN protocol_id INTEGER"]
+        stmts = ["ALTER TABLE study_reports ADD COLUMN protocol_id INTEGER",
+                 "ALTER TABLE inventory_items ADD COLUMN received VARCHAR(32) DEFAULT '' NOT NULL",
+                 "ALTER TABLE inventory_items ADD COLUMN opened VARCHAR(32) DEFAULT '' NOT NULL",
+                 "ALTER TABLE inventory_items ADD COLUMN storage VARCHAR(120) DEFAULT '' NOT NULL"]
     else:
-        stmts = ["ALTER TABLE study_reports ADD COLUMN IF NOT EXISTS protocol_id INTEGER"]
+        stmts = ["ALTER TABLE study_reports ADD COLUMN IF NOT EXISTS protocol_id INTEGER",
+                 "ALTER TABLE inventory_items ADD COLUMN IF NOT EXISTS received VARCHAR(32) DEFAULT '' NOT NULL",
+                 "ALTER TABLE inventory_items ADD COLUMN IF NOT EXISTS opened VARCHAR(32) DEFAULT '' NOT NULL",
+                 "ALTER TABLE inventory_items ADD COLUMN IF NOT EXISTS storage VARCHAR(120) DEFAULT '' NOT NULL"]
     for s in stmts:
         try:
             with engine.begin() as conn:

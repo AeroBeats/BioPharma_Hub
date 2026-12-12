@@ -541,6 +541,90 @@ def main():
     check("equipment audit complete", all(a in actions for a in ("equipment.create", "equipment.update", "equipment.calibrate", "equipment.retire")), str(actions))
     r = call("patch", f"/api/orgs/{org_id}/members/{bob_id}", token=alice, json={"role": "member"})
 
+    # ── Reagent compliance: received/opened/storage + prep records ────
+    r = call("post", f"/api/orgs/{org_id}/inventory", token=alice,
+             json={"name": "甲醇（色谱级）", "category": "试剂", "batch": "LOT2026A",
+                   "expiry": "2027-12-31", "received": "2026-11-01",
+                   "opened": "2026-12-01", "storage": "阴凉柜 2-8°C 避光"})
+    check("create reagent with compliance fields", r.status_code in (200, 201), str(body(r)))
+    inv = body(r).get("item") or body(r).get("inventory") or {}
+    inv_id = inv.get("id")
+    check("reagent compliance fields round-trip", inv.get("received") == "2026-11-01"
+          and inv.get("opened") == "2026-12-01" and inv.get("storage").startswith("阴凉柜"), str(inv))
+    r = call("post", f"/api/orgs/{org_id}/inventory/{inv_id}/preps", token=bob,
+             json={"solutionName": "50% 甲醇水溶液", "concentration": "50%",
+                   "prepDate": "2026-12-10", "expiryDate": "2027-01-10", "method": "量取甲醇 500 mL 定容至 1 L"})
+    check("member can record prep", r.status_code == 201, str(body(r)))
+    prep_id = body(r).get("prep", {}).get("id")
+    r = call("post", f"/api/orgs/{org_id}/inventory/preps/{prep_id}/void", token=bob,
+             json={"reason": "记错", "password": "bobpass123"})
+    check("member cannot void prep", r.status_code == 403)
+    r = call("post", f"/api/orgs/{org_id}/inventory/preps/{prep_id}/void", token=alice,
+             json={"password": "alicepass1"})
+    check("void prep without reason rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/inventory/preps/{prep_id}/void", token=alice,
+             json={"reason": "浓度计算错误", "password": "alicepass1"})
+    check("void prep ok", r.status_code == 200 and body(r).get("prep", {}).get("voidReason") == "浓度计算错误")
+
+    # ── Environmental monitoring ──────────────────────────────────────
+    r = call("post", f"/api/orgs/{org_id}/env/areas", token=bob, json={"name": "动物房"})
+    check("member cannot create env area", r.status_code == 403)
+    r = call("post", f"/api/orgs/{org_id}/env/areas", token=alice,
+             json={"name": "动物房", "tempMin": 20, "tempMax": 26, "rhMin": 40, "rhMax": 70, "intervalHours": 12})
+    check("create env area", r.status_code == 201, str(body(r)))
+    area_id = body(r).get("area", {}).get("id")
+    r = call("post", f"/api/orgs/{org_id}/env/areas/{area_id}/readings", token=bob, json={"temp": 30.5, "rh": 55})
+    check("out-of-range reading flagged", r.status_code == 201 and len(body(r).get("outOfRange", [])) == 1, str(body(r)))
+    rd_id = body(r).get("reading", {}).get("id")
+    r = call("get", f"/api/orgs/{org_id}/env", token=alice)
+    area = next((a for a in body(r).get("items", []) if a["id"] == area_id), {})
+    check("area shows out-of-range latest", area.get("outOfRange") and area.get("readingOverdue") is False, str(area))
+    r = call("post", f"/api/orgs/{org_id}/env/readings/{rd_id}/void", token=alice, json={"password": "alicepass1"})
+    check("void reading without reason rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/env/readings/{rd_id}/void", token=alice,
+             json={"reason": "探头故障误报", "password": "alicepass1"})
+    check("void reading ok", r.status_code == 200)
+    r = call("get", f"/api/orgs/{org_id}/env", token=alice)
+    area = next((a for a in body(r).get("items", []) if a["id"] == area_id), {})
+    check("voided reading no longer counts", area.get("lastReading") is None and area.get("readingOverdue") is True, str(area))
+    r = call("get", f"/api/orgs/{org_id}/env/areas/{area_id}/audit", token=bob)
+    check("member cannot read env audit", r.status_code == 403)
+
+    # ── Study entity + traceability chain ─────────────────────────────
+    r = call("post", f"/api/orgs/{org_id}/studies", token=bob, json={"title": "x"})
+    check("member cannot create study", r.status_code == 403)
+    r = call("post", f"/api/orgs/{org_id}/studies", token=alice,
+             json={"title": "BPH-2026 28 天毒性试验", "protocolId": prot_id, "sdId": alice_id,
+                   "startDate": "2026-12-15"})
+    check("create study with protocol", r.status_code == 201, str(body(r)))
+    st = body(r).get("study", {})
+    st_id = st.get("id")
+    check("study_no format", str(st.get("studyNo", "")).startswith(f"ST-{org_code}-"), str(st.get("studyNo")))
+    r = call("get", f"/api/orgs/{org_id}/studies/{st_id}", token=alice)
+    check("protocol auto-linked", any(l["linkType"] == "protocol" and prot_id == l["refId"] for l in body(r).get("links", [])), str(body(r).get("links")))
+    r = call("post", f"/api/orgs/{org_id}/studies/{st_id}/links", token=alice,
+             json={"linkType": "operator", "refId": bob_id})
+    check("link operator", r.status_code == 201 and "bob" in body(r).get("link", {}).get("snapshot", ""), str(body(r)))
+    r = call("post", f"/api/orgs/{org_id}/studies/{st_id}/links", token=alice,
+             json={"linkType": "reagent", "refId": inv_id})
+    check("link reagent lot snapshot", r.status_code == 201 and "LOT2026A" in body(r).get("link", {}).get("snapshot", ""), str(body(r)))
+    r = call("post", f"/api/orgs/{org_id}/studies/{st_id}/links", token=alice,
+             json={"linkType": "equipment", "refId": eq_id})
+    check("link equipment", r.status_code == 201 and body(r).get("link", {}).get("snapshot", "").startswith("EQ-"), str(body(r)))
+    r = call("post", f"/api/orgs/{org_id}/studies/{st_id}/links", token=alice,
+             json={"linkType": "report", "refId": rpt_id})
+    check("link report", r.status_code == 201)
+    r = call("get", f"/api/orgs/{org_id}/studies/{st_id}/trace", token=alice)
+    trc = body(r)
+    op = next((o for o in trc.get("operators", []) if o["userId"] == bob_id), {})
+    check("operator qualification from signed training", op.get("qualifiedForProtocol") is True, str(op))
+    rep = next((x for x in trc.get("reports", []) if x["reportId"] == rpt_id), {})
+    check("trace includes raw-data attachments", isinstance(rep.get("attachments"), list), str(rep))
+    r = call("patch", f"/api/orgs/{org_id}/studies/{st_id}", token=alice, json={"status": "ongoing"})
+    check("study status transition", r.status_code == 200 and body(r).get("study", {}).get("status") == "ongoing")
+    r = call("get", f"/api/orgs/{org_id}/studies/{st_id}/audit", token=bob)
+    check("member cannot read study audit", r.status_code == 403)
+
     # org delete requires e-sign
     r = call("delete", f"/api/orgs/{org_id}", token=alice, json={"reason": "测试"})
     check("org delete without e-sign rejected", r.status_code == 400)

@@ -17,8 +17,8 @@ const STORE_KEY = "bph_lab_inventory_v1";
 const BOM = String.fromCharCode(0xfeff);
 const stripBOM = (s) => (s.charCodeAt(0) === 0xfeff ? s.slice(1) : s);
 const CATEGORIES = ["试剂", "酶", "耗材", "菌株/细胞", "质粒/载体", "其他"];
-const CSV_HEADERS = ["名称", "类别", "规格", "数量", "单位", "位置", "有效期", "低库存阈值", "备注", "厂家", "生产批次"];
-const ITEM_FIELDS = ["name", "category", "spec", "qty", "unit", "location", "expiry", "low", "note", "vendor", "batch"];
+const CSV_HEADERS = ["名称", "类别", "规格", "数量", "单位", "位置", "有效期", "低库存阈值", "备注", "厂家", "生产批次", "接收日期", "开瓶/启用日期", "储存条件"];
+const ITEM_FIELDS = ["name", "category", "spec", "qty", "unit", "location", "expiry", "low", "note", "vendor", "batch", "received", "opened", "storage"];
 
 const invState = {
   items: load(), query: "", category: "全部", editing: null, formOpen: false,
@@ -304,7 +304,7 @@ function _paint(container) {
       <div class="inv-table-wrap">
         ${items.length ? `
         <table class="inv-table">
-          <thead><tr>${writable ? `<th class="inv-check-col"><input type="checkbox" id="inv-sel-all" aria-label="全选当前列表" ${items.length && items.every((i) => invState.selected.has(i.id)) ? "checked" : ""} /></th>` : ""}<th>名称</th><th>类别</th><th>规格</th><th>厂家</th><th>生产批次</th><th>数量</th><th>位置</th><th>有效期</th><th>状态</th><th></th></tr></thead>
+          <thead><tr>${writable ? `<th class="inv-check-col"><input type="checkbox" id="inv-sel-all" aria-label="全选当前列表" ${items.length && items.every((i) => invState.selected.has(i.id)) ? "checked" : ""} /></th>` : ""}<th>名称</th><th>类别</th><th>规格</th><th>厂家</th><th>生产批次</th><th>数量</th><th>位置</th><th>有效期</th><th>开瓶/储存</th><th>状态</th><th></th></tr></thead>
           <tbody>
             ${items.map((i) => {
               const st = itemStatus(i);
@@ -318,6 +318,7 @@ function _paint(container) {
                 <td class="input-mono">${esc(String(i.qty))} ${esc(i.unit)}</td>
                 <td>${esc(i.location)}</td>
                 <td class="input-mono">${esc(i.expiry) || "—"}</td>
+                <td>${i.opened ? `<span class="input-mono">${esc(i.opened)} 开瓶</span><br>` : ""}${i.storage ? `<span class="hint">${esc(i.storage)}</span>` : ""}${!i.opened && !i.storage ? "—" : ""}</td>
                 <td><span class="inv-badge inv-badge-${st.cls}">${st.label}</span></td>
                 <td class="inv-ops">
                   ${writable ? `<button class="btn btn-sm btn-ghost" data-edit="${i.id}">编辑</button>
@@ -619,6 +620,9 @@ function renderForm(container) {
         <div class="field"><label>生产批次</label><input class="input input-mono" name="batch" value="${esc(it.batch || "")}" placeholder="如 Lot 1234567" /></div>
         <div class="field"><label>位置</label><input class="input" name="location" value="${esc(it.location || "")}" placeholder="如 -20℃ 冰箱 A2 层" /></div>
         <div class="field"><label>有效期</label><input class="input input-mono" name="expiry" type="date" value="${esc(it.expiry || "")}" /></div>
+        <div class="field"><label>接收日期</label><input class="input input-mono" name="received" type="date" value="${esc(it.received || "")}" /></div>
+        <div class="field"><label>开瓶/启用日期</label><input class="input input-mono" name="opened" type="date" value="${esc(it.opened || "")}" /></div>
+        <div class="field"><label>储存条件</label><input class="input" name="storage" value="${esc(it.storage || "")}" placeholder="如 2-8°C 避光 / -20°C" /></div>
         <div class="field"><label>低库存阈值</label><input class="input input-mono" name="low" type="number" step="any" min="0" value="${esc(it.low ?? "")}" placeholder="数量≤该值时提醒" /></div>
         <div class="field inv-form-note"><label>备注</label><input class="input" name="note" value="${esc(it.note || "")}" /></div>
       </div>
@@ -695,7 +699,7 @@ function downloadCSV(rows, filename) {
 function exportItems(items, filename) {
   const rows = [CSV_HEADERS.join(",")];
   for (const i of items) {
-    rows.push([i.name, i.category, i.spec, i.qty, i.unit, i.location, i.expiry, i.low, i.note, i.vendor, i.batch].map(csvEscape).join(","));
+    rows.push([i.name, i.category, i.spec, i.qty, i.unit, i.location, i.expiry, i.low, i.note, i.vendor, i.batch, i.received, i.opened, i.storage].map(csvEscape).join(","));
   }
   downloadCSV(rows, filename);
 }
@@ -761,6 +765,9 @@ function rowsToItems(rows) {
       note: get(r, "备注"),
       vendor: get(r, "厂家"),
       batch: get(r, "生产批次"),
+      received: get(r, "接收日期"),
+      opened: get(r, "开瓶/启用日期"),
+      storage: get(r, "储存条件"),
     });
     added++;
   }

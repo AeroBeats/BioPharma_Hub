@@ -229,8 +229,13 @@ class InventoryItem(Base, TimestampMixin, SoftDeleteMixin):
     created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
 
     # Field names accepted from the API / CSV, mapped to columns.
+    received: Mapped[str] = mapped_column(String(32), default="", nullable=False)
+    opened: Mapped[str] = mapped_column(String(32), default="", nullable=False)
+    storage: Mapped[str] = mapped_column(String(120), default="", nullable=False)
+
     FIELDS = ("name", "category", "spec", "qty", "unit", "location",
-              "expiry", "low", "note", "vendor", "batch")
+              "expiry", "low", "note", "vendor", "batch",
+              "received", "opened", "storage")
 
     def to_dict(self) -> dict:
         return {
@@ -247,6 +252,9 @@ class InventoryItem(Base, TimestampMixin, SoftDeleteMixin):
             "note": self.note,
             "vendor": self.vendor,
             "batch": self.batch,
+            "received": self.received,
+            "opened": self.opened,
+            "storage": self.storage,
             "version": self.version,
             "createdBy": self.created_by,
             "createdAt": self.created_at.isoformat() if self.created_at else None,
@@ -660,5 +668,196 @@ class CalibrationRecord(Base, TimestampMixin, SoftDeleteMixin):
             "notes": self.notes,
             "createdBy": self.created_by,
             "voidReason": self.void_reason,
+            "createdAt": self.created_at.isoformat() if self.created_at else None,
+        }
+
+
+# Solution preparation records: append-only; void (reason + e-sign) corrects.
+PREP_MANAGE_ROLES = (ROLE_ORG_ADMIN, ROLE_SD)
+
+# Environmental monitoring: areas define the acceptance limits and the maximum
+# gap between readings; readings are append-only server-timestamped events.
+ENV_MANAGE_ROLES = (ROLE_ORG_ADMIN, ROLE_SD)
+
+# Study lifecycle: planned -> ongoing -> completed. Links are append-only and
+# carry a denormalized snapshot (lot no / protocol version / equipment no /
+# name) so the traceability chain survives later edits of the source records.
+STUDY_PLANNED = "planned"
+STUDY_ONGOING = "ongoing"
+STUDY_COMPLETED = "completed"
+STUDY_STATUSES = (STUDY_PLANNED, STUDY_ONGOING, STUDY_COMPLETED)
+STUDY_MANAGE_ROLES = (ROLE_ORG_ADMIN, ROLE_SD)
+STUDY_LINK_TYPES = ("protocol", "reagent", "equipment", "operator", "report")
+
+
+class PrepRecord(Base, TimestampMixin, SoftDeleteMixin):
+    """Solution/reagent preparation record (GLP: 配制记录).
+
+    Append-only: who prepared what from which lot, concentration, method and
+    the use-by date. Voiding (reason + e-signature) is the correction path.
+    """
+    __tablename__ = "prep_records"
+    __table_args__ = (Index("ix_prep_org", "org_id"), Index("ix_prep_item", "item_id"))
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), nullable=False)
+    item_id: Mapped[int | None] = mapped_column(ForeignKey("inventory_items.id"), nullable=True)
+    solution_name: Mapped[str] = mapped_column(String(200), nullable=False)
+    batch_no: Mapped[str] = mapped_column(String(120), default="", nullable=False)
+    prep_date: Mapped[str] = mapped_column(String(32), default="", nullable=False)
+    expiry_date: Mapped[str] = mapped_column(String(32), default="", nullable=False)
+    concentration: Mapped[str] = mapped_column(String(80), default="", nullable=False)
+    method: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    void_reason: Mapped[str] = mapped_column(Text, default="", nullable=False)
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "itemId": self.item_id,
+            "solutionName": self.solution_name,
+            "batchNo": self.batch_no,
+            "prepDate": self.prep_date,
+            "expiryDate": self.expiry_date,
+            "concentration": self.concentration,
+            "method": self.method,
+            "createdBy": self.created_by,
+            "voidReason": self.void_reason,
+            "createdAt": self.created_at.isoformat() if self.created_at else None,
+        }
+
+
+class EnvArea(Base, TimestampMixin, SoftDeleteMixin):
+    """Monitored environment area with acceptance limits (temp °C, RH %) and
+    the maximum allowed gap between two readings (GLP 环境监控)."""
+    __tablename__ = "env_areas"
+    __table_args__ = (Index("ix_env_area_org", "org_id"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), nullable=False)
+    name: Mapped[str] = mapped_column(String(120), nullable=False)
+    temp_min: Mapped[float | None] = mapped_column(nullable=True)
+    temp_max: Mapped[float | None] = mapped_column(nullable=True)
+    rh_min: Mapped[float | None] = mapped_column(nullable=True)
+    rh_max: Mapped[float | None] = mapped_column(nullable=True)
+    interval_hours: Mapped[int] = mapped_column(Integer, default=24, nullable=False)
+    note: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "orgId": self.org_id,
+            "name": self.name,
+            "tempMin": self.temp_min,
+            "tempMax": self.temp_max,
+            "rhMin": self.rh_min,
+            "rhMax": self.rh_max,
+            "intervalHours": self.interval_hours,
+            "note": self.note,
+            "createdAt": self.created_at.isoformat() if self.created_at else None,
+        }
+
+
+class EnvReading(Base, TimestampMixin, SoftDeleteMixin):
+    """Append-only temperature/humidity reading. recorded_at is server time
+    (Contemporaneous); voiding (reason + e-signature) is the correction path."""
+    __tablename__ = "env_readings"
+    __table_args__ = (Index("ix_env_reading_area", "area_id"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), nullable=False)
+    area_id: Mapped[int] = mapped_column(ForeignKey("env_areas.id"), nullable=False)
+    temp: Mapped[float | None] = mapped_column(nullable=True)
+    rh: Mapped[float | None] = mapped_column(nullable=True)
+    recorded_at: Mapped[dt.datetime] = mapped_column(DateTime(timezone=True), default=utcnow, nullable=False)
+    note: Mapped[str] = mapped_column(String(500), default="", nullable=False)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    void_reason: Mapped[str] = mapped_column(Text, default="", nullable=False)
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "areaId": self.area_id,
+            "temp": self.temp,
+            "rh": self.rh,
+            "recordedAt": self.recorded_at.isoformat() if self.recorded_at else None,
+            "note": self.note,
+            "createdBy": self.created_by,
+            "voidReason": self.void_reason,
+            "createdAt": self.created_at.isoformat() if self.created_at else None,
+        }
+
+
+class Study(Base, TimestampMixin, SoftDeleteMixin):
+    """GLP study entity: ties an approved protocol, its study director and —
+    via append-only StudyLinks — every reagent lot, instrument, operator and
+    report used, forming the full traceability chain
+    (study → protocol version → lot → instrument → operator → raw data)."""
+    __tablename__ = "studies"
+    __table_args__ = (
+        UniqueConstraint("org_id", "study_no", name="uq_study_org_no"),
+        Index("ix_study_org", "org_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), nullable=False)
+    study_no: Mapped[str] = mapped_column(String(64), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    protocol_id: Mapped[int | None] = mapped_column(ForeignKey("study_protocols.id"), nullable=True)
+    sd_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    status: Mapped[str] = mapped_column(String(16), default=STUDY_PLANNED, nullable=False)
+    start_date: Mapped[str] = mapped_column(String(32), default="", nullable=False)
+    end_date: Mapped[str] = mapped_column(String(32), default="", nullable=False)
+    summary: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+
+    FIELDS = ("title", "summary")
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "orgId": self.org_id,
+            "studyNo": self.study_no,
+            "title": self.title,
+            "protocolId": self.protocol_id,
+            "sdId": self.sd_id,
+            "status": self.status,
+            "startDate": self.start_date,
+            "endDate": self.end_date,
+            "summary": self.summary,
+            "version": self.version,
+            "createdBy": self.created_by,
+            "createdAt": self.created_at.isoformat() if self.created_at else None,
+            "updatedAt": self.updated_at.isoformat() if self.updated_at else None,
+        }
+
+
+class StudyLink(Base, TimestampMixin, SoftDeleteMixin):
+    """Append-only traceability edge. `snapshot` freezes the human-readable
+    identity (lot no / protocol version / equipment no / person name / report
+    no) at link time so the chain stays truthful after later edits."""
+    __tablename__ = "study_links"
+    __table_args__ = (Index("ix_study_link_study", "study_id"),)
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), nullable=False)
+    study_id: Mapped[int] = mapped_column(ForeignKey("studies.id"), nullable=False)
+    link_type: Mapped[str] = mapped_column(String(20), nullable=False)
+    ref_id: Mapped[int] = mapped_column(Integer, nullable=False)
+    snapshot: Mapped[str] = mapped_column(String(300), default="", nullable=False)
+    note: Mapped[str] = mapped_column(String(500), default="", nullable=False)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "studyId": self.study_id,
+            "linkType": self.link_type,
+            "refId": self.ref_id,
+            "snapshot": self.snapshot,
+            "note": self.note,
+            "createdBy": self.created_by,
             "createdAt": self.created_at.isoformat() if self.created_at else None,
         }

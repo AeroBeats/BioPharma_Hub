@@ -52,6 +52,8 @@ def create_app() -> Flask:
     from routes.ai import bp as ai_bp
     from routes.training import bp as training_bp
     from routes.equipment import bp as equipment_bp
+    from routes.env import bp as env_bp
+    from routes.studies import bp as studies_bp
     app.register_blueprint(auth_bp)
     app.register_blueprint(orgs_bp)
     app.register_blueprint(admin_bp)
@@ -61,6 +63,8 @@ def create_app() -> Flask:
     app.register_blueprint(ai_bp)
     app.register_blueprint(training_bp)
     app.register_blueprint(equipment_bp)
+    app.register_blueprint(env_bp)
+    app.register_blueprint(studies_bp)
 
     @app.get("/health")
     def health():
