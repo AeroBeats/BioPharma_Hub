@@ -812,6 +812,8 @@ class Study(Base, TimestampMixin, SoftDeleteMixin):
     summary: Mapped[str] = mapped_column(Text, default="", nullable=False)
     version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
     created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    archived_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    archive_reason: Mapped[str] = mapped_column(String(2000), default="", nullable=False)
 
     FIELDS = ("title", "summary")
 
@@ -829,6 +831,9 @@ class Study(Base, TimestampMixin, SoftDeleteMixin):
             "summary": self.summary,
             "version": self.version,
             "createdBy": self.created_by,
+            "archived": bool(self.archived_at),
+            "archivedAt": self.archived_at.isoformat() if self.archived_at else None,
+            "archiveReason": self.archive_reason,
             "createdAt": self.created_at.isoformat() if self.created_at else None,
             "updatedAt": self.updated_at.isoformat() if self.updated_at else None,
         }
@@ -860,4 +865,153 @@ class StudyLink(Base, TimestampMixin, SoftDeleteMixin):
             "note": self.note,
             "createdBy": self.created_by,
             "createdAt": self.created_at.isoformat() if self.created_at else None,
+        }
+
+
+QA_DEVIATION = "deviation"
+QA_NONCONFORMANCE = "nonconformance"
+QA_CAPA = "capa"
+QA_FINDING = "finding"
+QA_KINDS = (QA_DEVIATION, QA_NONCONFORMANCE, QA_CAPA, QA_FINDING)
+QA_OPEN = "open"
+QA_INVESTIGATING = "investigating"
+QA_REVIEWING = "reviewing"
+QA_CLOSED = "closed"
+QA_STATUSES = (QA_OPEN, QA_INVESTIGATING, QA_REVIEWING, QA_CLOSED)
+QA_SEVERITIES = ("minor", "major", "critical")
+QA_REVIEW_ROLES = (ROLE_ORG_ADMIN, ROLE_QA)
+QA_ADVANCE_ROLES = (ROLE_ORG_ADMIN, ROLE_QA, ROLE_SD)
+QA_PLAN_PLANNED = "planned"
+QA_PLAN_COMPLETED = "completed"
+QA_PLAN_STATUSES = (QA_PLAN_PLANNED, QA_PLAN_COMPLETED)
+QA_ENTITY_TYPES = ("study", "protocol", "report", "equipment", "reagent", "env", "training", "other")
+
+RETENTION_RECORD_TYPES = ("study", "report", "protocol", "equipment", "training", "env", "qa")
+RETENTION_MANAGE_ROLES = (ROLE_ORG_ADMIN, ROLE_SD)
+
+
+class QAPlan(Base, TimestampMixin, SoftDeleteMixin):
+    """Scheduled QA audit plan (GLP 审计计划). Findings are QACases with
+    kind=finding linked back via plan_id."""
+    __tablename__ = "qa_plans"
+    __table_args__ = (
+        UniqueConstraint("org_id", "plan_no", name="uq_qa_plan_org_no"),
+        Index("ix_qa_plan_org", "org_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), nullable=False)
+    plan_no: Mapped[str] = mapped_column(String(64), nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    scope: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    planned_date: Mapped[str] = mapped_column(String(32), default="", nullable=False)
+    auditor_id: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+    status: Mapped[str] = mapped_column(String(16), default=QA_PLAN_PLANNED, nullable=False)
+    completed_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "orgId": self.org_id,
+            "planNo": self.plan_no,
+            "title": self.title,
+            "scope": self.scope,
+            "plannedDate": self.planned_date,
+            "auditorId": self.auditor_id,
+            "status": self.status,
+            "completedAt": self.completed_at.isoformat() if self.completed_at else None,
+            "version": self.version,
+            "createdBy": self.created_by,
+            "createdAt": self.created_at.isoformat() if self.created_at else None,
+            "updatedAt": self.updated_at.isoformat() if self.updated_at else None,
+        }
+
+
+class QACase(Base, TimestampMixin, SoftDeleteMixin):
+    """Deviation / nonconformance / CAPA / audit finding (GLP QA 审核工作流).
+
+    Lifecycle: open → investigating → reviewing → closed. Closing is QA-only
+    and requires a reason plus an e-signature; every step is audited. The
+    linked entity is a loose reference (type + free-text snapshot) so a case
+    can point at any record without a hard FK.
+    """
+    __tablename__ = "qa_cases"
+    __table_args__ = (
+        UniqueConstraint("org_id", "case_no", name="uq_qa_case_org_no"),
+        Index("ix_qa_case_org", "org_id"),
+        Index("ix_qa_case_plan", "plan_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), nullable=False)
+    case_no: Mapped[str] = mapped_column(String(64), nullable=False)
+    plan_id: Mapped[int | None] = mapped_column(ForeignKey("qa_plans.id"), nullable=True)
+    kind: Mapped[str] = mapped_column(String(24), default=QA_DEVIATION, nullable=False)
+    title: Mapped[str] = mapped_column(String(200), nullable=False)
+    description: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    entity_type: Mapped[str] = mapped_column(String(24), default="", nullable=False)
+    entity_ref: Mapped[str] = mapped_column(String(300), default="", nullable=False)
+    severity: Mapped[str] = mapped_column(String(16), default="minor", nullable=False)
+    status: Mapped[str] = mapped_column(String(16), default=QA_OPEN, nullable=False)
+    investigation: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    corrective_action: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    close_reason: Mapped[str] = mapped_column(Text, default="", nullable=False)
+    closed_at: Mapped[dt.datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    raised_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "orgId": self.org_id,
+            "caseNo": self.case_no,
+            "planId": self.plan_id,
+            "kind": self.kind,
+            "title": self.title,
+            "description": self.description,
+            "entityType": self.entity_type,
+            "entityRef": self.entity_ref,
+            "severity": self.severity,
+            "status": self.status,
+            "investigation": self.investigation,
+            "correctiveAction": self.corrective_action,
+            "closeReason": self.close_reason,
+            "closedAt": self.closed_at.isoformat() if self.closed_at else None,
+            "version": self.version,
+            "raisedBy": self.raised_by,
+            "createdAt": self.created_at.isoformat() if self.created_at else None,
+            "updatedAt": self.updated_at.isoformat() if self.updated_at else None,
+        }
+
+
+class RetentionPolicy(Base, TimestampMixin, SoftDeleteMixin):
+    """Per-record-type retention period (GLP 记录保留). Archived records stay
+    read-only but visible to org members (受控访问)."""
+    __tablename__ = "retention_policies"
+    __table_args__ = (
+        UniqueConstraint("org_id", "record_type", name="uq_retention_org_type"),
+        Index("ix_retention_org", "org_id"),
+    )
+
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    org_id: Mapped[int] = mapped_column(ForeignKey("organizations.id"), nullable=False)
+    record_type: Mapped[str] = mapped_column(String(32), nullable=False)
+    retention_years: Mapped[int] = mapped_column(Integer, default=10, nullable=False)
+    note: Mapped[str] = mapped_column(String(2000), default="", nullable=False)
+    version: Mapped[int] = mapped_column(Integer, default=1, nullable=False)
+    created_by: Mapped[int | None] = mapped_column(ForeignKey("users.id"), nullable=True)
+
+    def to_dict(self) -> dict:
+        return {
+            "id": self.id,
+            "orgId": self.org_id,
+            "recordType": self.record_type,
+            "retentionYears": self.retention_years,
+            "note": self.note,
+            "version": self.version,
+            "createdBy": self.created_by,
+            "createdAt": self.created_at.isoformat() if self.created_at else None,
+            "updatedAt": self.updated_at.isoformat() if self.updated_at else None,
         }

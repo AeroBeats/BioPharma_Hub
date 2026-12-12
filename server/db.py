@@ -32,12 +32,16 @@ def _migrate() -> None:
         stmts = ["ALTER TABLE study_reports ADD COLUMN protocol_id INTEGER",
                  "ALTER TABLE inventory_items ADD COLUMN received VARCHAR(32) DEFAULT '' NOT NULL",
                  "ALTER TABLE inventory_items ADD COLUMN opened VARCHAR(32) DEFAULT '' NOT NULL",
-                 "ALTER TABLE inventory_items ADD COLUMN storage VARCHAR(120) DEFAULT '' NOT NULL"]
+                 "ALTER TABLE inventory_items ADD COLUMN storage VARCHAR(120) DEFAULT '' NOT NULL",
+                 "ALTER TABLE studies ADD COLUMN archived_at DATETIME",
+                 "ALTER TABLE studies ADD COLUMN archive_reason VARCHAR(2000) DEFAULT '' NOT NULL"]
     else:
         stmts = ["ALTER TABLE study_reports ADD COLUMN IF NOT EXISTS protocol_id INTEGER",
                  "ALTER TABLE inventory_items ADD COLUMN IF NOT EXISTS received VARCHAR(32) DEFAULT '' NOT NULL",
                  "ALTER TABLE inventory_items ADD COLUMN IF NOT EXISTS opened VARCHAR(32) DEFAULT '' NOT NULL",
-                 "ALTER TABLE inventory_items ADD COLUMN IF NOT EXISTS storage VARCHAR(120) DEFAULT '' NOT NULL"]
+                 "ALTER TABLE inventory_items ADD COLUMN IF NOT EXISTS storage VARCHAR(120) DEFAULT '' NOT NULL",
+                 "ALTER TABLE studies ADD COLUMN IF NOT EXISTS archived_at TIMESTAMP WITH TIME ZONE",
+                 "ALTER TABLE studies ADD COLUMN IF NOT EXISTS archive_reason VARCHAR(2000) DEFAULT '' NOT NULL"]
     for s in stmts:
         try:
             with engine.begin() as conn:

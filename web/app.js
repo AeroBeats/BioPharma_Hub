@@ -14,6 +14,8 @@ import { renderTraining } from "./training.js";
 import { renderEquipment } from "./equipment.js";
 import { renderEnv } from "./env.js";
 import { renderStudies } from "./study.js";
+import { renderQA } from "./qa.js";
+import { renderArchive } from "./archive.js";
 import { toast, renderMarkdown } from "./ui.js";
 
 // ── Utilities ─────────────────────────────────
@@ -64,6 +66,8 @@ const ROUTES = {
   equipment: { title: "设备台账", render: renderEquipment, auth: true },
   env: { title: "环境监控", render: renderEnv, auth: true },
   studies: { title: "研究追溯", render: renderStudies, auth: true },
+  qa: { title: "QA 审核", render: renderQA, auth: true },
+  archive: { title: "记录归档", render: renderArchive, auth: true },
   admin: { title: "管理后台", render: renderAdmin, auth: true, super: true },
 };
 

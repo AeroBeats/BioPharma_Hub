@@ -625,6 +625,94 @@ def main():
     r = call("get", f"/api/orgs/{org_id}/studies/{st_id}/audit", token=bob)
     check("member cannot read study audit", r.status_code == 403)
 
+    # ── QA workflow: plans, deviation/CAPA cases, signed closure ──────
+    r = call("post", f"/api/orgs/{org_id}/qa/plans", token=bob, json={"title": "x"})
+    check("member cannot create audit plan", r.status_code == 403)
+    r = call("post", f"/api/orgs/{org_id}/qa/plans", token=alice,
+             json={"title": "2026 年度 GLP 内部审计", "scope": "全设施", "plannedDate": "2026-12-20"})
+    check("create audit plan", r.status_code == 201 and body(r).get("plan", {}).get("planNo", "").startswith(f"QAP-{org_code}-"), str(body(r)))
+    plan_id = body(r).get("plan", {}).get("id")
+    r = call("post", f"/api/orgs/{org_id}/qa/cases", token=bob,
+             json={"kind": "bad-kind", "title": "无效类型"})
+    check("case with invalid kind rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/qa/cases", token=bob,
+             json={"kind": "deviation", "title": "动物房温度超限偏差", "description": "12-10 温度 30.5°C 超上限",
+                   "severity": "major", "entityType": "env", "entityRef": "动物房", "planId": plan_id})
+    check("member raises deviation case", r.status_code == 201 and body(r).get("case", {}).get("caseNo", "").startswith(f"QA-{org_code}-"), str(body(r)))
+    case_id = body(r).get("case", {}).get("id")
+    r = call("post", f"/api/orgs/{org_id}/qa/cases/{case_id}/transition", token=bob,
+             json={"status": "reviewing"})
+    check("skip transition rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/qa/cases/{case_id}/transition", token=bob,
+             json={"status": "investigating"})
+    check("member cannot advance case", r.status_code == 403)
+    r = call("post", f"/api/orgs/{org_id}/qa/cases/{case_id}/transition", token=alice,
+             json={"status": "investigating", "note": "空调机组故障，已报修"})
+    check("advance to investigating sets investigation", r.status_code == 200
+          and body(r).get("case", {}).get("investigation") == "空调机组故障，已报修", str(body(r)))
+    r = call("post", f"/api/orgs/{org_id}/qa/cases/{case_id}/transition", token=alice,
+             json={"status": "reviewing", "note": "更换压缩机并复测三天合格"})
+    check("advance to reviewing sets corrective action", r.status_code == 200
+          and body(r).get("case", {}).get("correctiveAction") == "更换压缩机并复测三天合格", str(body(r)))
+    r = call("post", f"/api/orgs/{org_id}/qa/cases/{case_id}/transition", token=bob,
+             json={"status": "closed", "reason": "r", "password": "bobpass123"})
+    check("member cannot close case", r.status_code == 403)
+    r = call("post", f"/api/orgs/{org_id}/qa/cases/{case_id}/transition", token=alice,
+             json={"status": "closed", "password": "alicepass1"})
+    check("close without reason rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/qa/cases/{case_id}/transition", token=alice,
+             json={"status": "closed", "reason": "CAPA 有效性确认，关闭", "password": "wrongpass"})
+    check("close with bad password rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/qa/cases/{case_id}/transition", token=alice,
+             json={"status": "closed", "reason": "CAPA 有效性确认，关闭", "password": "alicepass1"})
+    cc = body(r).get("case", {})
+    check("close case with e-sign", r.status_code == 200 and cc.get("status") == "closed" and cc.get("closedAt"), str(body(r)))
+    r = call("patch", f"/api/orgs/{org_id}/qa/cases/{case_id}", token=alice, json={"title": "改标题"})
+    check("closed case read-only", r.status_code == 409)
+    r = call("get", f"/api/orgs/{org_id}/qa", token=alice)
+    plan_row = next((p for p in body(r).get("plans", []) if p["id"] == plan_id), {})
+    check("plan shows finding count", plan_row.get("findingCount") == 1, str(plan_row))
+    r = call("get", f"/api/orgs/{org_id}/qa/cases/{case_id}/audit", token=bob)
+    check("member cannot read qa audit", r.status_code == 403)
+    r = call("get", f"/api/orgs/{org_id}/qa/cases/{case_id}/audit", token=alice)
+    check("qa audit has close entry", r.status_code == 200
+          and any(e.get("action") == "qa.case.close" for e in body(r).get("entries", [])), str(body(r)))
+
+    # ── Retention policies + study archiving ──────────────────────────
+    r = call("post", f"/api/orgs/{org_id}/retention/policies", token=bob,
+             json={"recordType": "study", "retentionYears": 10})
+    check("member cannot create retention policy", r.status_code == 403)
+    r = call("post", f"/api/orgs/{org_id}/retention/policies", token=alice,
+             json={"recordType": "study", "retentionYears": 10, "note": "GLP 十年保留"})
+    check("create retention policy", r.status_code == 201, str(body(r)))
+    r = call("post", f"/api/orgs/{org_id}/retention/policies", token=alice,
+             json={"recordType": "study", "retentionYears": 5})
+    check("duplicate policy rejected", r.status_code == 409)
+    r = call("post", f"/api/orgs/{org_id}/retention/studies/{st_id}/archive", token=alice,
+             json={"reason": "结题归档", "password": "alicepass1"})
+    check("archive ongoing study rejected", r.status_code == 400)
+    r = call("patch", f"/api/orgs/{org_id}/studies/{st_id}", token=alice, json={"status": "completed"})
+    check("complete study", r.status_code == 200)
+    r = call("post", f"/api/orgs/{org_id}/retention/studies/{st_id}/archive", token=alice,
+             json={"password": "alicepass1"})
+    check("archive without reason rejected", r.status_code == 400)
+    r = call("post", f"/api/orgs/{org_id}/retention/studies/{st_id}/archive", token=alice,
+             json={"reason": "结题归档", "password": "alicepass1"})
+    check("archive completed study", r.status_code == 200 and body(r).get("study", {}).get("archived") is True, str(body(r)))
+    r = call("patch", f"/api/orgs/{org_id}/studies/{st_id}", token=alice, json={"title": "改标题"})
+    check("archived study edit rejected", r.status_code == 409)
+    r = call("post", f"/api/orgs/{org_id}/studies/{st_id}/links", token=alice,
+             json={"linkType": "operator", "refId": bob_id})
+    check("archived study link rejected", r.status_code == 409)
+    r = call("get", f"/api/orgs/{org_id}/retention", token=bob)
+    srow = next((s for s in body(r).get("studies", []) if s["id"] == st_id), {})
+    check("member reads retention list", r.status_code == 200 and srow.get("archived") is True, str(body(r)))
+    r = call("post", f"/api/orgs/{org_id}/retention/studies/{st_id}/unarchive", token=alice,
+             json={"reason": "补充数据", "password": "alicepass1"})
+    check("unarchive with e-sign", r.status_code == 200 and body(r).get("study", {}).get("archived") is False, str(body(r)))
+    r = call("patch", f"/api/orgs/{org_id}/studies/{st_id}", token=alice, json={"title": "BPH-2026 28 天毒性试验（修订）"})
+    check("unarchived study editable again", r.status_code == 200)
+
     # org delete requires e-sign
     r = call("delete", f"/api/orgs/{org_id}", token=alice, json={"reason": "测试"})
     check("org delete without e-sign rejected", r.status_code == 400)

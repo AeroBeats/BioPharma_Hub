@@ -285,7 +285,7 @@ function drawDetail(root) {
           <div>
             <div class="card-title">${esc(s.title)}</div>
             <div class="panel-desc">
-              <span class="input-mono">${esc(s.studyNo)}</span> · ${statusChip(s.status)} · v${s.version}
+              <span class="input-mono">${esc(s.studyNo)}</span> · ${statusChip(s.status)}${s.archived ? ` · <span class="rpt-st rpt-st-archived">已归档</span>` : ""} · v${s.version}
               ${s.protocolNo ? ` · 方案 <span class="input-mono">${esc(s.protocolNo)}</span>（${esc(s.protocolStatus)}）` : ""}
               · SD：${esc(s.sdName || "—")} · ${esc(s.startDate || "—")} ~ ${esc(s.endDate || "—")}
             </div>
@@ -293,7 +293,7 @@ function drawDetail(root) {
           <div class="inv-head-actions">
             <button class="btn btn-sm btn-ghost" id="st-back">返回列表</button>
             ${state.canAudit ? `<button class="btn btn-sm btn-ghost" id="st-audit-btn">${state.auditOpen ? "收起审计" : "审计记录"}</button>` : ""}
-            ${state.canManage ? `<button class="btn btn-sm" id="st-edit">编辑</button>` : ""}
+            ${state.canManage && !s.archived ? `<button class="btn btn-sm" id="st-edit">编辑</button>` : ""}
           </div>
         </div>
         ${s.summary ? `<div class="rpt-sec"><h4>摘要</h4><div class="rpt-sec-body">${esc(s.summary).replace(/\n/g, "<br>")}</div></div>` : ""}
@@ -322,7 +322,8 @@ function drawDetail(root) {
           ${repBlocks || `<div class="hint">未关联报告。</div>`}
         </div>
 
-        ${state.canRecord ? `
+        ${s.archived ? `<div class="rpt-msg">该研究已归档（${esc(s.archiveReason)}），为只读记录；如需修改请在「记录归档」页解除归档。</div>` : ""}
+        ${state.canRecord && !s.archived ? `
         <div class="rpt-sec"><h4>登记追溯链</h4>
           <div class="tr-grid3">
             <label class="field"><span class="hint">类型</span>

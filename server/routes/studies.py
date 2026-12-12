@@ -244,6 +244,8 @@ def update_study(org_id: int, study_id: int):
     study = _get_study(db, org_id, study_id)
     if study is None:
         return jsonify(ok=False, error="研究不存在"), 404
+    if study.archived_at:
+        return jsonify(ok=False, error="已归档研究为只读，如需修改请先解除归档"), 409
     data = request.get_json(silent=True) or {}
     before = study.to_dict()
     if "title" in data:
@@ -278,6 +280,8 @@ def add_link(org_id: int, study_id: int):
     study = _get_study(db, org_id, study_id)
     if study is None:
         return jsonify(ok=False, error="研究不存在"), 404
+    if study.archived_at:
+        return jsonify(ok=False, error="已归档研究为只读，如需修改请先解除归档"), 409
     data = request.get_json(silent=True) or {}
     link_type = str(data.get("linkType", "")).strip()
     if link_type not in STUDY_LINK_TYPES:
