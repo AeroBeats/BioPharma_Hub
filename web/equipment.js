@@ -181,15 +181,15 @@ function drawEdit(root) {
       </div>
       <div class="tr-grid2">
         <label class="field"><span class="form-section-title">制造商</span>
-          <input class="input" id="eq-mfr" maxlength="120" value="${esc(d.manufacturer || "")}"></label>
+          <input class="input" id="eq-mfr" maxlength="120" list="eq-mfr-opts" value="${esc(d.manufacturer || "")}"></label>
         <label class="field"><span class="form-section-title">出厂序列号</span>
           <input class="input" id="eq-sn" maxlength="120" value="${esc(d.serialNo || "")}"></label>
       </div>
       <div class="tr-grid2">
         <label class="field"><span class="form-section-title">存放位置</span>
-          <input class="input" id="eq-loc" maxlength="120" value="${esc(d.location || "")}"></label>
+          <input class="input" id="eq-loc" maxlength="120" list="eq-loc-opts" value="${esc(d.location || "")}"></label>
         <label class="field"><span class="form-section-title">保管人</span>
-          <input class="input" id="eq-cust" maxlength="100" value="${esc(d.custodian || "")}"></label>
+          <span id="eq-cust-wrap"><input class="input" id="eq-cust" maxlength="100" value="${esc(d.custodian || "")}"></span></label>
       </div>
       <label class="field"><span class="form-section-title">状态</span>
         <select class="select" id="eq-status">${statusOpts}</select></label>
@@ -216,11 +216,29 @@ function drawEdit(root) {
       </div>
       <label class="field"><span class="form-section-title">备注</span>
         <textarea class="input rpt-ta" id="eq-notes" rows="3">${esc(d.notes || "")}</textarea></label>
+      <datalist id="eq-mfr-opts">${[...new Set(state.items.map((e) => e.manufacturer).filter(Boolean))].map((v) => `<option value="${esc(v)}">`).join("")}</datalist>
+      <datalist id="eq-loc-opts">${[...new Set(state.items.map((e) => e.location).filter(Boolean))].map((v) => `<option value="${esc(v)}">`).join("")}</datalist>
       <div class="inv-form-actions">
         <button class="btn btn-sm btn-ghost" id="eq-cancel">取消</button>
         <button class="btn btn-primary btn-sm" id="eq-save" ${state.busy ? "disabled" : ""}>${state.busy ? "保存中…" : "保存"}</button>
       </div>
     </div>`;
+
+  (async () => {
+    const org = currentOrg();
+    const md = await api(`/api/orgs/${org.id}/members`);
+    const wrap = $("#eq-cust-wrap", root);
+    if (!wrap) return;
+    const cur = $("#eq-cust", root)?.value || "";
+    const names = (md.members || []).map((m) => m.displayName || m.username);
+    const isCustom = !!cur && !names.includes(cur);
+    wrap.innerHTML = `<select class="select" id="eq-cust"><option value="">未指定</option>${names.map((n) => `<option value="${esc(n)}" ${!isCustom && cur === n ? "selected" : ""}>${esc(n)}</option>`).join("")}<option value="__custom__" ${isCustom ? "selected" : ""}>外部 / 手动输入…</option></select>
+      <input class="input" id="eq-cust-custom" maxlength="100" style="margin-top:6px;${isCustom ? "" : "display:none"}" value="${isCustom ? esc(cur) : ""}" placeholder="外部保管人姓名">`;
+    $("#eq-cust", root).addEventListener("change", (e) => {
+      const c = $("#eq-cust-custom", root);
+      if (c) c.style.display = e.target.value === "__custom__" ? "" : "none";
+    });
+  })();
 
   const collect = () => ({
     name: $("#eq-name", root).value,
@@ -228,7 +246,7 @@ function drawEdit(root) {
     manufacturer: $("#eq-mfr", root).value,
     serial_no: $("#eq-sn", root).value,
     location: $("#eq-loc", root).value,
-    custodian: $("#eq-cust", root).value,
+    custodian: $("#eq-cust", root).value === "__custom__" ? ($("#eq-cust-custom", root)?.value || "") : $("#eq-cust", root).value,
     status: $("#eq-status", root).value,
     purchaseDate: $("#eq-purchase", root).value || "",
     commissionDate: $("#eq-commission", root).value || "",
@@ -383,24 +401,22 @@ function drawDetail(root) {
 async function openCalDialog(e, root) {
   const kind = await promptInput({
     title: "登记校准 / 维护",
-    message: `为「${e.equipNo} ${e.name}」登记一条记录。类别可选：${state.calKinds.join(" / ")}。`,
+    message: `为「${e.equipNo} ${e.name}」登记一条记录。`,
     label: "类别",
-    placeholder: "校准",
+    options: state.calKinds,
     confirmLabel: "下一步",
   });
   if (kind === null) return;
-  const kindFinal = (kind.trim() || "校准");
-  if (!state.calKinds.includes(kindFinal)) { toast(`类别须为：${state.calKinds.join(" / ")}`, "error"); return; }
+  const kindFinal = kind || "校准";
   const result = await promptInput({
     title: "登记校准 / 维护",
-    message: `类别：${kindFinal}。结果可选：${state.calResults.join(" / ")}。`,
+    message: `类别：${kindFinal}。`,
     label: "结果",
-    placeholder: "合格",
+    options: state.calResults,
     confirmLabel: "下一步",
   });
   if (result === null) return;
-  const resultFinal = (result.trim() || "合格");
-  if (!state.calResults.includes(resultFinal)) { toast(`结果须为：${state.calResults.join(" / ")}`, "error"); return; }
+  const resultFinal = result || "合格";
   const performed = await promptInput({
     title: "登记校准 / 维护",
     label: "执行日期（YYYY-MM-DD，留空为今天）",

@@ -4,6 +4,7 @@
 // 每条链在登记时冻结快照（批号/版本/编号/姓名），源记录后续修改不影响链的真实性。
 import { isLoggedIn, currentOrg, api } from "./auth.js";
 import { toast } from "./ui.js";
+import { requestOpenProtocol } from "./lab-protocol.js";
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -247,7 +248,9 @@ function drawEdit(root) {
 function linkRows(type) {
   return state.links.filter((l) => l.linkType === type).map((l) => `
     <tr>
-      <td>${esc(l.snapshot)}</td>
+      <td>${type === "protocol" && l.refId
+        ? `<a class="prot-link" href="#/protocols" data-prot="${l.refId}">${esc(l.snapshot)}</a>`
+        : esc(l.snapshot)}</td>
       <td>${esc(l.note || "")}</td>
       <td>${esc(l.createdByName || "—")}</td>
       <td>${fmtTime(l.createdAt)}</td>
@@ -286,7 +289,7 @@ function drawDetail(root) {
             <div class="card-title">${esc(s.title)}</div>
             <div class="panel-desc">
               <span class="input-mono">${esc(s.studyNo)}</span> · ${statusChip(s.status)}${s.archived ? ` · <span class="rpt-st rpt-st-archived">已归档</span>` : ""} · v${s.version}
-              ${s.protocolNo ? ` · 方案 <span class="input-mono">${esc(s.protocolNo)}</span>（${esc(s.protocolStatus)}）` : ""}
+              ${s.protocolNo ? ` · 方案 <a class="prot-link input-mono" href="#/protocols" data-prot="${s.protocolId}">${esc(s.protocolNo)}</a>（${esc(s.protocolStatus)}）` : ""}
               · SD：${esc(s.sdName || "—")} · ${esc(s.startDate || "—")} ~ ${esc(s.endDate || "—")}
             </div>
           </div>
@@ -339,6 +342,9 @@ function drawDetail(root) {
       </div>
     </div>`;
 
+  $$(".prot-link", root).forEach((a) => a.addEventListener("click", () => {
+    if (a.dataset.prot) requestOpenProtocol(Number(a.dataset.prot));
+  }));
   $("#st-back", root).addEventListener("click", () => { state.view = "list"; loadList().then(() => draw(root)); });
   $("#st-audit-btn", root)?.addEventListener("click", () => toggleAudit().then(() => draw(root)));
   $("#st-edit", root)?.addEventListener("click", async () => {

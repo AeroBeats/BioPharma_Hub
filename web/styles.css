@@ -1331,6 +1331,8 @@ h1, h2, h3 { font-family: var(--font-display); color: var(--text); line-height: 
 .rpt-st-major { background: var(--amber-soft); color: var(--amber); }
 .rpt-st-critical { background: var(--rose-soft); color: var(--rose); }
 .rpt-st-archived { background: var(--surface-2); color: var(--text-3); font-weight: 500; }
+.prot-link { color: var(--accent); cursor: pointer; text-decoration: none; border-bottom: 1px dashed currentColor; }
+.prot-link:hover { border-bottom-style: solid; }
 .env-card { padding: 16px 18px; margin-bottom: 12px; }
 .env-last { display: flex; flex-wrap: wrap; align-items: baseline; gap: 10px; margin-top: 8px; }
 .env-val { font-family: var(--font-display); font-size: 18px; font-weight: 600; }

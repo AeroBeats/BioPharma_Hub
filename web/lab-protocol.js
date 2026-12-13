@@ -98,6 +98,12 @@ async function toggleAudit() {
   else state.message = { type: "error", text: "审计记录加载失败" };
 }
 
+// 供其他页面（如研究追溯）跳转并直接打开某个方案详情
+let pendingOpenId = null;
+export function requestOpenProtocol(id) {
+  pendingOpenId = Number(id);
+}
+
 // ── 渲染 ────────────────────────────────────────────────
 export async function renderProtocols(root) {
   if (!isLoggedIn() || !currentOrg()) {
@@ -106,6 +112,11 @@ export async function renderProtocols(root) {
     return;
   }
   await loadList();
+  if (pendingOpenId) {
+    const id = pendingOpenId;
+    pendingOpenId = null;
+    await openDetail(id);
+  }
   draw(root);
 }
 

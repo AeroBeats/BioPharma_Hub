@@ -185,7 +185,12 @@ function drawEdit(root) {
         <label class="field"><span class="form-section-title">培训类别</span>
           <select class="select" id="tr-type">${typeOpts}</select></label>
         <label class="field"><span class="form-section-title">培训人 / 讲师</span>
-          <input class="input" id="tr-trainer" maxlength="100" value="${esc(d.trainerName || "")}" placeholder="如：张三（SD）"></label>
+          ${(() => {
+            const names = state.members.map((m) => m.name);
+            const isCustom = !!d.trainerName && !names.includes(d.trainerName);
+            return `<select class="select" id="tr-trainer"><option value="">未指定</option>${state.members.map((m) => `<option value="${esc(m.name)}" ${!isCustom && d.trainerName === m.name ? "selected" : ""}>${esc(m.name)}</option>`).join("")}<option value="__custom__" ${isCustom ? "selected" : ""}>外部 / 手动输入…</option></select>
+            <input class="input" id="tr-trainer-custom" maxlength="100" style="margin-top:6px;${isCustom ? "" : "display:none"}" value="${isCustom ? esc(d.trainerName) : ""}" placeholder="外部讲师姓名">`;
+          })()}</label>
       </div>
       <label class="field"><span class="form-section-title">关联方案（可选）</span>
         <select class="select" id="tr-protocol"><option value="">不关联</option>${protOpts}</select></label>
@@ -206,11 +211,15 @@ function drawEdit(root) {
   const collect = () => ({
     topic: $("#tr-topic", root).value,
     material_type: $("#tr-type", root).value,
-    trainer_name: $("#tr-trainer", root).value,
+    trainer_name: $("#tr-trainer", root).value === "__custom__" ? $("#tr-trainer-custom", root).value : $("#tr-trainer", root).value,
     protocolId: $("#tr-protocol", root).value || "",
     trainingDate: $("#tr-date", root).value || "",
     dueDate: $("#tr-due", root).value || "",
     content: $("#tr-content", root).value,
+  });
+  $("#tr-trainer", root)?.addEventListener("change", (e) => {
+    const c = $("#tr-trainer-custom", root);
+    if (c) c.style.display = e.target.value === "__custom__" ? "" : "none";
   });
   $("#tr-cancel", root).addEventListener("click", () => {
     state.view = d.id ? "detail" : "list";

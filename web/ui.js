@@ -47,9 +47,14 @@ export function promptPassword({ title = "安全确认", message = "", confirmLa
 }
 
 // 通用单行输入弹窗。resolve 输入的字符串；取消则 resolve null。
-export function promptInput({ title = "请输入", message = "", label = "", type = "text", placeholder = "", confirmLabel = "确定" } = {}) {
+// 传 options（字符串数组或 {value,label} 数组）时渲染为下拉选择。
+export function promptInput({ title = "请输入", message = "", label = "", type = "text", placeholder = "", confirmLabel = "确定", options = null } = {}) {
   return new Promise((resolve) => {
     const root = ensureRoot();
+    const opts = (options || []).map((o) => (typeof o === "string" ? { value: o, label: o } : o));
+    const fieldHtml = opts.length
+      ? `<select class="select" id="ui-input">${opts.map((o) => `<option value="${esc(o.value)}">${esc(o.label)}</option>`).join("")}</select>`
+      : `<input class="input" id="ui-input" type="${type}" placeholder="${esc(placeholder)}" />`;
     root.innerHTML = `
       <div class="ui-mask">
         <div class="ui-modal card" role="dialog" aria-modal="true">
@@ -57,7 +62,7 @@ export function promptInput({ title = "请输入", message = "", label = "", typ
           ${message ? `<p class="ui-modal-msg">${esc(message)}</p>` : ""}
           <div class="field">
             ${label ? `<label>${esc(label)}</label>` : ""}
-            <input class="input" id="ui-input" type="${type}" placeholder="${esc(placeholder)}" />
+            ${fieldHtml}
           </div>
           <div class="ui-modal-actions">
             <button class="btn btn-ghost" id="ui-cancel">取消</button>
@@ -68,7 +73,7 @@ export function promptInput({ title = "请输入", message = "", label = "", typ
     const close = (val) => { root.innerHTML = ""; resolve(val); };
     $("#ui-cancel", root).addEventListener("click", () => close(null));
     $("#ui-ok", root).addEventListener("click", () => close($("#ui-input", root).value));
-    $("#ui-input", root).addEventListener("keydown", (e) => { if (e.key === "Enter") close(e.target.value); });
+    if (!opts.length) $("#ui-input", root).addEventListener("keydown", (e) => { if (e.key === "Enter") close(e.target.value); });
     $(".ui-mask", root).addEventListener("click", (e) => { if (e.target.classList.contains("ui-mask")) close(null); });
     setTimeout(() => $("#ui-input", root)?.focus(), 30);
   });

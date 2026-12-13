@@ -32,6 +32,7 @@ const state = {
   current: null, signatures: [],
   auditOpen: false, audit: null,
   editingDraft: null,
+  entityOpts: {},          // entityType -> [{value,label}]
   busy: false,
 };
 
@@ -196,6 +197,28 @@ function drawList(root) {
   $$(".qa-case-row", root).forEach((tr) => tr.addEventListener("click", () => openDetail(Number(tr.dataset.id)).then(() => draw(root))));
 }
 
+// 关联对象按类型从对应模块加载，值为快照文本（后端 entity_ref 存字符串）
+const ENTITY_SOURCES = {
+  study: { path: "studies", fmt: (x) => `${x.studyNo} · ${x.title}` },
+  protocol: { path: "protocols", fmt: (x) => `${x.protocolNo} · ${x.title}` },
+  report: { path: "reports", fmt: (x) => `${x.reportNo} · ${x.title}` },
+  equipment: { path: "equipment", fmt: (x) => `${x.equipNo} ${x.name}` },
+  reagent: { path: "inventory", fmt: (x) => `${x.name}｜批号 ${x.batch || "无"}` },
+  env: { path: "env", fmt: (x) => x.name },
+  training: { path: "training", fmt: (x) => `${x.trainingNo} · ${x.topic}` },
+};
+
+async function loadEntityOpts(type) {
+  if (state.entityOpts[type]) return state.entityOpts[type];
+  const src = ENTITY_SOURCES[type];
+  if (!src) return [];
+  const org = currentOrg();
+  const d = await api(`/api/orgs/${org.id}/${src.path}`);
+  const opts = (d.items || []).map((x) => ({ value: String(src.fmt(x)).slice(0, 300), label: src.fmt(x) }));
+  state.entityOpts[type] = opts;
+  return opts;
+}
+
 async function loadMembers() {
   const org = currentOrg();
   const d = await api(`/api/orgs/${org.id}/members`);
@@ -272,8 +295,8 @@ function drawCaseForm(root) {
       <div class="tr-grid2">
         <label class="field"><span class="form-section-title">关联对象类型</span>
           <select class="select" id="qa-c-etype"><option value="">不关联</option>${state.entityTypes.map((t) => `<option value="${t}" ${c.entityType === t ? "selected" : ""}>${ENTITY_LABEL[t] || t}</option>`).join("")}</select></label>
-        <label class="field"><span class="form-section-title">关联对象（编号/名称）</span>
-          <input class="input" id="qa-c-eref" maxlength="300" value="${esc(c.entityRef || "")}" placeholder="如 ST-XX-2026-0001 / 动物房"></label>
+        <label class="field"><span class="form-section-title">关联对象</span>
+          <span id="qa-c-eref-wrap"><input class="input" id="qa-c-eref" maxlength="300" value="${esc(c.entityRef || "")}" placeholder="先选择关联对象类型"></span></label>
       </div>
       ${isNew ? `
       <label class="field"><span class="form-section-title">挂到审计计划（发现）</span>
@@ -287,6 +310,33 @@ function drawCaseForm(root) {
         <button class="btn btn-primary btn-sm" id="qa-c-save" ${state.busy ? "disabled" : ""}>保存</button>
       </div>
     </div>`;
+  const etypeSel = $("#qa-c-etype", root);
+  const fillEntityRef = async () => {
+    const type = etypeSel.value;
+    const wrap = $("#qa-c-eref-wrap", root);
+    const cur = $("#qa-c-eref", root)?.value || "";
+    if (!type) {
+      wrap.innerHTML = `<select class="select" id="qa-c-eref" disabled><option value="">先选择关联对象类型</option></select>`;
+      return;
+    }
+    if (!ENTITY_SOURCES[type]) {
+      wrap.innerHTML = `<input class="input" id="qa-c-eref" maxlength="300" value="${esc(cur)}" placeholder="自由描述（如 其他系统 / 设施）">`;
+      return;
+    }
+    const opts = await loadEntityOpts(type);
+    const labels = opts.map((o) => o.value);
+    const extra = cur && !labels.includes(cur) ? [{ value: cur, label: `${cur}（原值）` }] : [];
+    const all = [...extra, ...opts];
+    wrap.innerHTML = all.length
+      ? `<select class="select" id="qa-c-eref"><option value="">不指定具体对象</option>${all.map((o) => `<option value="${esc(o.value)}" ${o.value === cur ? "selected" : ""}>${esc(o.label)}</option>`).join("")}</select>`
+      : `<select class="select" id="qa-c-eref"><option value="">（该类型下暂无可选记录）</option></select>`;
+  };
+  etypeSel.addEventListener("change", () => {
+    const el = $("#qa-c-eref", root);
+    if (el) el.value = "";
+    fillEntityRef();
+  });
+  fillEntityRef();
   $("#qa-c-cancel", root).addEventListener("click", () => { state.view = c.id ? "detail" : "list"; draw(root); });
   $("#qa-c-save", root).addEventListener("click", async () => {
     const body = {

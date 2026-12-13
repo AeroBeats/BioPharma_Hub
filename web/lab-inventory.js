@@ -497,7 +497,7 @@ function renderPastePanel(container) {
       <div class="form-section-title">批量粘贴导入</div>
       <textarea class="textarea input-mono" id="inv-paste-text" rows="6" placeholder="名称,类别,规格,数量,单位,位置,有效期,低库存阈值,备注,厂家,生产批次&#10;Taq DNA 聚合酶,酶,500 U,2,支,-20℃ 冰箱 A2,2026-12-01,2,含甘油,Thermo Fisher,LOT1234567&#10;也可以直接从 Excel 复制粘贴（Tab 分隔）；首行表头可省略；旧版 9 列格式仍兼容"></textarea>
       <div class="hint">自动识别逗号 / Tab 分隔；首行含"名称"视为表头，否则按模板列顺序解析；重复条目（名称+规格+位置）自动跳过。</div>
-      <div class="inv-form-actions">
+                <div class="inv-form-actions">
         <button class="btn btn-primary btn-sm" id="inv-paste-run">导入粘贴内容</button>
         <button class="btn btn-sm" id="inv-paste-tpl">下载 CSV 模板</button>
         <button class="btn btn-sm" id="inv-paste-cancel">取消</button>
@@ -615,17 +615,19 @@ function renderForm(container) {
         <div class="field"><label>类别</label><select class="select" name="category">${CATEGORIES.map((c) => `<option ${(it.category || "试剂") === c ? "selected" : ""}>${c}</option>`).join("")}</select></div>
         <div class="field"><label>规格</label><input class="input" name="spec" value="${esc(it.spec || "")}" placeholder="如 500 U / 5 U/µL" /></div>
         <div class="field"><label>数量 *</label><input class="input input-mono" name="qty" type="number" step="any" min="0" required value="${esc(it.qty ?? "")}" /></div>
-        <div class="field"><label>单位</label><input class="input" name="unit" value="${esc(it.unit || "")}" placeholder="支 / 盒 / mL" /></div>
+        <div class="field"><label>单位</label><input class="input" name="unit" list="inv-unit-opts" value="${esc(it.unit || "")}" placeholder="支 / 盒 / mL" /></div>
         <div class="field"><label>厂家</label><input class="input" name="vendor" value="${esc(it.vendor || "")}" placeholder="如 Thermo Fisher / 生工" /></div>
         <div class="field"><label>生产批次</label><input class="input input-mono" name="batch" value="${esc(it.batch || "")}" placeholder="如 Lot 1234567" /></div>
         <div class="field"><label>位置</label><input class="input" name="location" value="${esc(it.location || "")}" placeholder="如 -20℃ 冰箱 A2 层" /></div>
         <div class="field"><label>有效期</label><input class="input input-mono" name="expiry" type="date" value="${esc(it.expiry || "")}" /></div>
         <div class="field"><label>接收日期</label><input class="input input-mono" name="received" type="date" value="${esc(it.received || "")}" /></div>
         <div class="field"><label>开瓶/启用日期</label><input class="input input-mono" name="opened" type="date" value="${esc(it.opened || "")}" /></div>
-        <div class="field"><label>储存条件</label><input class="input" name="storage" value="${esc(it.storage || "")}" placeholder="如 2-8°C 避光 / -20°C" /></div>
+        <div class="field"><label>储存条件</label><input class="input" name="storage" list="inv-storage-opts" value="${esc(it.storage || "")}" placeholder="如 2-8°C 避光 / -20°C" /></div>
         <div class="field"><label>低库存阈值</label><input class="input input-mono" name="low" type="number" step="any" min="0" value="${esc(it.low ?? "")}" placeholder="数量≤该值时提醒" /></div>
         <div class="field inv-form-note"><label>备注</label><input class="input" name="note" value="${esc(it.note || "")}" /></div>
       </div>
+      <datalist id="inv-unit-opts">${[...new Set(["支", "盒", "瓶", "袋", "mL", "L", "g", "kg", "µL", ...invState.items.map((i) => i.unit).filter(Boolean)])].map((v) => `<option value="${esc(v)}">`).join("")}</datalist>
+      <datalist id="inv-storage-opts">${[...new Set(["室温", "2-8°C", "2-8°C 避光", "-20°C", "-80°C", "4°C", "避光", "干燥", ...invState.items.map((i) => i.storage).filter(Boolean)])].map((v) => `<option value="${esc(v)}">`).join("")}</datalist>
       <div class="inv-form-actions">
         <button class="btn btn-primary btn-sm" type="submit">保存</button>
         <button class="btn btn-sm" type="button" id="inv-cancel">取消</button>
