@@ -68,6 +68,17 @@ python dev/server.py 8080
 > 上述 `/functions/v1/app/*` 路径由 `dev/server.py` **内置模拟**（仅本地开发用），
 > 与已退役删除的 Deno 边缘函数目录 `functions/` 无关；该目录的源码已从仓库移除。
 
+### 后端测试
+
+```bash
+cd server
+pip install -r requirements-dev.txt
+pytest        # 端到端冒烟 + Alembic 基线校验，全程临时 SQLite
+```
+
+数据库结构由 Alembic 管理（`server/migrations`），迁移与升级流程见 [`server/README.md`](server/README.md)。
+CI 在每次 push / PR 运行同一套测试（`.github/workflows/backend-tests.yml`）。
+
 ### 手动生成新闻数据
 
 ```bash

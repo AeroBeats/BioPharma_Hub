@@ -84,13 +84,65 @@ python dev/server.py 8099
 前端在 `localhost` / `127.0.0.1` 下会自动把 API 指向 `http://127.0.0.1:8000`，
 所以本地登录、组织、库存都能直接联调。
 
-**跑一遍后端自检**（47 项断言，覆盖认证 / 组织 / 角色 / 邀请码 / 库存 / 审计）：
+**跑测试**（pytest：端到端冒烟 + Alembic 基线校验，全部使用临时 SQLite，不碰本地 `dev.db` 与生产库）：
 
 ```bash
 cd server
 source .venv/Scripts/activate   # 或 .venv/bin/activate
+pip install -r requirements-dev.txt   # 运行时依赖 + pytest
+pytest
+```
+
+冒烟流程也能单独跑（同一个 `run_checks()`，失败时退出码 1）：
+
+```bash
 python smoke_test.py
 ```
+
+覆盖认证 / 组织 / 角色 / 邀请码 / 库存 / 审计 / 报告 / 方案审批 / 培训 / 设备校准 / 环境监控 /
+研究追溯 / QA 工作流 / 记录归档，以及电子签名与软删除等 GLP 门禁。
+
+### 数据库迁移（Alembic）
+
+`models.py` 是唯一事实来源，**结构变更必须配一条迁移**：
+
+```bash
+cd server
+alembic current      # 当前库已应用的版本
+alembic history      # 迁移历史
+alembic upgrade head # 应用全部未执行的迁移（新库 = 建表）
+alembic downgrade -1 # 回退一步（仅本地/测试用）
+```
+
+改完 `models.py` 后生成新迁移（autogenerate 只对比本地 `.env`/SQLite 指向的库，不会连生产库）：
+
+```bash
+alembic revision --autogenerate -m "add xxx column"
+# 检查 migrations/versions/ 下新生成的文件，确认只有预期的变更，再提交
+alembic upgrade head
+```
+
+要点：
+
+- **基线迁移**：`migrations/versions/aecc0d6d4b43_baseline_schema.py`，一次建出当前全部 21 张表
+  （含审计日志、电子签名、报告附件、QA、保留策略等）。该文件由 `models.py` 自动生成，
+  并有测试 `tests/test_migrations.py` 保证「迁移建出的结构 == 模型声明的结构」，模型改了却没写迁移会失败。
+- **连接串不重复配置**：`migrations/env.py` 复用 `config.py`，即 `DATABASE_URL` / `DB_BACKEND` / `.env`
+  与应用完全一致（本地默认 SQLite，生产 PostgreSQL）。迁移命令不会自带任何生产库默认值。
+- **SQLite 也能平滑改表**：`render_as_batch` 已开启，autogenerate 对 SQLite 生成 batch 迁移（建新表→拷数据）。
+- **老库（历史上由 `init_db()` 的 `create_all` 建表、没有 `alembic_version`）**：只标记、不重复建表：
+
+  ```bash
+  alembic stamp head     # 把现有库标记为「已是基线版本」
+  ```
+
+  之后启动应用，`init_db()` 仍会幂等补齐历史上由 `_migrate()` 追加的列
+  （`study_reports.protocol_id`、`inventory_items.received/opened/storage`、`studies.archived_at/archive_reason`）。
+
+- **本地快速启动不受影响**：`python app.py` 仍会 `init_db()` 幂等建表（零配置即可跑），
+  Alembic 只负责「已有库的结构升级」。新环境二选一：直接 `python app.py`，或先 `alembic upgrade head`。
+- **生产库升级**：先 `pg_dump` 备份，再 `alembic upgrade head`，最后 `systemctl restart biopharma`
+  （详见 3.5 与第 6 节）。
 
 ---
 
@@ -140,7 +192,8 @@ GRANT ALL PRIVILEGES ON DATABASE biopharma_hub TO biopharma;
 \q
 ```
 
-> 表结构不用手写 SQL：应用启动时 `init_db()` 会自动 `create_all`（幂等）。
+> 表结构不用手写 SQL：迁移由 Alembic 管理（见 2 节「数据库迁移」），
+> 应用启动时 `init_db()` 也会幂等 `create_all`，保证本地与首次部署零配置可跑。
 
 ### 3.3 拉取代码并安装依赖
 
@@ -193,15 +246,22 @@ NEWS_TTL_SECONDS=3600
 sudo chmod 600 .env
 ```
 
-### 3.5 建表 + 创建超级管理员
+### 3.5 建表（迁移）+ 创建超级管理员
 
 ```bash
 cd /opt/BioPharma_Hub/server
+# 新库：用迁移建表（推荐，带版本记录；等价于 init_db 的 create_all）
+sudo .venv/bin/alembic upgrade head
+# 老库（此前已由 init_db 建过表）：只标记基线版本，不要重复建表
+# sudo .venv/bin/alembic stamp head
+
 sudo .venv/bin/python init_admin.py --username admin
 # 按提示输入两次强密码（至少 8 位）。这个账号能发放邀请码、管理所有组织。
 ```
 
-`init_admin.py` 会先 `init_db()` 建好所有表，再创建（或提升）超级管理员。
+`alembic upgrade head` 走 `.env` 里的 `DATABASE_URL`（与 gunicorn 同一份配置）；
+`init_admin.py` 也会再做一次 `init_db()`（幂等），所以漏跑迁移也不会起不来，
+但**结构变更仍应走迁移**，详见 2 节「数据库迁移」。
 
 > 安全提醒：生产环境务必用强密码；`.env` 里的 `JWT_SECRET` 一旦泄露，
 > 别人就能伪造任意用户的登录令牌。
@@ -458,6 +518,7 @@ cd /opt/BioPharma_Hub
 sudo git pull
 cd server
 sudo .venv/bin/pip install -r requirements.txt   # 依赖有变化时
+sudo .venv/bin/alembic upgrade head              # 有新迁移时（先按上面备份数据库）
 sudo systemctl restart biopharma
 ```
 
@@ -531,7 +592,7 @@ server/
 ├── app.py            # Flask 应用工厂（CORS / 蓝图 / 错误处理）
 ├── wsgi.py           # gunicorn 入口：wsgi:app
 ├── config.py         # 从 .env / 环境变量读配置
-├── db.py             # engine / SessionLocal / init_db(create_all)
+├── db.py             # engine / SessionLocal / init_db(create_all + 幂等补列)
 ├── models.py         # ORM 模型（User/Organization/Membership/InviteCode/
 │                     #   InventoryItem/AuditLog/Signature，GLP 对齐）
 ├── security.py       # bcrypt 哈希 / JWT / 角色权限装饰器
@@ -539,8 +600,17 @@ server/
 ├── audit.py          # 写审计日志（只增不改）
 ├── codes.py          # 邀请码 / 组织码生成
 ├── init_admin.py     # 创建 / 提升超级管理员（建表 + 设密码）
-├── smoke_test.py     # 后端自检（47 项断言）
-├── requirements.txt  # Python 依赖
+├── smoke_test.py     # 端到端冒烟（run_checks()，pytest 也直接调用）
+├── alembic.ini       # 迁移配置（连接串由 env.py 从 config.py 解析）
+├── migrations/
+│   ├── env.py        # 迁移环境：复用 config.py 的 DATABASE_URL
+│   └── versions/     # 迁移脚本（含基线 aecc0d6d4b43_baseline_schema.py）
+├── pytest.ini        # pytest 配置（pythonpath=. / testpaths=tests）
+├── tests/
+│   ├── test_smoke.py      # 端到端冒烟（临时 SQLite）
+│   └── test_migrations.py # 基线迁移 == models.py 结构
+├── requirements.txt      # 运行时依赖
+├── requirements-dev.txt  # 运行时依赖 + pytest（本地/CI）
 ├── .env.example      # 配置模板（复制成 .env 填写，.env 不入库）
 ├── deploy/
 │   ├── biopharma.service     # systemd 服务模板 → 复制到 /etc/systemd/system/
@@ -551,3 +621,6 @@ server/
     ├── admin.py      # 超管后台 / 邀请码
     └── inventory.py  # 按组织库存 API
 ```
+
+CI：仓库根 `.github/workflows/backend-tests.yml` 在每次 push / PR 跑 `pytest`
+（Python 3.11 + SQLite，覆盖冒烟与迁移一致性，不连接任何生产库）。
