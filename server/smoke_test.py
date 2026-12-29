@@ -1,9 +1,10 @@
 """End-to-end backend smoke test (runs against a throwaway SQLite DB).
 
-Usage:  python smoke_test.py
+Usage:  python smoke_test.py            # standalone (exit code 1 on failure)
+        pytest tests/test_smoke.py      # same flow, driven by pytest
 Exercises the full GLP-aligned flow: auth, invite-code org creation, org-code join,
 role permissions, org-scoped inventory CRUD/bulk, audit trail, e-signature gates,
-and last-admin guards. Prints PASS/FAIL per check and exits non-zero on any failure.
+and last-admin guards. Prints PASS/FAIL per check.
 """
 from __future__ import annotations
 
@@ -16,7 +17,7 @@ import tempfile
 _tmp = tempfile.mkdtemp(prefix="bph_smoke_")
 os.environ["DB_BACKEND"] = "sqlite"
 os.environ["SQLITE_PATH"] = os.path.join(_tmp, "smoke.db")
-os.environ["JWT_SECRET"] = "smoke-test-secret"
+os.environ["JWT_SECRET"] = "smoke-test-secret-0123456789abcdef"  # >=32B: avoids HMAC length warnings
 os.environ["ALLOWED_ORIGINS"] = "http://localhost"
 os.environ["RAW_DATA_DIR"] = os.path.join(_tmp, "raw")
 os.environ["RAW_DATA_MAX_MB"] = "1"
@@ -72,7 +73,12 @@ def body(resp):
         return {}
 
 
-def main():
+def run_checks() -> list[str]:
+    """Run the whole end-to-end flow; return the names of failed checks.
+
+    Returns an empty list when every assertion passes. Kept importable so the
+    pytest suite (tests/test_smoke.py) drives the exact same sequence.
+    """
     bootstrap_super_admin()
 
     # health
@@ -738,9 +744,15 @@ def main():
     print("\n" + "=" * 50)
     if FAILURES:
         print(f"FAILED {len(FAILURES)}: {FAILURES}")
-        sys.exit(1)
-    print("ALL CHECKS PASSED")
+    else:
+        print("ALL CHECKS PASSED")
+    return FAILURES
+
+
+def main() -> int:
+    failures = run_checks()
+    return 1 if failures else 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
