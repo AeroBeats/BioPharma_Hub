@@ -1,0 +1,4 @@
+# Development / CI only: runtime deps plus the test runner.
+# Usage: pip install -r requirements-dev.txt
+-r requirements.txt
+pytest>=8.0

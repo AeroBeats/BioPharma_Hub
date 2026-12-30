@@ -65,6 +65,20 @@ python dev/server.py 8080
 - 新闻 RSS 代理: `/functions/v1/app/news` (实时抓取，带缓存)
 - AI 接口: `/functions/v1/app/protocol/enhance` (返回 ai_not_configured，需部署后端)
 
+> 上述 `/functions/v1/app/*` 路径由 `dev/server.py` **内置模拟**（仅本地开发用），
+> 与已退役删除的 Deno 边缘函数目录 `functions/` 无关；该目录的源码已从仓库移除。
+
+### 后端测试
+
+```bash
+cd server
+pip install -r requirements-dev.txt
+pytest        # 端到端冒烟 + Alembic 基线校验，全程临时 SQLite
+```
+
+数据库结构由 Alembic 管理（`server/migrations`），迁移与升级流程见 [`server/README.md`](server/README.md)。
+CI 在每次 push / PR 运行同一套测试（`.github/workflows/backend-tests.yml`）。
+
 ### 手动生成新闻数据
 
 ```bash
@@ -125,6 +139,8 @@ Cloudflare Pages 直连 GitHub 仓库，**每次 push 到 `main` 自动构建部
 - 密钥为 `server/.env` 的 `DEEPSEEK_API_KEY`（与新闻翻译共用）；未配置时接口返回
   「AI 暂不可用」提示，模板流程不受影响。
 - 原 Cloudflare Worker AI 后端（`api.aerobeats.xyz`）已退役并删除，源码已从本仓库移除。
+- 旧 Deno 边缘函数目录 `functions/`（新闻抓取与协议增强的原型实现）同样已退役删除，
+  本地开发所需路由由 `dev/server.py` 提供，仓库内不再保留任何边缘函数构建/部署配置。
 - DeepSeek API 按 token 计费，建议设置月度预算上限（DeepSeek 控制台 → Billing）。
 
 ## 路线图：用户/组织管理 + GLP 合规
